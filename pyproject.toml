@@ -1,0 +1,9 @@
+[project]
+name = "tanzimsqa-site-engine"
+version = "1.0.0"
+description = "Python Static Site Engine & SQA Verification Suite for https://tanzimsqa.github.io/"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

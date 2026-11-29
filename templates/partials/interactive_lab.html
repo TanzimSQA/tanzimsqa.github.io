@@ -1,0 +1,276 @@
+<section class="py-16 scroll-mt-20 relative border-t border-slate-800/80 bg-[#020617]/70" id="interactive-lab">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Section Header -->
+<div class="text-center max-w-3xl mx-auto mb-10">
+<div class="parrot-pill-badge inline-flex items-center gap-2 px-4 py-1.5 text-xs font-mono font-medium text-[#00FFF0] mb-3 shadow-md">
+<i class="fa-solid fa-flask-vial text-[11px] text-[#00FFF0]"></i>
+<span>Live Interactive Engineering Workbench</span>
+</div>
+<h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+
+          Experience Tanzim's QA Work <span class="text-parrot-gradient">Live in Action</span>
+</h2>
+<p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
+
+          Run automated Playwright browser tests, assert live REST API responses, profile JMeter virtual user concurrency, or inspect high-fidelity Jira bug tickets.
+
+        </p>
+<!-- Lab Selector Navigation Tabs (4 Options) -->
+<div class="mt-7 grid grid-cols-2 md:grid-cols-4 p-1.5 rounded-2xl border border-[#00B8DB33] bg-[#080c14]/90 gap-1.5 shadow-xl w-full max-w-3xl mx-auto">
+<button class="lab-tab-btn active flex items-center justify-center gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all bg-gradient-to-r from-[#00FFF0] to-[#02ABB5] text-[#03232E] shadow-md shadow-cyan-500/25" id="btnTabPlaywright">
+<i class="fa-solid fa-play text-[11px]"></i>
+<span>Playwright Runner</span>
+</button>
+<button class="lab-tab-btn flex items-center justify-center gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all text-slate-400 hover:text-[#00FFF0]" id="btnTabApi">
+<i class="fa-solid fa-network-wired text-[11px]"></i>
+<span>Postman API Inspector</span>
+</button>
+<button class="lab-tab-btn flex items-center justify-center gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all text-slate-400 hover:text-[#00FFF0]" id="btnTabJmeter">
+<i class="fa-solid fa-gauge-high text-[11px]"></i>
+<span>JMeter Stress Benchmark</span>
+</button>
+<button class="lab-tab-btn flex items-center justify-center gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all text-slate-400 hover:text-[#00FFF0]" id="btnTabJira">
+<i class="fa-solid fa-bug text-[11px]"></i>
+<span>Jira Defect Lifecycle</span>
+</button>
+</div>
+</div>
+<!-- Simulator Cyber Window with Spotlight & Ambient Glow -->
+<div class="spotlight-card max-w-4xl mx-auto rounded-3xl border border-[#00B8DB33] bg-[#080c14]/95 shadow-2xl shadow-cyan-950/40 overflow-hidden backdrop-blur-2xl">
+<!-- ParrotOS System Bar (Directly inspired by parrotsec.org desktop preview) -->
+<div class="px-3 sm:px-5 py-2 bg-[#04060d] border-b border-[#00B8DB26] flex items-center justify-between text-[11px] font-mono text-slate-400 select-none">
+<div class="flex items-center gap-2 sm:gap-3 min-w-0">
+<span class="text-[#00FFF0] font-bold flex items-center gap-1.5 shrink-0"><i class="fa-solid fa-shield-halved text-[11px] text-[#00FFF0]"></i> ParrotOS v7.4</span>
+<span class="text-slate-700 hidden sm:inline">•</span>
+<span class="text-slate-300 hidden sm:inline truncate"><i class="fa-solid fa-terminal text-[10px] text-[#05D69E]"></i> zsh :: sdet-lab</span>
+</div>
+<div class="flex items-center gap-2 sm:gap-3 text-[10px] shrink-0">
+<span class="text-slate-400 hidden md:inline"><i class="fa-solid fa-microchip text-[#00FFF0]"></i> CPU 3.4%</span>
+<span class="text-slate-400 hidden md:inline"><i class="fa-solid fa-memory text-[#05D69E]"></i> RAM 2.1/16GB</span>
+<span class="text-slate-300 bg-slate-900/90 px-2 sm:px-2.5 py-0.5 rounded border border-[#00B8DB33]"><i class="fa-solid fa-clock text-[#00FFF0] text-[9px]"></i> <span id="labUtcClock">14:43 UTC</span></span>
+</div>
+</div>
+<!-- Window Top Bar (ParrotSec Cyber Terminal Bar) -->
+<div class="parrot-terminal-bar px-3 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between text-xs">
+<div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+<span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-rose-500/90 inline-block shadow-sm shadow-rose-500/50 shrink-0"></span>
+<span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-500/90 inline-block shadow-sm shadow-amber-500/50 shrink-0"></span>
+<span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#00FFF0] inline-block shadow-sm shadow-[#00FFF0]/60 shrink-0"></span>
+<span class="ml-2 sm:ml-3 font-mono text-slate-300 font-medium truncate text-[11px] sm:text-xs" id="terminalTitle">saucedemo-e2e-suite :: pytest v9.1.1 (Python 3.11)</span>
+</div>
+<div class="font-mono text-slate-400 flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] shrink-0 ml-2">
+<span class="w-2 h-2 rounded-full bg-[#00FFF0] animate-pulse"></span>
+<span class="text-[#00FFF0] font-semibold hidden xs:inline sm:inline">Engine Active</span>
+</div>
+</div>
+<!-- ================================================================= -->
+<!-- TAB 1: Playwright Test Suite Simulator -->
+<!-- ================================================================= -->
+<div class="p-4 sm:p-6 font-mono text-xs text-slate-300 space-y-4" id="panelPlaywright">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
+<div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 w-full sm:w-auto min-w-0">
+<label class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold shrink-0" for="testSuiteSelect">Select Suite:</label>
+<select aria-label="Select Pytest Test Automation Suite" class="w-full sm:w-auto max-w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-cyan-300 text-xs font-mono focus:outline-none focus:border-cyan-500 truncate" id="testSuiteSelect">
+<option value="full">Full E2E Suite (56 Pytest Tests)</option>
+<option value="smoke">Critical Smoke Tests (12 Tests)</option>
+<option value="tax">Tax Calculation &amp; Checkout (8 Tests)</option>
+</select>
+</div>
+<div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+<button class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-500/50 text-slate-300 hover:text-cyan-300 font-mono text-xs transition-all flex items-center justify-center gap-1.5 shrink-0" id="btnCopyLabLog" title="Copy terminal output" type="button">
+<i class="fa-regular fa-copy text-[11px]"></i>
+<span>Copy Log</span>
+</button>
+<button class="btn-shimmer flex-1 sm:flex-initial justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-black font-bold text-xs transition-all flex items-center gap-2 shadow-lg shadow-emerald-500/25 hover:shadow-emerald-400/40 shrink-0" id="btnRunTests">
+<i class="fa-solid fa-play text-[10px]"></i>
+<span id="btnRunTestsText">Run Test Suite</span>
+</button>
+</div>
+</div>
+<!-- Terminal Output Log Box -->
+<div class="space-y-1.5 py-3 px-4 rounded-xl bg-black/60 border border-slate-900 min-h-[240px] max-h-[290px] overflow-y-auto font-mono text-xs" id="testOutputLog">
+<div class="text-slate-500">// Ready to execute Playwright browser workers. Click "Run Test Suite" to simulate live assertions...</div>
+</div>
+<!-- Progress Bar & Result Summary -->
+<div class="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
+<div class="w-full sm:w-1/2 flex items-center gap-3">
+<div class="flex-1 bg-slate-900 rounded-full h-2.5 overflow-hidden border border-slate-800">
+<div class="bg-gradient-to-r from-cyan-400 via-teal-400 to-emerald-400 h-full w-0 transition-all duration-200" id="testProgressBar"></div>
+</div>
+<span class="font-mono text-slate-400" id="testProgressPercent">0%</span>
+</div>
+<div class="text-slate-300 font-mono" id="testResultSummary">Status: Idle (Ready to execute)</div>
+</div>
+</div>
+<!-- ================================================================= -->
+<!-- TAB 2: Postman API Inspector & Mock Assertions -->
+<!-- ================================================================= -->
+<div class="hidden p-6 font-mono text-xs text-slate-300 space-y-4" id="panelApi">
+<div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+<label class="sr-only" for="apiEndpointSelect">Select Target REST API Endpoint</label>
+<select aria-label="Select Target REST API Endpoint" class="w-full md:w-auto px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono text-slate-200" id="apiEndpointSelect">
+<option value="railway">Bangladesh Railway Train Search API</option>
+<option value="taxEngine">SauceDemo Dynamic Tax Engine API</option>
+<option value="auth">Koy Jabo OAuth2 Session API</option>
+</select>
+<div class="flex items-center gap-2 flex-1 min-w-0">
+<span class="px-2.5 py-1.5 rounded bg-emerald-950 text-emerald-400 font-bold border border-emerald-800 text-[11px] shrink-0" id="apiMethodBadge">GET</span>
+<label class="sr-only" for="apiEndpointUrl">Target API Endpoint URL</label>
+<input aria-label="Target API Endpoint URL" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black/60 border border-slate-800 text-slate-300 text-xs font-mono truncate" id="apiEndpointUrl" readonly="" type="text" value="https://eticket.railway.gov.bd/api/v1/trains/search?from=Dhaka&amp;to=Chittagong"/>
+</div>
+<button class="w-full md:w-auto px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs transition-all flex items-center justify-center gap-2 shrink-0" id="btnSendApiRequest">
+<i class="fa-solid fa-paper-plane text-[10px]"></i>
+<span>Send &amp; Assert</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Assertions List -->
+<div class="p-4 rounded-2xl bg-black/60 border border-slate-800/90 space-y-2.5">
+<div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex justify-between border-b border-slate-800 pb-2">
+<span>Test Assertions</span>
+<span class="text-emerald-400 font-mono">4 / 4 PASSED</span>
+</div>
+<div class="space-y-1.5 text-xs text-emerald-400" id="apiAssertionsContainer">
+<div class="flex items-center gap-1.5"><i class="fa-solid fa-check text-[11px]"></i> <span>Status code is 200 OK (38ms)</span></div>
+<div class="flex items-center gap-1.5"><i class="fa-solid fa-check text-[11px]"></i> <span>Response Content-Type contains application/json</span></div>
+<div class="flex items-center gap-1.5"><i class="fa-solid fa-check text-[11px]"></i> <span>Available seats &gt; 0 for AC_B berth</span></div>
+<div class="flex items-center gap-1.5"><i class="fa-solid fa-check text-[11px]"></i> <span>Train timetable schema conforms to IEEE spec</span></div>
+</div>
+<div class="pt-2 border-t border-slate-800 flex justify-between text-[11px] text-slate-400 font-mono">
+<span>HTTP Status: <span class="text-emerald-400 font-bold" id="apiResponseCode">200 OK</span></span>
+<span>Response Time: <span class="text-cyan-400 font-bold" id="apiResponseTime">38ms</span></span>
+</div>
+</div>
+<!-- JSON Body View -->
+<div class="p-4 rounded-2xl bg-black/60 border border-slate-800/90 flex flex-col justify-between">
+<div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 border-b border-slate-800 pb-2 flex items-center justify-between">
+<span>Response JSON Body</span>
+<button class="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-[10px] font-mono text-cyan-300 hover:text-cyan-200 transition-colors flex items-center gap-1 normal-case" id="btnCopyApiJson" title="Copy response JSON" type="button">
+<i class="fa-regular fa-copy text-[9px]"></i>
+<span>Copy JSON</span>
+</button>
+</div>
+<pre class="text-[11px] text-slate-300 overflow-x-auto max-h-[160px] font-mono leading-relaxed"><code id="apiResponseJson">{
+
+  "status": "success",
+
+  "route": "Dhaka - Chittagong",
+
+  "trains": [
+
+    { "name": "Suborno Express", "train_id": 702, "ac_seats": 42 },
+
+    { "name": "Mahanagar Provati", "train_id": 704, "ac_seats": 18 }
+
+  ]
+
+}</code></pre>
+<div class="text-[10px] text-slate-500 font-mono pt-2 border-t border-slate-800">
+
+                Verified with Postman v12 &amp; Newman Test Suite
+
+              </div>
+</div>
+</div>
+</div>
+<!-- ================================================================= -->
+<!-- TAB 3: JMeter Concurrency & Load Benchmark -->
+<!-- ================================================================= -->
+<div class="hidden p-6 font-mono text-xs text-slate-300 space-y-4" id="panelJmeter">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+<!-- Virtual Threads Slider -->
+<div class="p-4 rounded-2xl bg-black/60 border border-slate-800">
+<label class="text-[11px] text-slate-400 block mb-1 font-semibold uppercase tracking-wider" for="sliderUsers">Virtual Threads (Users)</label>
+<input class="w-full accent-cyan-400 mt-2" id="sliderUsers" max="1500" min="10" type="range" value="250"/>
+<div class="flex justify-between text-xs text-cyan-300 mt-2 font-bold font-mono">
+<span>Concurrency:</span>
+<span id="valUsers">250 Virtual Users</span>
+</div>
+</div>
+<!-- Throughput -->
+<div class="p-4 rounded-2xl bg-black/60 border border-slate-800">
+<div class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Simulated Throughput</div>
+<div class="text-2xl font-extrabold text-emerald-400 mt-1" id="valTps">538 req/sec</div>
+<div class="text-[11px] text-slate-500 mt-1">Transaction rate capacity</div>
+</div>
+<!-- 95th Percentile Latency -->
+<div class="p-4 rounded-2xl bg-black/60 border border-slate-800">
+<div class="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">95th Percentile Latency</div>
+<div class="text-2xl font-extrabold text-cyan-400 mt-1" id="valLatency">90 ms</div>
+<div class="text-[11px] text-slate-500 mt-1">Target SLA: &lt; 250ms</div>
+</div>
+</div>
+<!-- Latency Graph Simulation -->
+<div class="p-4 rounded-2xl bg-black/60 border border-slate-800">
+<div class="flex justify-between items-center text-[11px] text-slate-400 mb-2">
+<span class="font-semibold uppercase tracking-wider">Live Response Time Bar Chart (28 Measurement Windows)</span>
+<span id="valStability"><span class="text-emerald-400"><i class="fa-solid fa-circle-check"></i> Optimal SLA Response Time</span></span>
+</div>
+<div class="flex items-end gap-1.5 h-24 pt-2 border-b border-slate-800" id="jmeterBarContainer">
+<!-- Dynamically populated bars -->
+</div>
+<div class="flex justify-between text-[10px] text-slate-500 mt-2 font-mono">
+<span>0s (Ramp-up)</span>
+<span>30s (Sustained Peak Load)</span>
+<span>60s (Cool-down)</span>
+</div>
+</div>
+</div>
+<!-- ================================================================= -->
+<!-- TAB 4: Jira Bug Defect Lifecycle Viewer -->
+<!-- ================================================================= -->
+<div class="hidden p-6 font-mono text-xs text-slate-300 space-y-4" id="panelJira">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+<div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 w-full sm:w-auto min-w-0">
+<label class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold shrink-0" for="jiraTicketSelect">Select Defect Case:</label>
+<select aria-label="Select Jira Defect Life Cycle Case" class="w-full sm:w-auto max-w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-indigo-300 text-xs font-mono focus:outline-none truncate" id="jiraTicketSelect">
+<option value="railway">RAIL-104: Seat Allocation Race Condition</option>
+<option value="sauce">SAUCE-082: Tax Rounding Precision Flaw</option>
+<option value="auth">AUTH-019: Unauthenticated Checkout Route Bypass</option>
+</select>
+</div>
+<div class="flex items-center gap-2 shrink-0 self-start sm:self-auto">
+<span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-cyan-300 font-bold font-mono" id="jiraBugId">RAIL-104</span>
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold border bg-rose-500/10 text-rose-400 border-rose-500/20" id="jiraBugSeverity">High (Severity 1)</span>
+</div>
+</div>
+<!-- Jira Bug Details -->
+<div class="p-4 rounded-2xl bg-black/60 border border-slate-800 space-y-3">
+<div>
+<div class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Summary</div>
+<div class="text-sm font-bold text-white mt-0.5" id="jiraBugTitle">Passenger Berth Race Condition during Simultaneous Seat Locking</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] border-t border-b border-slate-800 py-2.5">
+<div>
+<span class="text-slate-500">Priority: </span>
+<span class="text-slate-300 font-semibold" id="jiraBugPriority">P1 - Blocker</span>
+</div>
+<div>
+<span class="text-slate-500">Environment: </span>
+<span class="text-slate-300 font-mono" id="jiraBugEnvironment">Production &amp; Staging · Chrome 129 / Windows 11</span>
+</div>
+</div>
+<div>
+<div class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold mb-1">Steps to Reproduce:</div>
+<ol class="list-none space-y-1 text-xs text-slate-300 font-sans" id="jiraStepsList">
+<li>1. Open Bangladesh Railway e-Ticketing Portal (eticket.railway.gov.bd).</li>
+<li>2. Search Dhaka to Chittagong with two concurrent authenticated user sessions.</li>
+<li>3. Simultaneously select the last remaining AC_B seat (Seat #18) in coach 'GA'.</li>
+<li>4. Click 'Purchase Ticket' within &lt; 200ms delta from both browser sessions.</li>
+</ol>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+<div class="p-3 rounded-xl bg-emerald-950/20 border border-emerald-800/40">
+<div class="text-[10px] text-emerald-400 uppercase font-semibold">Expected Behavior</div>
+<div class="text-xs text-slate-300 mt-1 leading-relaxed" id="jiraExpected">Backend distributed lock triggers 409 Conflict with clear UI toast: 'Seat is currently reserved by another passenger. Please select another seat.'</div>
+</div>
+<div class="p-3 rounded-xl bg-rose-950/20 border border-rose-800/40">
+<div class="text-[10px] text-rose-400 uppercase font-semibold">Actual Behavior</div>
+<div class="text-xs text-slate-300 mt-1 leading-relaxed" id="jiraActual">Both sessions receive 200 OK and proceed to checkout, resulting in duplicate payment authorization for a single seat inventory entry.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>

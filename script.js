@@ -102,14 +102,28 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 4. Scrollspy & Back-to-Top Floating Button
+  // 4. Scrollspy, Telemetry Progress Bar & Circular Back-to-Top Ring
   // =========================================================================
   const backToTopBtn = document.getElementById('backToTopBtn');
+  const scrollProgressBar = document.getElementById('scrollProgressBar');
+  const scrollRingCircle = document.getElementById('scrollRingCircle');
   const navLinks = document.querySelectorAll('.desktop-nav-link');
   const sections = document.querySelectorAll('section[id], footer[id]');
+  const ringCircumference = 125.66;
+  let scrollTicking = false;
 
-  window.addEventListener('scroll', () => {
+  function updateScrollTelemetry() {
     const scrollPos = window.scrollY;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, scrollPos / maxScroll));
+
+    if (scrollProgressBar) {
+      scrollProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
+    if (scrollRingCircle) {
+      scrollRingCircle.style.strokeDashoffset = (ringCircumference * (1 - ratio)).toFixed(2);
+    }
 
     // Back to top visibility
     if (backToTopBtn) {
@@ -125,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Scrollspy for active nav link
     let currentId = '';
     sections.forEach(sec => {
-      const top = sec.offsetTop - 120;
+      const top = sec.offsetTop - 130;
       const height = sec.offsetHeight;
       if (scrollPos >= top && scrollPos < top + height) {
         currentId = sec.getAttribute('id');
@@ -133,14 +147,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     navLinks.forEach(link => {
-      link.classList.remove('text-cyan-400', 'font-semibold');
-      link.classList.add('text-slate-300');
-      if (link.getAttribute('href') === `#${currentId}`) {
-        link.classList.add('text-cyan-400', 'font-semibold');
-        link.classList.remove('text-slate-300');
-      }
+      const isMatch = link.getAttribute('href') === `#${currentId}`;
+      link.classList.toggle('active', isMatch);
+      link.classList.toggle('text-cyan-400', isMatch);
+      link.classList.toggle('font-semibold', isMatch);
+      link.classList.toggle('text-slate-300', !isMatch);
     });
+
+    scrollTicking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(updateScrollTelemetry);
+      scrollTicking = true;
+    }
   }, { passive: true });
+  updateScrollTelemetry();
 
   if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
@@ -712,8 +735,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 10. Interactive Spotlight Card Cursor Tracking
+  // 10. Interactive Spotlight Card Cursor Tracking + Subtle 3D Tilt
   // =========================================================================
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const spotlightCards = document.querySelectorAll('.spotlight-card');
   spotlightCards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
@@ -722,6 +747,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const y = e.clientY - rect.top;
       card.style.setProperty('--mouse-x', `${x}px`);
       card.style.setProperty('--mouse-y', `${y}px`);
+
+      if (!prefersReducedMotion && finePointer && rect.width < 680 && rect.height < 680) {
+        const nx = (x / rect.width) - 0.5;
+        const ny = (y / rect.height) - 0.5;
+        card.setAttribute('data-tilt-active', 'true');
+        card.style.setProperty('--tilt-x', `${(-ny * 5.5).toFixed(2)}deg`);
+        card.style.setProperty('--tilt-y', `${(nx * 5.5).toFixed(2)}deg`);
+      }
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.removeAttribute('data-tilt-active');
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
     });
   });
 
@@ -772,10 +811,307 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(revealAll, 600);
   }
 
-});
+  // =========================================================================
+  // 12. Live ParrotOS UTC Clock & Lab Copy Actions
+  // =========================================================================
+  const labUtcClock = document.getElementById('labUtcClock');
+  function updateLabClock() {
+    if (!labUtcClock) return;
+    const now = new Date();
+    const hh = String(now.getUTCHours()).padStart(2, '0');
+    const mm = String(now.getUTCMinutes()).padStart(2, '0');
+    const ss = String(now.getUTCSeconds()).padStart(2, '0');
+    labUtcClock.textContent = `${hh}:${mm}:${ss} UTC`;
+  }
+  if (labUtcClock) {
+    updateLabClock();
+    setInterval(updateLabClock, 1000);
+  }
 
+  const btnCopyLabLog = document.getElementById('btnCopyLabLog');
+  if (btnCopyLabLog && testOutputLog) {
+    btnCopyLabLog.addEventListener('click', () => {
+      const text = testOutputLog.innerText.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Pytest terminal log copied to clipboard!', 'fa-solid fa-terminal text-cyan-400');
+      }).catch(() => {
+        showToast('Unable to copy terminal output', 'fa-solid fa-triangle-exclamation text-amber-400');
+      });
+    });
+  }
 
-  // Auto-close mobile drawer menu on desktop/laptop resize
+  const btnCopyApiJson = document.getElementById('btnCopyApiJson');
+  if (btnCopyApiJson && apiResponseJson) {
+    btnCopyApiJson.addEventListener('click', () => {
+      const jsonText = apiResponseJson.textContent.trim();
+      navigator.clipboard.writeText(jsonText).then(() => {
+        showToast('API JSON payload copied to clipboard!', 'fa-solid fa-code text-emerald-400');
+      }).catch(() => {
+        showToast('Unable to copy JSON payload', 'fa-solid fa-triangle-exclamation text-amber-400');
+      });
+    });
+  }
+
+  // =========================================================================
+  // 13. Animated Telemetry Metric Counters
+  // =========================================================================
+  const counterNodes = document.querySelectorAll('[data-count-target]');
+  if (!prefersReducedMotion && 'IntersectionObserver' in window && counterNodes.length > 0) {
+    const countObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        obs.unobserve(el);
+
+        const target = parseFloat(el.getAttribute('data-count-target') || '0');
+        const decimals = parseInt(el.getAttribute('data-count-decimals') || '0', 10);
+        const prefix = el.getAttribute('data-count-prefix') || '';
+        const suffix = el.getAttribute('data-count-suffix') || '';
+        const duration = 900;
+        const startTime = performance.now();
+
+        function tick(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = (target * eased).toFixed(decimals);
+          el.textContent = `${prefix}${current}${suffix}`;
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
+          }
+        }
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.25 });
+
+    counterNodes.forEach(node => countObserver.observe(node));
+  }
+
+  // =========================================================================
+  // 14. Ambient Interactive Telemetry Constellation Canvas
+  // =========================================================================
+  const canvas = document.getElementById('heroTelemetryCanvas');
+  if (canvas && !prefersReducedMotion) {
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      let width = 0;
+      let height = 0;
+      const pointer = { x: -9999, y: -9999 };
+      const nodes = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = width < 640 ? 18 : 38;
+        nodes.length = 0;
+        for (let i = 0; i < targetCount; i++) {
+          nodes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            r: 1.2 + Math.random() * 1.4,
+            emerald: i % 3 === 0
+          });
+        }
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      window.addEventListener('mousemove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }, { passive: true });
+
+      function drawTelemetryMesh() {
+        if (!document.hidden) {
+          ctx.clearRect(0, 0, width, height);
+          const linkDist = width < 640 ? 110 : 145;
+
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x < 0 || a.x > width) a.vx *= -1;
+            if (a.y < 0 || a.y > height) a.vy *= -1;
+
+            const dxp = pointer.x - a.x;
+            const dyp = pointer.y - a.y;
+            const distP = Math.hypot(dxp, dyp);
+            if (distP < 180 && distP > 1) {
+              a.x += (dxp / distP) * 0.25;
+              a.y += (dyp / distP) * 0.25;
+            }
+
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+            ctx.fillStyle = a.emerald ? 'rgba(5, 214, 158, 0.55)' : 'rgba(0, 255, 240, 0.5)';
+            ctx.fill();
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const d = Math.hypot(a.x - b.x, a.y - b.y);
+              if (d < linkDist) {
+                const alpha = (1 - d / linkDist) * 0.16;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.strokeStyle = `rgba(0, 255, 240, ${alpha.toFixed(3)})`;
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            }
+          }
+        }
+        requestAnimationFrame(drawTelemetryMesh);
+      }
+      requestAnimationFrame(drawTelemetryMesh);
+    }
+  }
+
+  // =========================================================================
+  // 15. Quick Command Palette (Ctrl+K / Cmd+K)
+  // =========================================================================
+  const cmdPalette = document.getElementById('commandPalette');
+  const cmdInput = document.getElementById('cmdPaletteInput');
+  const cmdList = document.getElementById('cmdPaletteList');
+  const openCmdBtn = document.getElementById('openCmdPaletteBtn');
+  const closeCmdBtn = document.getElementById('closeCmdPaletteBtn');
+
+  if (cmdPalette && cmdInput && cmdList) {
+    const commandActions = [
+      { label: 'Run Playwright E2E Runner (Live Lab)', group: 'Live Lab', icon: 'fa-solid fa-play text-emerald-400', shortcut: 'Lab #1', run: () => { document.getElementById('interactive-lab')?.scrollIntoView({ behavior: 'smooth' }); document.getElementById('btnTabPlaywright')?.click(); document.getElementById('btnRunTests')?.click(); } },
+      { label: 'Inspect Postman REST API Assertions', group: 'Live Lab', icon: 'fa-solid fa-network-wired text-cyan-400', shortcut: 'Lab #2', run: () => { document.getElementById('interactive-lab')?.scrollIntoView({ behavior: 'smooth' }); document.getElementById('btnTabApi')?.click(); } },
+      { label: 'Open JMeter Load & Stress Benchmark', group: 'Live Lab', icon: 'fa-solid fa-gauge-high text-purple-400', shortcut: 'Lab #3', run: () => { document.getElementById('interactive-lab')?.scrollIntoView({ behavior: 'smooth' }); document.getElementById('btnTabJmeter')?.click(); } },
+      { label: 'Inspect Jira Defect Lifecycle (RAIL-104)', group: 'Live Lab', icon: 'fa-solid fa-bug text-rose-400', shortcut: 'Lab #4', run: () => { document.getElementById('interactive-lab')?.scrollIntoView({ behavior: 'smooth' }); document.getElementById('btnTabJira')?.click(); } },
+      { label: 'Jump to Technical Expertise & Toolchain', group: 'Navigate', icon: 'fa-solid fa-microchip text-cyan-400', shortcut: '#expertise', run: () => document.getElementById('expertise')?.scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Jump to Featured Frameworks & Projects', group: 'Navigate', icon: 'fa-solid fa-cubes text-indigo-400', shortcut: '#projects', run: () => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Jump to Verified Deliverables & Workbooks', group: 'Navigate', icon: 'fa-brands fa-google-drive text-emerald-400', shortcut: '#deliverables', run: () => document.getElementById('deliverables')?.scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Jump to Certifications (27 Badges)', group: 'Navigate', icon: 'fa-solid fa-award text-purple-400', shortcut: '#credentials', run: () => document.getElementById('credentials')?.scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Jump to Experience & Education', group: 'Navigate', icon: 'fa-solid fa-briefcase text-amber-400', shortcut: '#experience', run: () => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Jump to SQA Articles & Publications', group: 'Navigate', icon: 'fa-brands fa-linkedin text-blue-400', shortcut: '#articles', run: () => document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Jump to Official Verified Accounts', group: 'Navigate', icon: 'fa-solid fa-shield-check text-cyan-400', shortcut: '#official-accounts', run: () => document.getElementById('official-accounts')?.scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Copy Email (tanzimsqa@gmail.com)', group: 'Action', icon: 'fa-regular fa-copy text-emerald-400', shortcut: 'Copy', run: () => document.querySelector('.copy-email-btn')?.click() },
+      { label: 'Open GitHub Profile (@TanzimSQA)', group: 'External', icon: 'fa-brands fa-github text-white', shortcut: 'New Tab', run: () => window.open('https://github.com/TanzimSQA', '_blank', 'noopener,noreferrer') },
+      { label: 'Open LinkedIn Profile (/in/tanzimsqa)', group: 'External', icon: 'fa-brands fa-linkedin text-blue-400', shortcut: 'New Tab', run: () => window.open('https://www.linkedin.com/in/tanzimsqa/', '_blank', 'noopener,noreferrer') },
+      { label: 'Jump to Contact & Quick Inquiries', group: 'Action', icon: 'fa-solid fa-paper-plane text-cyan-400', shortcut: '#contact', run: () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }) }
+    ];
+
+    let filteredActions = commandActions.slice();
+    let selectedIndex = 0;
+
+    function renderCommands() {
+      cmdList.innerHTML = '';
+      if (filteredActions.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'px-4 py-6 text-center text-slate-500 font-mono text-xs';
+        empty.textContent = 'No matching commands found.';
+        cmdList.appendChild(empty);
+        return;
+      }
+
+      filteredActions.forEach((cmd, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-selected', idx === selectedIndex ? 'true' : 'false');
+        btn.className = `cmd-item ${idx === selectedIndex ? 'selected' : ''}`;
+        btn.innerHTML = `
+          <span class="flex items-center gap-3 min-w-0">
+            <i class="${cmd.icon} w-4 text-center shrink-0"></i>
+            <span class="truncate font-medium">${cmd.label}</span>
+          </span>
+          <span class="flex items-center gap-2 shrink-0">
+            <span class="text-[10px] font-mono text-slate-500 uppercase">${cmd.group}</span>
+            <span class="cmd-kbd">${cmd.shortcut}</span>
+          </span>
+        `;
+        btn.addEventListener('click', () => {
+          closePalette();
+          cmd.run();
+        });
+        cmdList.appendChild(btn);
+      });
+    }
+
+    function openPalette() {
+      cmdPalette.classList.add('open');
+      cmdPalette.setAttribute('aria-hidden', 'false');
+      cmdInput.value = '';
+      filteredActions = commandActions.slice();
+      selectedIndex = 0;
+      renderCommands();
+      setTimeout(() => cmdInput.focus(), 40);
+    }
+
+    function closePalette() {
+      cmdPalette.classList.remove('open');
+      cmdPalette.setAttribute('aria-hidden', 'true');
+    }
+
+    if (openCmdBtn) openCmdBtn.addEventListener('click', openPalette);
+    if (closeCmdBtn) closeCmdBtn.addEventListener('click', closePalette);
+    cmdPalette.addEventListener('click', (e) => {
+      if (e.target === cmdPalette) closePalette();
+    });
+
+    cmdInput.addEventListener('input', () => {
+      const q = cmdInput.value.trim().toLowerCase();
+      filteredActions = commandActions.filter(
+        c => c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q)
+      );
+      selectedIndex = 0;
+      renderCommands();
+    });
+
+    cmdInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (filteredActions.length > 0) {
+          selectedIndex = (selectedIndex + 1) % filteredActions.length;
+          renderCommands();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (filteredActions.length > 0) {
+          selectedIndex = (selectedIndex - 1 + filteredActions.length) % filteredActions.length;
+          renderCommands();
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const chosen = filteredActions[selectedIndex];
+        if (chosen) {
+          closePalette();
+          chosen.run();
+        }
+      } else if (e.key === 'Escape') {
+        closePalette();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdPalette.classList.contains('open')) {
+          closePalette();
+        } else {
+          openPalette();
+        }
+      } else if (e.key === 'Escape' && cmdPalette.classList.contains('open')) {
+        closePalette();
+      }
+    });
+  }
+
+  // =========================================================================
+  // 16. Auto-close mobile drawer menu on desktop/laptop resize
+  // =========================================================================
   window.addEventListener('resize', () => {
     if (window.innerWidth >= 1024 && mobileMenu && !mobileMenu.classList.contains('hidden')) {
       mobileMenu.classList.add('hidden');
@@ -789,3 +1125,5 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   });
+
+});

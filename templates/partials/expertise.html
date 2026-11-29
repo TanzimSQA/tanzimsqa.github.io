@@ -1,0 +1,243 @@
+<section class="py-16 scroll-mt-16 relative border-t border-slate-800/80 bg-[#030712]/50" id="expertise">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<div class="parrot-pill-badge mb-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#00FFF0] animate-pulse"></span>
+<i class="fa-solid fa-microchip text-[11px] text-[#00FFF0]"></i>
+<span class="text-slate-300">Full-Spectrum QA &amp; Test Architecture</span>
+</div>
+<h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+
+            Technical <span class="text-parrot-gradient">Competencies</span> &amp; Toolchain
+
+          </h2>
+<p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
+
+            Modern test automation frameworks, thorough exploratory STLC techniques, API assertions, and performance profiling tools.
+
+          </p>
+</div>
+<!-- Search Bar with Live Feedback -->
+<div class="w-full md:w-80">
+<div class="relative">
+<i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+<label class="sr-only" for="skillSearch">Search technical competencies</label>
+<input aria-label="Search technical competencies" class="w-full pl-9 pr-4 py-2.5 text-xs rounded-xl bg-slate-900 border border-slate-800 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500/70 transition-all font-mono" id="skillSearch" placeholder="Search skills (e.g. Playwright, Postman, BVA)..." type="text"/>
+</div>
+<div class="text-[11px] text-slate-500 font-mono mt-1 text-right" id="skillMatchCount">Showing 6 competencies</div>
+</div>
+</div>
+<!-- Competency Filter Buttons -->
+<div class="flex flex-wrap gap-2 mb-8">
+<button class="comp-filter-btn active btn-shimmer px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/20 transition-all" data-filter="all">All Competencies</button>
+<button class="comp-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all" data-filter="automation">Test Automation &amp; SDET</button>
+<button class="comp-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all" data-filter="manual">Manual QA &amp; Test Design</button>
+<button class="comp-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all" data-filter="api-perf">API &amp; Performance</button>
+<button class="comp-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all" data-filter="cicd">CI/CD &amp; DevOps</button>
+<button class="comp-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all" data-filter="sec">Security &amp; Networking</button>
+</div>
+<!-- Skills Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="skillsGrid">
+<!-- Card 1: Automation -->
+<div class="skill-card spotlight-card p-6 rounded-2xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm hover:border-cyan-500/50 hover:bg-slate-900/90 transition-all shadow-lg card-hover-lift" data-group="automation">
+<div class="flex items-center gap-3.5 mb-4">
+<div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-lg">
+<i class="fa-solid fa-robot"></i>
+</div>
+<div>
+<h3 class="font-bold text-base text-slate-100">Test Automation (E2E)</h3>
+<p class="text-[11px] text-cyan-400 font-mono">Python • Playwright • Pytest</p>
+</div>
+</div>
+<p class="text-xs text-slate-300 leading-relaxed mb-4">
+
+            Constructing enterprise Page Object Model (POM) architectures with reusable UI wrappers, automatic failure screenshots, and headless cross-browser matrices.
+
+          </p>
+<div class="flex flex-wrap gap-1.5">
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-cyan-300">Playwright</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-cyan-300">Python 3</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-cyan-300">Pytest</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Page Object Model (POM)</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">pytest-html</span>
+</div>
+</div>
+<!-- Card 2: Manual QA -->
+<div class="skill-card spotlight-card p-6 rounded-2xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm hover:border-indigo-500/50 hover:bg-slate-900/90 transition-all shadow-lg card-hover-lift" data-group="manual">
+<div class="flex items-center gap-3.5 mb-4">
+<div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 text-lg">
+<i class="fa-solid fa-list-check"></i>
+</div>
+<div>
+<h3 class="font-bold text-base text-slate-100">Manual QA &amp; Test Design</h3>
+<p class="text-[11px] text-indigo-400 font-mono">IEEE 829 • BVA • EP • Jira</p>
+</div>
+</div>
+<p class="text-xs text-slate-300 leading-relaxed mb-4">
+
+            Formulating IEEE 829 test plans, Requirement Traceability Matrices (RTM), card-style test cases, and rigorous edge-case boundary testing.
+
+          </p>
+<div class="flex flex-wrap gap-1.5">
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-indigo-300">Boundary Value Analysis</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-indigo-300">Equivalence Partitioning</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Decision Tables</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Jira Defect Triage</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">RTM</span>
+</div>
+</div>
+<!-- Card 3: API & Performance -->
+<div class="skill-card spotlight-card p-6 rounded-2xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm hover:border-purple-500/50 hover:bg-slate-900/90 transition-all shadow-lg card-hover-lift" data-group="api-perf">
+<div class="flex items-center gap-3.5 mb-4">
+<div class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 text-lg">
+<i class="fa-solid fa-gauge-high"></i>
+</div>
+<div>
+<h3 class="font-bold text-base text-slate-100">API &amp; Performance Testing</h3>
+<p class="text-[11px] text-purple-400 font-mono">Postman • Newman • JMeter</p>
+</div>
+</div>
+<p class="text-xs text-slate-300 leading-relaxed mb-4">
+
+            Automating REST API endpoint validations, dynamic payload assertions, Newman CLI runs, and Apache JMeter concurrency/stress profiling.
+
+          </p>
+<div class="flex flex-wrap gap-1.5">
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-purple-300">Postman</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-purple-300">Newman CLI</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-purple-300">Apache JMeter</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">JSON Schema</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Throughput (TPS)</span>
+</div>
+</div>
+<!-- Card 4: CI/CD & DevOps -->
+<div class="skill-card spotlight-card p-6 rounded-2xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm hover:border-blue-500/50 hover:bg-slate-900/90 transition-all shadow-lg card-hover-lift" data-group="cicd">
+<div class="flex items-center gap-3.5 mb-4">
+<div class="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 text-lg">
+<i class="fa-solid fa-code-branch"></i>
+</div>
+<div>
+<h3 class="font-bold text-base text-slate-100">CI/CD &amp; DevOps</h3>
+<p class="text-[11px] text-blue-400 font-mono">GitHub Actions • Git • Linux</p>
+</div>
+</div>
+<p class="text-xs text-slate-300 leading-relaxed mb-4">
+
+            Configuring GitHub Actions cron triggers for daily automated regression suites, artifact uploading, and automated GitHub Pages test deployments.
+
+          </p>
+<div class="flex flex-wrap gap-1.5">
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-blue-300">GitHub Actions</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-blue-300">Git / GitHub</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Cron Schedules</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Linux CLI</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Chrome DevTools</span>
+</div>
+</div>
+<!-- Card 5: Security & Networking -->
+<div class="skill-card spotlight-card p-6 rounded-2xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm hover:border-emerald-500/50 hover:bg-slate-900/90 transition-all shadow-lg card-hover-lift" data-group="sec">
+<div class="flex items-center gap-3.5 mb-4">
+<div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-lg">
+<i class="fa-solid fa-shield-virus"></i>
+</div>
+<div>
+<h3 class="font-bold text-base text-slate-100">Security &amp; Networking</h3>
+<p class="text-[11px] text-emerald-400 font-mono">CEH • Fortinet • MikroTik</p>
+</div>
+</div>
+<p class="text-xs text-slate-300 leading-relaxed mb-4">
+
+            Certified Ethical Hacker (CEH) grounding with OWASP Top 10 web vulnerabilities awareness, advanced routing (MTCRE), network security hardening (MTCSE), and packet inspection.
+
+          </p>
+<div class="flex flex-wrap gap-1.5">
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-emerald-300">Certified Ethical Hacker</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-emerald-300">OWASP Top 10</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Fortinet Cybersecurity</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">MikroTik MTCNA / MTCRE / MTCSE</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Wireshark</span>
+</div>
+</div>
+<!-- Card 6: Analytical Economics -->
+<div class="skill-card spotlight-card p-6 rounded-2xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm hover:border-amber-500/50 hover:bg-slate-900/90 transition-all shadow-lg card-hover-lift" data-group="manual">
+<div class="flex items-center gap-3.5 mb-4">
+<div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-lg">
+<i class="fa-solid fa-chart-pie"></i>
+</div>
+<div>
+<h3 class="font-bold text-base text-slate-100">Data-Driven Testing &amp; Logic</h3>
+<p class="text-[11px] text-amber-400 font-mono">Economics B.S.S. • Quantitative Logic</p>
+</div>
+</div>
+<p class="text-xs text-slate-300 leading-relaxed mb-4">
+
+            Harnessing econometrics and mathematical logic to model user workflows, checkout tax algorithms, and edge-case permutations with statistical precision.
+
+          </p>
+<div class="flex flex-wrap gap-1.5">
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-amber-300">Econometrics</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-amber-300">Statistical Analysis</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Permutation Testing</span>
+<span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Checkout Math Audit</span>
+</div>
+</div>
+</div>
+<!-- ParrotSec "Why Parrot?" Inspired Architecture Feature Stack -->
+<div class="mt-16 pt-12 border-t border-slate-800/80 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-5 space-y-4">
+<div class="parrot-pill-badge mb-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#00FFF0] animate-pulse"></span>
+<span class="text-slate-300 font-mono text-xs">Quality Architecture</span>
+</div>
+<h3 class="text-3xl font-extrabold text-white tracking-tight leading-tight">
+
+            Why Tanzim's <span class="text-parrot-gradient">Testing Methodology?</span>
+</h3>
+<p class="text-sm text-slate-300 leading-relaxed">
+
+            Engineered for high-concurrency enterprise ecosystems. Combining quantitative economics logic with CEH ethical hacking rigor to eradicate production regressions and deliver flawless user journeys.
+
+          </p>
+</div>
+<div class="lg:col-span-7 space-y-3">
+<div class="parrot-feature-pill">
+<i class="fa-solid fa-gauge-high text-xl text-[#00FFF0] shrink-0"></i>
+<div>
+<span class="font-bold text-[#00FFF0] text-sm">High-Speed Execution</span>
+<span class="text-slate-300 text-xs ml-2">Playwright parallel workers cut end-to-end suite runtime from 25m to 2.4m.</span>
+</div>
+</div>
+<div class="parrot-feature-pill">
+<i class="fa-solid fa-cubes text-xl text-[#00FFF0] shrink-0"></i>
+<div>
+<span class="font-bold text-[#00FFF0] text-sm">Modular Page Object Model</span>
+<span class="text-slate-300 text-xs ml-2">Single-source locator management and clean decoupled action wrappers.</span>
+</div>
+</div>
+<div class="parrot-feature-pill">
+<i class="fa-solid fa-shield-virus text-xl text-[#00FFF0] shrink-0"></i>
+<div>
+<span class="font-bold text-[#00FFF0] text-sm">Zero-Flakiness Locators</span>
+<span class="text-slate-300 text-xs ml-2">Auto-waiting locators and dynamic polling replacing brittle sleep delays.</span>
+</div>
+</div>
+<div class="parrot-feature-pill">
+<i class="fa-solid fa-cloud text-xl text-[#00FFF0] shrink-0"></i>
+<div>
+<span class="font-bold text-[#00FFF0] text-sm">CI/CD Automation Pipeline</span>
+<span class="text-slate-300 text-xs ml-2">Scheduled GitHub Actions workflow runs, automatic test artifact uploads, and live HTML reporting.</span>
+</div>
+</div>
+<div class="parrot-feature-pill">
+<i class="fa-solid fa-lock text-xl text-[#00FFF0] shrink-0"></i>
+<div>
+<span class="font-bold text-[#00FFF0] text-sm">Security &amp; Auth Hardened</span>
+<span class="text-slate-300 text-xs ml-2">Certified Ethical Hacker grounding to uncover unauthenticated route bypasses and OWASP flaws.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
