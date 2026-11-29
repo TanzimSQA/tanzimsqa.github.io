@@ -144,3 +144,20 @@ def test_no_background_square_grid_lines() -> None:
     css = (ROOT_DIR / "styles.css").read_text(encoding="utf-8")
     assert "bg-grid-blueprint" not in html
     assert "bg-grid-blueprint" not in css
+
+
+def test_wave2_interactive_controls_present() -> None:
+    soup = BeautifulSoup((ROOT_DIR / "index.html").read_text(encoding="utf-8"), "html.parser")
+    for elem_id in (
+        "certSearch",
+        "certMatchCount",
+        "btnToggleAllCerts",
+        "taxonomyGrid",
+        "articleSearch",
+        "articleMatchCount",
+        "btnToggleAllArticles",
+        "faqAccordion",
+        "sectionRail",
+    ):
+        assert soup.find(id=elem_id) is not None, f"Missing Wave 2 UI element: #{elem_id}"
+    assert len(soup.select(".faq-toggle")) == 4

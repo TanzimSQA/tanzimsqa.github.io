@@ -1236,3 +1236,136 @@ img, svg, video, canvas, audio, iframe, embed, object {
     transform: none !important;
   }
 }
+
+
+/* ==========================================================================
+   Wave 2 Craft: Smooth FAQ Accordions, Section Telemetry Rail & Card Polish
+   ========================================================================== */
+
+/* Smooth GPU Grid Accordion for FAQ */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-item.is-open {
+  border-color: rgba(0, 255, 240, 0.45);
+  box-shadow: 0 16px 40px -15px rgba(0, 255, 240, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.faq-item.is-open .faq-chevron {
+  transform: rotate(180deg);
+  border-color: rgba(0, 255, 240, 0.5);
+  background: rgba(0, 255, 240, 0.12);
+}
+
+/* Floating Right-Edge Section Telemetry Rail (Desktop 2XL+) */
+.section-rail {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px 6px;
+  border-radius: 9999px;
+  background: rgba(8, 13, 24, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 184, 219, 0.18);
+}
+
+.rail-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.4);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rail-dot:hover,
+.rail-dot.active {
+  background: #00FFF0;
+  border-color: #00FFF0;
+  box-shadow: 0 0 10px rgba(0, 255, 240, 0.85);
+  transform: scale(1.3);
+}
+
+.rail-label {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(8, 13, 24, 0.95);
+  border: 1px solid rgba(0, 255, 240, 0.35);
+  color: #e2e8f0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.rail-dot:hover .rail-label,
+.rail-dot:focus-visible .rail-label {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Luminous Section Top Hairlines */
+#main-content > section + section::before,
+#contact::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 1120px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 184, 219, 0.25) 25%, rgba(0, 255, 240, 0.55) 50%, rgba(99, 102, 241, 0.25) 75%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Subtle Card Entry Transition on Filter/Expand */
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-revealed {
+  animation: cardFadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-panel,
+  .faq-chevron,
+  .rail-dot,
+  .rail-label {
+    transition: none !important;
+  }
+  .card-revealed {
+    animation: none !important;
+  }
+}

@@ -4743,19 +4743,16 @@
 <!-- Right Column: Hero Copy, Typing Effect & CTAs -->
 <div class="lg:col-span-7 space-y-6 order-2 lg:order-2">
 <!-- Unified Human Greeting & Role Status Pill -->
-<div class="parrot-pill-badge inline-flex flex-wrap items-center gap-2 sm:gap-2.5 px-4 py-2 text-xs font-medium cyber-glow-pulse shadow-xl shadow-cyan-950/40">
+<div class="parrot-pill-badge inline-flex flex-wrap items-center gap-1.5 sm:gap-2 px-3.5 py-1.5 text-[11px] sm:text-xs font-medium cyber-glow-pulse shadow-xl shadow-cyan-950/40">
 <span class="animate-wave text-sm">👋</span>
 <span class="text-white font-semibold">Hi, I'm Tanzim Rahman</span>
 <span class="text-slate-500 hidden sm:inline">•</span>
 <span class="text-slate-200">SQA Engineer @ <strong class="text-white font-semibold">Koy Jabo</strong></span>
 <span class="text-slate-500 hidden sm:inline">•</span>
-<span class="text-slate-200">Founder &amp; Lead @ <a class="text-[#00FFF0] hover:underline font-semibold" href="https://www.linkedin.com/company/zerodefecthub/" rel="noopener noreferrer" target="_blank">ZeroDefect Hub</a> (<a class="text-blue-400 hover:underline font-normal" href="https://www.facebook.com/ZeroDefectHub" rel="noopener noreferrer" target="_blank" title="ZeroDefect Hub Facebook Page">FB Page</a>)</span>
-<span class="text-slate-500 hidden sm:inline">•</span>
-<span class="inline-flex items-center gap-1.5 text-emerald-400 font-mono font-semibold">
-<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-
-              Available for QA
-
+<span class="text-slate-200">Lead @ <a class="text-[#00FFF0] hover:underline font-semibold" href="https://www.linkedin.com/company/zerodefecthub/" rel="noopener noreferrer" target="_blank">ZeroDefect Hub</a></span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-mono text-[10px] font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Open to QA
             </span>
 </div>
 <!-- Kicker & Dynamic Typewriter Headline -->
@@ -5775,6 +5772,15 @@
 <button class="cert-filter-btn px-4 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all" data-cert-filter="security">Cybersecurity &amp; Fortinet (4)</button>
 <button class="cert-filter-btn px-4 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all" data-cert-filter="network">MikroTik &amp; Networks (3)</button>
 </div>
+<!-- Certifications Search & Match Status -->
+<div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-xl mx-auto">
+<div class="relative w-full sm:flex-1">
+<i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+<label class="sr-only" for="certSearch">Search certifications and credential IDs</label>
+<input class="w-full pl-9 pr-4 py-2 text-xs rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500/70 transition-all font-mono" id="certSearch" placeholder="Search JMeter, Postman, Anthropic, n8n, Fortinet..." type="text"/>
+</div>
+<span class="text-[11px] font-mono text-slate-400 shrink-0" id="certMatchCount">Showing 9 of 27 badges</span>
+</div>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="certGrid">
 <!-- 0000-F. Apache JMeter Autocorrelation Recorder - BlazeMeter University -->
@@ -6652,6 +6658,12 @@
 </div>
 </div>
 </div>
+<div class="mt-8 text-center" id="certToggleWrap">
+<button class="parrot-btn-outline inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-semibold text-purple-300 border border-purple-500/40 hover:border-purple-400 transition-all" id="btnToggleAllCerts" type="button">
+<i class="fa-solid fa-layer-group text-purple-400"></i>
+<span>Show All 27 Certifications</span>
+</button>
+</div>
 </div>
 </section>
 
@@ -7077,8 +7089,27 @@
 <p class="text-xs sm:text-sm text-slate-300 mt-2">
             In-depth practitioner architectures, automation frameworks, and defect isolation strategies authored by Tanzim Rahman on LinkedIn.
           </p>
+<!-- Taxonomy Filter & Live Search Toolbar -->
+<div class="mt-6 space-y-3">
+<div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-2xl mx-auto">
+<div class="relative w-full sm:flex-1">
+<i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+<label class="sr-only" for="articleSearch">Search SQA Taxonomy Guides</label>
+<input class="w-full pl-9 pr-4 py-2 text-xs rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500/70 transition-all font-mono" id="articleSearch" placeholder="Search 77 guides (e.g. Playwright, RAG, HNSW, Webhook, CI/CD)..." type="text"/>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+<span class="text-[11px] font-mono text-slate-400 shrink-0" id="articleMatchCount">Showing 9 of 77 guides</span>
+</div>
+<div class="flex flex-wrap justify-center gap-1.5">
+<button class="taxonomy-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/20 transition-all" data-tax-filter="all" type="button">All (77)</button>
+<button class="taxonomy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all" data-tax-filter="playwright" type="button">Playwright &amp; UI</button>
+<button class="taxonomy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all" data-tax-filter="api" type="button">API &amp; Performance</button>
+<button class="taxonomy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all" data-tax-filter="ai" type="button">AI, LLM &amp; RAG QA</button>
+<button class="taxonomy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all" data-tax-filter="security" type="button">Security &amp; Auth</button>
+<button class="taxonomy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all" data-tax-filter="data" type="button">Data &amp; CI/CD</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-6" id="taxonomyGrid">
 <!-- Guide 41 -->
 <article class="spotlight-card p-5 rounded-2xl border border-slate-800/90 bg-slate-900/50 backdrop-blur-xl hover:border-cyan-500/40 transition-all flex flex-col justify-between group">
 <div>
@@ -8928,6 +8959,12 @@
 </a>
 </article>
 </div>
+<div class="text-center mb-10" id="articleToggleWrap">
+<button class="parrot-btn-outline inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-semibold text-[#00FFF0] border border-cyan-500/40 hover:border-[#00FFF0] transition-all" id="btnToggleAllArticles" type="button">
+<i class="fa-solid fa-book-open text-[#00FFF0]"></i>
+<span>Expand All 77 Taxonomy Guides</span>
+</button>
+</div>
 </div>
 <!-- View All on LinkedIn Callout -->
 <div class="text-center pt-2">
@@ -8948,70 +8985,88 @@
 <span>Frequently Asked Questions</span>
 </div>
 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-
           About <span class="bg-gradient-to-r from-[#00FFF0] via-cyan-400 to-indigo-400 bg-clip-text text-transparent">Tanzim Rahman (TanzimSQA)</span>
 </h2>
 <p class="text-sm text-slate-400 mt-2 max-w-xl mx-auto">
-
           Key facts, professional background, and verified credentials for search engines and recruiters.
-
         </p>
 </div>
-<div class="space-y-4">
+<div class="space-y-3.5" id="faqAccordion">
 <!-- Q1 -->
-<div class="p-6 rounded-2xl border border-slate-800/90 bg-slate-900/50 backdrop-blur">
-<h3 class="text-lg font-bold text-white flex items-center gap-3">
-<span class="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-[#00FFF0] flex items-center justify-center text-xs font-mono">Q1</span>
-
-            Who is Tanzim Rahman (TanzimSQA)?
-
-          </h3>
-<p class="text-sm text-slate-300 mt-3 leading-relaxed">
+<div class="faq-item spotlight-card rounded-2xl border border-slate-800/90 bg-slate-900/60 backdrop-blur is-open">
+<button aria-controls="faq-panel-1" aria-expanded="true" class="faq-toggle w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 group" type="button">
+<h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-3">
+<span class="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-[#00FFF0] flex items-center justify-center text-xs font-mono shrink-0">Q1</span>
+<span>Who is Tanzim Rahman (TanzimSQA)?</span>
+</h3>
+<span class="faq-chevron w-7 h-7 rounded-lg bg-slate-950/80 border border-slate-800 flex items-center justify-center text-cyan-400 text-xs shrink-0 transition-transform duration-300">
+<i class="fa-solid fa-chevron-down"></i>
+</span>
+</button>
+<div class="faq-panel" id="faq-panel-1">
+<div class="faq-panel-inner">
+<p class="text-sm text-slate-300 px-5 sm:px-6 pb-5 sm:pb-6 pt-0 leading-relaxed">
 <b>Tanzim Rahman</b> (widely recognized online as <b>TanzimSQA</b>) is a dedicated <b>Software Quality Assurance (SQA) Engineer</b> at <b>Koy Jabo</b> based in Bangladesh. He specializes in enterprise Playwright test automation with Python, REST API validation with Postman, performance benchmarking with Apache JMeter, and thorough manual QA audits across the full STLC lifecycle.
-
-          </p>
+</p>
+</div>
+</div>
 </div>
 <!-- Q2 -->
-<div class="p-6 rounded-2xl border border-slate-800/90 bg-slate-900/50 backdrop-blur">
-<h3 class="text-lg font-bold text-white flex items-center gap-3">
-<span class="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-[#00FFF0] flex items-center justify-center text-xs font-mono">Q2</span>
-
-            What are Tanzim Rahman's core test automation and QA competencies?
-
-          </h3>
-<p class="text-sm text-slate-300 mt-3 leading-relaxed">
-
+<div class="faq-item spotlight-card rounded-2xl border border-slate-800/90 bg-slate-900/60 backdrop-blur">
+<button aria-controls="faq-panel-2" aria-expanded="false" class="faq-toggle w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 group" type="button">
+<h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-3">
+<span class="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-[#00FFF0] flex items-center justify-center text-xs font-mono shrink-0">Q2</span>
+<span>What are Tanzim Rahman's core test automation and QA competencies?</span>
+</h3>
+<span class="faq-chevron w-7 h-7 rounded-lg bg-slate-950/80 border border-slate-800 flex items-center justify-center text-cyan-400 text-xs shrink-0 transition-transform duration-300">
+<i class="fa-solid fa-chevron-down"></i>
+</span>
+</button>
+<div class="faq-panel" id="faq-panel-2">
+<div class="faq-panel-inner">
+<p class="text-sm text-slate-300 px-5 sm:px-6 pb-5 sm:pb-6 pt-0 leading-relaxed">
             Tanzim's primary technical competencies include <b>Playwright (Python/Pytest)</b> with Page Object Model architecture, <b>Postman &amp; Newman CLI</b> collection automation, <b>Apache JMeter</b> load testing, manual test case design (Equivalence Partitioning, Boundary Value Analysis), Jira defect management, and automated CI/CD quality gate enforcement via GitHub Actions.
-
-          </p>
+</p>
+</div>
+</div>
 </div>
 <!-- Q3 -->
-<div class="p-6 rounded-2xl border border-slate-800/90 bg-slate-900/50 backdrop-blur">
-<h3 class="text-lg font-bold text-white flex items-center gap-3">
-<span class="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-[#00FFF0] flex items-center justify-center text-xs font-mono">Q3</span>
-
-            Where can I inspect TanzimSQA's verified open source projects and reports?
-
-          </h3>
-<p class="text-sm text-slate-300 mt-3 leading-relaxed">
-
+<div class="faq-item spotlight-card rounded-2xl border border-slate-800/90 bg-slate-900/60 backdrop-blur">
+<button aria-controls="faq-panel-3" aria-expanded="false" class="faq-toggle w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 group" type="button">
+<h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-3">
+<span class="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-[#00FFF0] flex items-center justify-center text-xs font-mono shrink-0">Q3</span>
+<span>Where can I inspect TanzimSQA's verified open source projects and reports?</span>
+</h3>
+<span class="faq-chevron w-7 h-7 rounded-lg bg-slate-950/80 border border-slate-800 flex items-center justify-center text-cyan-400 text-xs shrink-0 transition-transform duration-300">
+<i class="fa-solid fa-chevron-down"></i>
+</span>
+</button>
+<div class="faq-panel" id="faq-panel-3">
+<div class="faq-panel-inner">
+<p class="text-sm text-slate-300 px-5 sm:px-6 pb-5 sm:pb-6 pt-0 leading-relaxed">
             You can inspect his public GitHub repositories at <a class="text-[#00FFF0] hover:underline font-mono" href="https://github.com/TanzimSQA" rel="noopener noreferrer" target="_blank">github.com/TanzimSQA</a>, and view live interactive test execution reports on this portfolio, including the <a class="text-cyan-400 hover:underline" href="https://tanzimsqa.github.io/saucedemo-playwright-automation/">SauceDemo Playwright Test Automation Suite</a> and the <a class="text-cyan-400 hover:underline" href="https://tanzimsqa.github.io/playwright-api-testing-framework/">Playwright API Testing Framework</a>.
-
-          </p>
+</p>
+</div>
+</div>
 </div>
 <!-- Q4 -->
-<div class="p-6 rounded-2xl border border-slate-800/90 bg-slate-900/50 backdrop-blur">
-<h3 class="text-lg font-bold text-white flex items-center gap-3">
-<span class="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-[#00FFF0] flex items-center justify-center text-xs font-mono">Q4</span>
-
-            How can employers or engineering teams contact Tanzim Rahman?
-
-          </h3>
-<p class="text-sm text-slate-300 mt-3 leading-relaxed">
-
+<div class="faq-item spotlight-card rounded-2xl border border-slate-800/90 bg-slate-900/60 backdrop-blur">
+<button aria-controls="faq-panel-4" aria-expanded="false" class="faq-toggle w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 group" type="button">
+<h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-3">
+<span class="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-[#00FFF0] flex items-center justify-center text-xs font-mono shrink-0">Q4</span>
+<span>How can employers or engineering teams contact Tanzim Rahman?</span>
+</h3>
+<span class="faq-chevron w-7 h-7 rounded-lg bg-slate-950/80 border border-slate-800 flex items-center justify-center text-cyan-400 text-xs shrink-0 transition-transform duration-300">
+<i class="fa-solid fa-chevron-down"></i>
+</span>
+</button>
+<div class="faq-panel" id="faq-panel-4">
+<div class="faq-panel-inner">
+<p class="text-sm text-slate-300 px-5 sm:px-6 pb-5 sm:pb-6 pt-0 leading-relaxed">
             Reach out directly via email at <a class="text-[#00FFF0] hover:underline font-mono" href="mailto:tanzimsqa@gmail.com">tanzimsqa@gmail.com</a>, connect on LinkedIn at <a class="text-blue-400 hover:underline font-mono" href="https://www.linkedin.com/in/tanzimsqa/" rel="noopener noreferrer" target="_blank">linkedin.com/in/tanzimsqa</a>, or connect via Facebook at <a class="text-blue-400 hover:underline font-mono" href="https://www.facebook.com/tanzim.rahman.sqa/" rel="noopener noreferrer" target="_blank">facebook.com/tanzim.rahman.sqa</a>.
-
-          </p>
+</p>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -9162,11 +9217,12 @@
 </section>
 <!-- Copyright & Bottom Nav -->
 <div class="border-t border-slate-800/80 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-<div>
-
-          © 2026 Tanzim Rahman. Engineered for high-confidence software quality.
-
-        </div>
+<div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+<span>© 2026 Tanzim Rahman. Engineered for high-confidence software quality.</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900/90 border border-cyan-500/25 text-[10px] font-mono text-cyan-300">
+<i class="fa-brands fa-python text-amber-400"></i> Built with Python &amp; Pytest
+</span>
+</div>
 <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 gap-y-2 text-center sm:text-right">
 <a class="hover:text-slate-300 transition-colors" href="https://github.com/TanzimSQA" rel="me noopener noreferrer" target="_blank" title="Tanzim Rahman on GitHub">GitHub (@TanzimSQA)</a>
 <a class="hover:text-slate-300 transition-colors" href="https://www.linkedin.com/in/tanzimsqa/" rel="me noopener noreferrer" target="_blank" title="Tanzim Rahman (Tanzim SQA) on LinkedIn">Tanzim Rahman (Tanzim SQA) on LinkedIn</a>
@@ -9196,7 +9252,19 @@
   </div>
 </div>
 
-  <!-- Toast Notification Popup -->
+  <!-- Floating Right-Edge Section Telemetry Rail (Desktop 2XL+) -->
+<nav aria-label="Section quick navigation rail" class="section-rail hidden 2xl:flex" id="sectionRail">
+<a class="rail-dot" data-rail-target="interactive-lab" href="#interactive-lab"><span class="rail-label">Live Lab</span></a>
+<a class="rail-dot" data-rail-target="expertise" href="#expertise"><span class="rail-label">Expertise</span></a>
+<a class="rail-dot" data-rail-target="projects" href="#projects"><span class="rail-label">Projects</span></a>
+<a class="rail-dot" data-rail-target="deliverables" href="#deliverables"><span class="rail-label">Deliverables</span></a>
+<a class="rail-dot" data-rail-target="credentials" href="#credentials"><span class="rail-label">Certifications</span></a>
+<a class="rail-dot" data-rail-target="experience" href="#experience"><span class="rail-label">Experience</span></a>
+<a class="rail-dot" data-rail-target="articles" href="#articles"><span class="rail-label">Articles</span></a>
+<a class="rail-dot" data-rail-target="faq" href="#faq"><span class="rail-label">FAQ</span></a>
+<a class="rail-dot" data-rail-target="contact" href="#contact"><span class="rail-label">Contact</span></a>
+</nav>
+<!-- Toast Notification Popup -->
 <div class="toast-notification" id="toastNotification">
 <div class="flex items-center gap-2" id="toastMsg">
 <i class="fa-solid fa-check text-cyan-400"></i>

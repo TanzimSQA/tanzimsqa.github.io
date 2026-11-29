@@ -161,8 +161,27 @@
 <p class="text-xs sm:text-sm text-slate-300 mt-2">
             In-depth practitioner architectures, automation frameworks, and defect isolation strategies authored by Tanzim Rahman on LinkedIn.
           </p>
+<!-- Taxonomy Filter & Live Search Toolbar -->
+<div class="mt-6 space-y-3">
+<div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-2xl mx-auto">
+<div class="relative w-full sm:flex-1">
+<i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+<label class="sr-only" for="articleSearch">Search SQA Taxonomy Guides</label>
+<input class="w-full pl-9 pr-4 py-2 text-xs rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500/70 transition-all font-mono" id="articleSearch" placeholder="Search 77 guides (e.g. Playwright, RAG, HNSW, Webhook, CI/CD)..." type="text"/>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+<span class="text-[11px] font-mono text-slate-400 shrink-0" id="articleMatchCount">Showing 9 of 77 guides</span>
+</div>
+<div class="flex flex-wrap justify-center gap-1.5">
+<button class="taxonomy-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/20 transition-all" data-tax-filter="all" type="button">All (77)</button>
+<button class="taxonomy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all" data-tax-filter="playwright" type="button">Playwright &amp; UI</button>
+<button class="taxonomy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all" data-tax-filter="api" type="button">API &amp; Performance</button>
+<button class="taxonomy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all" data-tax-filter="ai" type="button">AI, LLM &amp; RAG QA</button>
+<button class="taxonomy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all" data-tax-filter="security" type="button">Security &amp; Auth</button>
+<button class="taxonomy-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all" data-tax-filter="data" type="button">Data &amp; CI/CD</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-6" id="taxonomyGrid">
 <!-- Guide 41 -->
 <article class="spotlight-card p-5 rounded-2xl border border-slate-800/90 bg-slate-900/50 backdrop-blur-xl hover:border-cyan-500/40 transition-all flex flex-col justify-between group">
 <div>
@@ -2011,6 +2030,12 @@
 <i class="fa-solid fa-arrow-right text-[10px]"></i>
 </a>
 </article>
+</div>
+<div class="text-center mb-10" id="articleToggleWrap">
+<button class="parrot-btn-outline inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-semibold text-[#00FFF0] border border-cyan-500/40 hover:border-[#00FFF0] transition-all" id="btnToggleAllArticles" type="button">
+<i class="fa-solid fa-book-open text-[#00FFF0]"></i>
+<span>Expand All 77 Taxonomy Guides</span>
+</button>
 </div>
 </div>
 <!-- View All on LinkedIn Callout -->

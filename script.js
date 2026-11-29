@@ -154,6 +154,10 @@ document.addEventListener('DOMContentLoaded', () => {
       link.classList.toggle('text-slate-300', !isMatch);
     });
 
+    document.querySelectorAll('.rail-dot').forEach(dot => {
+      dot.classList.toggle('active', dot.getAttribute('data-rail-target') === currentId);
+    });
+
     scrollTicking = false;
   }
 
@@ -257,10 +261,56 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================================
-  // 7. Certifications Category Filter
+  // 7. Certifications Search, Category Filter & Expandable Grid
   // =========================================================================
   const certFilterBtns = document.querySelectorAll('.cert-filter-btn');
-  const certCards = document.querySelectorAll('.cert-card');
+  const certCards = Array.from(document.querySelectorAll('.cert-card'));
+  const certSearch = document.getElementById('certSearch');
+  const certMatchCount = document.getElementById('certMatchCount');
+  const btnToggleAllCerts = document.getElementById('btnToggleAllCerts');
+
+  let activeCertFilter = 'all';
+  let certExpanded = false;
+
+  function applyCertFilters() {
+    const query = certSearch ? certSearch.value.trim().toLowerCase() : '';
+    const isUnfilteredAll = activeCertFilter === 'all' && query === '';
+    const limit = isUnfilteredAll && !certExpanded ? 9 : Infinity;
+
+    let matchingTotal = 0;
+    let shownCount = 0;
+
+    certCards.forEach(card => {
+      const category = card.getAttribute('data-cert-category') || '';
+      const matchesCat = activeCertFilter === 'all' || category === activeCertFilter;
+      const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
+
+      if (matchesCat && matchesQuery) {
+        matchingTotal++;
+        if (shownCount < limit) {
+          card.style.display = '';
+          shownCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    if (certMatchCount) {
+      certMatchCount.textContent = `Showing ${shownCount} of ${matchingTotal} badges`;
+    }
+    if (btnToggleAllCerts) {
+      btnToggleAllCerts.style.display = isUnfilteredAll && matchingTotal > 9 ? '' : 'none';
+      const label = btnToggleAllCerts.querySelector('span');
+      if (label) {
+        label.textContent = certExpanded
+          ? 'Show Top 9 Featured Certifications'
+          : `Show All ${matchingTotal} Certifications`;
+      }
+    }
+  }
 
   certFilterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -271,15 +321,122 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.add('active', 'bg-gradient-to-r', 'from-purple-500', 'to-indigo-600', 'text-white', 'shadow-md', 'shadow-purple-500/20');
       btn.classList.remove('bg-slate-900', 'text-slate-300', 'border-slate-800');
 
-      const filter = btn.getAttribute('data-cert-filter');
-      certCards.forEach(card => {
-        const category = card.getAttribute('data-cert-category');
-        if (filter === 'all' || category === filter) {
-          card.style.display = '';
+      activeCertFilter = btn.getAttribute('data-cert-filter') || 'all';
+      applyCertFilters();
+    });
+  });
+
+  if (certSearch) {
+    certSearch.addEventListener('input', applyCertFilters);
+  }
+  if (btnToggleAllCerts) {
+    btnToggleAllCerts.addEventListener('click', () => {
+      certExpanded = !certExpanded;
+      applyCertFilters();
+    });
+  }
+  if (certCards.length > 0) {
+    applyCertFilters();
+  }
+
+  // =========================================================================
+  // 7B. SQA Taxonomy Guides Search, Topic Filter & Expandable Grid (77 Guides)
+  // =========================================================================
+  const taxonomyGrid = document.getElementById('taxonomyGrid');
+  const articleSearch = document.getElementById('articleSearch');
+  const articleMatchCount = document.getElementById('articleMatchCount');
+  const btnToggleAllArticles = document.getElementById('btnToggleAllArticles');
+  const taxFilterBtns = document.querySelectorAll('.taxonomy-filter-btn');
+
+  if (taxonomyGrid) {
+    const taxCards = Array.from(taxonomyGrid.querySelectorAll('article'));
+    const topicRules = {
+      playwright: /\b(playwright|browser|e2e|dom|css|aria|a11y|accessibility|visual|shadow|iframe|viewport|mobile|responsive|layout|scroll|focus|keyboard|locator|storagestate)\b/i,
+      api: /\b(api|rest|graphql|grpc|webhook|websocket|postman|newman|jmeter|load|latency|performance|rate limit|http|sse|stream|idempotency|pagination)\b/i,
+      ai: /\b(ai|llm|rag|vector|hnsw|embedding|prompt|agent|mcp|eval|hallucination|token|semantic|retrieval|recall@k|pgvector|rerank)\b/i,
+      security: /\b(auth|oauth|jwt|csrf|xss|cors|rbac|security|csp|session|cookie|tls|ssl|ssrf|injection|crypt|pentest|secret|sanitiz)\b/i,
+      data: /\b(ci\/cd|github actions|docker|postgres|sql|redis|database|migration|cache|schema|queue|kafka|cron|backup|observability|telemetry|transaction|index)\b/i
+    };
+
+    let activeTaxFilter = 'all';
+    let articlesExpanded = false;
+
+    function applyArticleFilters() {
+      const query = articleSearch ? articleSearch.value.trim().toLowerCase() : '';
+      const isUnfilteredAll = activeTaxFilter === 'all' && query === '';
+      const limit = isUnfilteredAll && !articlesExpanded ? 9 : Infinity;
+
+      let matchingTotal = 0;
+      let shownCount = 0;
+
+      taxCards.forEach(card => {
+        const text = card.textContent || '';
+        const matchesTopic = activeTaxFilter === 'all' || (topicRules[activeTaxFilter] && topicRules[activeTaxFilter].test(text));
+        const matchesQuery = !query || text.toLowerCase().includes(query);
+
+        if (matchesTopic && matchesQuery) {
+          matchingTotal++;
+          if (shownCount < limit) {
+            card.style.display = '';
+            shownCount++;
+          } else {
+            card.style.display = 'none';
+          }
         } else {
           card.style.display = 'none';
         }
       });
+
+      if (articleMatchCount) {
+        articleMatchCount.textContent = `Showing ${shownCount} of ${matchingTotal} guides`;
+      }
+      if (btnToggleAllArticles) {
+        btnToggleAllArticles.style.display = isUnfilteredAll && matchingTotal > 9 ? '' : 'none';
+        const label = btnToggleAllArticles.querySelector('span');
+        if (label) {
+          label.textContent = articlesExpanded
+            ? 'Collapse to Top 9 Featured Guides'
+            : `Expand All ${matchingTotal} Taxonomy Guides`;
+        }
+      }
+    }
+
+    taxFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        taxFilterBtns.forEach(b => {
+          b.classList.remove('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-blue-600', 'text-white', 'shadow-md', 'shadow-cyan-500/20');
+          b.classList.add('bg-slate-900', 'text-slate-300', 'border-slate-800');
+        });
+        btn.classList.add('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-blue-600', 'text-white', 'shadow-md', 'shadow-cyan-500/20');
+        btn.classList.remove('bg-slate-900', 'text-slate-300', 'border-slate-800');
+
+        activeTaxFilter = btn.getAttribute('data-tax-filter') || 'all';
+        applyArticleFilters();
+      });
+    });
+
+    if (articleSearch) {
+      articleSearch.addEventListener('input', applyArticleFilters);
+    }
+    if (btnToggleAllArticles) {
+      btnToggleAllArticles.addEventListener('click', () => {
+        articlesExpanded = !articlesExpanded;
+        applyArticleFilters();
+      });
+    }
+    applyArticleFilters();
+  }
+
+  // =========================================================================
+  // 7C. Smooth FAQ Accordion
+  // =========================================================================
+  document.querySelectorAll('.faq-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      if (!item) return;
+      const willOpen = !item.classList.contains('is-open');
+      item.classList.toggle('is-open', willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
     });
   });
 
