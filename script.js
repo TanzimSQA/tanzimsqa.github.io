@@ -240,6 +240,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (skillMatchCount) {
       skillMatchCount.textContent = `Showing ${visibleCount} competencies`;
     }
+    const skillsEmptyState = document.getElementById('skillsEmptyState');
+    if (skillsEmptyState) {
+      skillsEmptyState.classList.toggle('hidden', visibleCount > 0);
+    }
+  }
+
+  const btnResetSkills = document.getElementById('btnResetSkills');
+  if (btnResetSkills) {
+    btnResetSkills.addEventListener('click', () => {
+      if (skillSearch) skillSearch.value = '';
+      const allBtn = document.querySelector('.comp-filter-btn[data-filter="all"]');
+      if (allBtn) allBtn.click();
+      else applySkillFilters();
+    });
   }
 
   if (skillSearch) {
@@ -301,6 +315,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (certMatchCount) {
       certMatchCount.textContent = `Showing ${shownCount} of ${matchingTotal} badges`;
     }
+    const certEmptyState = document.getElementById('certEmptyState');
+    if (certEmptyState) {
+      certEmptyState.classList.toggle('hidden', matchingTotal > 0);
+    }
     if (btnToggleAllCerts) {
       btnToggleAllCerts.style.display = isUnfilteredAll && matchingTotal > 9 ? '' : 'none';
       const label = btnToggleAllCerts.querySelector('span');
@@ -310,6 +328,16 @@ document.addEventListener('DOMContentLoaded', () => {
           : `Show All ${matchingTotal} Certifications`;
       }
     }
+  }
+
+  const btnResetCerts = document.getElementById('btnResetCerts');
+  if (btnResetCerts) {
+    btnResetCerts.addEventListener('click', () => {
+      if (certSearch) certSearch.value = '';
+      const allBtn = document.querySelector('.cert-filter-btn[data-cert-filter="all"]');
+      if (allBtn) allBtn.click();
+      else applyCertFilters();
+    });
   }
 
   certFilterBtns.forEach(btn => {
@@ -390,6 +418,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (articleMatchCount) {
         articleMatchCount.textContent = `Showing ${shownCount} of ${matchingTotal} guides`;
       }
+      const articlesEmptyState = document.getElementById('articlesEmptyState');
+      if (articlesEmptyState) {
+        articlesEmptyState.classList.toggle('hidden', matchingTotal > 0);
+      }
       if (btnToggleAllArticles) {
         btnToggleAllArticles.style.display = isUnfilteredAll && matchingTotal > 9 ? '' : 'none';
         const label = btnToggleAllArticles.querySelector('span');
@@ -399,6 +431,16 @@ document.addEventListener('DOMContentLoaded', () => {
             : `Expand All ${matchingTotal} Taxonomy Guides`;
         }
       }
+    }
+
+    const btnResetArticles = document.getElementById('btnResetArticles');
+    if (btnResetArticles) {
+      btnResetArticles.addEventListener('click', () => {
+        if (articleSearch) articleSearch.value = '';
+        const allBtn = document.querySelector('.taxonomy-filter-btn[data-tax-filter="all"]');
+        if (allBtn) allBtn.click();
+        else applyArticleFilters();
+      });
     }
 
     taxFilterBtns.forEach(btn => {
@@ -441,16 +483,18 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================================
-  // 8. Interactive Live Engineering Lab (4 Tabs)
+  // 8. Interactive Live Engineering Lab (5 Tabs + CI/CD Pipeline Gate)
   // =========================================================================
   const labTabs = [
     { btnId: 'btnTabPlaywright', panelId: 'panelPlaywright', title: 'saucedemo-e2e-suite :: pytest v9.1.1 (Python 3.11)' },
     { btnId: 'btnTabApi', panelId: 'panelApi', title: 'railway-api-assertions :: newman CLI v6.1 & Postman v12' },
     { btnId: 'btnTabJmeter', panelId: 'panelJmeter', title: 'concurrency-stress-test :: apache jmeter v5.6' },
-    { btnId: 'btnTabJira', panelId: 'panelJira', title: 'stlc-defect-lifecycle :: jira software enterprise' }
+    { btnId: 'btnTabJira', panelId: 'panelJira', title: 'stlc-defect-lifecycle :: jira software enterprise' },
+    { btnId: 'btnTabComponent', panelId: 'panelComponent', title: 'component-isolation-gate :: SpringBootTest / Jest / RTL' }
   ];
 
   const terminalTitle = document.getElementById('terminalTitle');
+  const activeTabClasses = ['active', 'bg-gradient-to-r', 'from-[#00FFF0]', 'to-[#02ABB5]', 'text-[#03232E]', 'shadow-md', 'shadow-cyan-500/25'];
 
   labTabs.forEach(tab => {
     const btn = document.getElementById(tab.btnId);
@@ -462,13 +506,13 @@ document.addEventListener('DOMContentLoaded', () => {
           const b = document.getElementById(t.btnId);
           const p = document.getElementById(t.panelId);
           if (b) {
-            b.classList.remove('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-blue-600', 'text-white', 'shadow-md', 'shadow-cyan-500/20');
+            b.classList.remove(...activeTabClasses);
             b.classList.add('text-slate-400');
           }
           if (p) p.classList.add('hidden');
         });
 
-        btn.classList.add('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-blue-600', 'text-white', 'shadow-md', 'shadow-cyan-500/20');
+        btn.classList.add(...activeTabClasses);
         btn.classList.remove('text-slate-400');
         panel.classList.remove('hidden');
 
@@ -480,6 +524,37 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   });
+
+  function setPipelineStageState(stageIdx, state) {
+    const stageEl = document.getElementById(`pipeStage${stageIdx}`);
+    if (!stageEl) return;
+    stageEl.classList.remove('is-running', 'is-passed', 'is-failed');
+    if (state) stageEl.classList.add(state);
+    const icon = stageEl.querySelector('i');
+    if (!icon) return;
+    if (state === 'is-running') {
+      icon.className = 'fa-solid fa-spinner fa-spin text-[9px]';
+    } else if (state === 'is-failed') {
+      icon.className = 'fa-solid fa-xmark text-[9px]';
+    } else {
+      icon.className = 'fa-solid fa-check text-[9px]';
+    }
+  }
+
+  function animatePipelineSequence(failStage = null) {
+    [1, 2, 3, 4, 5].forEach(idx => setPipelineStageState(idx, 'is-running'));
+    [1, 2, 3, 4, 5].forEach((idx, pos) => {
+      setTimeout(() => {
+        if (failStage && idx === failStage) {
+          setPipelineStageState(idx, 'is-failed');
+        } else if (failStage && idx > failStage) {
+          setPipelineStageState(idx, '');
+        } else {
+          setPipelineStageState(idx, 'is-passed');
+        }
+      }, 220 * (pos + 1));
+    });
+  }
 
   // -------------------------------------------------------------------------
   // 8A. Tab 1: Playwright Test Suite Simulator
@@ -537,6 +612,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const suiteKey = testSuiteSelect ? testSuiteSelect.value : 'full';
       const steps = suiteCatalog[suiteKey] || suiteCatalog.full;
+      animatePipelineSequence();
 
       btnRunTests.disabled = true;
       btnRunTestsText.textContent = 'Running Playwright...';
@@ -693,7 +769,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const key = apiEndpointSelect ? apiEndpointSelect.value : 'railway';
         updateApiView(key);
         btnSendApiRequest.disabled = false;
-        btnSendApiRequest.innerHTML = '<i class="fa-solid fa-check text-[10px] text-emerald-400"></i> Passed (200 OK)';
+        btnSendApiRequest.innerHTML = '<i class="fa-solid fa-check text-[10px] text-[#03232E]"></i> Passed (200 OK)';
         showToast('API Assertion Passed: 4/4 test criteria met!', 'fa-solid fa-network-wired text-emerald-400');
         setTimeout(() => {
           btnSendApiRequest.innerHTML = '<i class="fa-solid fa-paper-plane text-[10px]"></i> Send & Assert';
@@ -861,6 +937,133 @@ document.addEventListener('DOMContentLoaded', () => {
     jiraTicketSelect.addEventListener('change', (e) => {
       updateJiraTicket(e.target.value);
     });
+  }
+
+  // -------------------------------------------------------------------------
+  // 8E. Tab 5: Automated Component Testing & In-Memory Isolation Gate
+  // -------------------------------------------------------------------------
+  const compStackSelect = document.getElementById('compStackSelect');
+  const compFaultSelect = document.getElementById('compFaultSelect');
+  const btnRunComponentGate = document.getElementById('btnRunComponentGate');
+  const compModuleTitle = document.getElementById('compModuleTitle');
+  const compModuleMeta = document.getElementById('compModuleMeta');
+  const compMockList = document.getElementById('compMockList');
+  const compGateVerdict = document.getElementById('compGateVerdict');
+  const compGateSub = document.getElementById('compGateSub');
+  const compTraceLog = document.getElementById('compTraceLog');
+
+  const componentScenarios = {
+    spring: {
+      title: 'CheckoutController + TaxService',
+      meta: 'Real DI wiring, DTO serialization & Bean Validation',
+      mocks: ['Mockito: PaymentGatewayClient', 'In-Memory: H2 Ledger Repository'],
+      healthyLogs: [
+        { text: '$ mvn test -Dtest=CheckoutComponentTest # In-memory SpringBootTest context', cls: 'text-cyan-300' },
+        { text: '[MOCK] PaymentGatewayClient stubbed via Mockito (0ms network overhead)', cls: 'text-slate-400' },
+        { text: 'PASSED shouldCalculate8PercentTaxAndEmitOrderReceipt (11ms)', cls: 'text-emerald-400' },
+        { text: 'PASSED shouldRejectInvalidCouponCodeWith400ValidationError (7ms)', cls: 'text-emerald-400' }
+      ],
+      faultLogs: [
+        { text: '$ mvn test -Dtest=CheckoutComponentTest # Fault Injection: 503 Timeout', cls: 'text-cyan-300' },
+        { text: '[FAULT] PaymentGatewayClient mock returning HTTP 503 Service Unavailable', cls: 'text-amber-300' },
+        { text: 'CAUGHT BOUNDARY DEFECT: CircuitBreaker fallback returned 500 instead of 503 Retry-After (14ms)', cls: 'text-rose-400 font-bold' },
+        { text: 'BLOCKED MERGE: Defect isolated in-memory before staging deployment.', cls: 'text-rose-300' }
+      ],
+      healthyTime: '18ms',
+      faultTime: '14ms'
+    },
+    jest: {
+      title: 'SessionTokenService + RetryQueue',
+      meta: 'Async promise resolution, backoff timers & state stores',
+      mocks: ['jest.mock: Auth0 OAuth Client', 'Fake Timers: jest.useFakeTimers()'],
+      healthyLogs: [
+        { text: '$ npx jest src/services/__tests__/session.component.test.ts', cls: 'text-cyan-300' },
+        { text: '[MOCK] Auth0 client isolated via jest.mock; fake timers armed', cls: 'text-slate-400' },
+        { text: 'PASS shouldRefreshExpiringJwtWithoutDuplicateRequests (9ms)', cls: 'text-emerald-400' },
+        { text: 'PASS shouldFlushQueuedMutationsInFifoOrder (6ms)', cls: 'text-emerald-400' }
+      ],
+      faultLogs: [
+        { text: '$ npx jest src/services/__tests__/session.component.test.ts # Fault: 503', cls: 'text-cyan-300' },
+        { text: '[FAULT] Mocked Auth0 refresh endpoint throwing 503 Gateway Timeout', cls: 'text-amber-300' },
+        { text: 'CAUGHT BOUNDARY DEFECT: Token mutex failed to unlock after 3rd retry (12ms)', cls: 'text-rose-400 font-bold' },
+        { text: 'BLOCKED MERGE: Prevented production infinite spin-loop in milliseconds.', cls: 'text-rose-300' }
+      ],
+      healthyTime: '15ms',
+      faultTime: '12ms'
+    },
+    rtl: {
+      title: '<SeatCheckoutForm /> Component Tree',
+      meta: 'Accessible DOM queries (getByRole), userEvent & state transitions',
+      mocks: ['MSW Handler: POST /api/v1/seats/lock', 'Virtual DOM: jsdom Isolated Env'],
+      healthyLogs: [
+        { text: '$ npx vitest run SeatCheckoutForm.test.tsx', cls: 'text-cyan-300' },
+        { text: '[MOCK] MSW intercepting POST /api/v1/seats/lock in-memory', cls: 'text-slate-400' },
+        { text: 'PASS renders total fare and disables duplicate submit on click (21ms)', cls: 'text-emerald-400' },
+        { text: 'PASS announces accessible validation errors via aria-live (14ms)', cls: 'text-emerald-400' }
+      ],
+      faultLogs: [
+        { text: '$ npx vitest run SeatCheckoutForm.test.tsx # Fault: 503 Timeout', cls: 'text-cyan-300' },
+        { text: '[FAULT] MSW returning 503 on POST /api/v1/seats/lock', cls: 'text-amber-300' },
+        { text: 'CAUGHT BOUNDARY DEFECT: Submit spinner stayed locked; retry button unreachable (19ms)', cls: 'text-rose-400 font-bold' },
+        { text: 'BLOCKED MERGE: UI resilience regression caught locally in jsdom.', cls: 'text-rose-300' }
+      ],
+      healthyTime: '35ms',
+      faultTime: '19ms'
+    }
+  };
+
+  function runComponentSimulation() {
+    const stackKey = compStackSelect ? compStackSelect.value : 'spring';
+    const isFault = compFaultSelect && compFaultSelect.value === 'timeout';
+    const cfg = componentScenarios[stackKey] || componentScenarios.spring;
+
+    if (compModuleTitle) compModuleTitle.textContent = cfg.title;
+    if (compModuleMeta) compModuleMeta.textContent = cfg.meta;
+    if (compMockList) {
+      compMockList.innerHTML = cfg.mocks.map(m => {
+        const parts = m.split(':');
+        return `<div><span class="text-amber-300">${parts[0]}:</span>${parts.slice(1).join(':')}</div>`;
+      }).join('');
+    }
+    if (compGateVerdict) {
+      if (isFault) {
+        compGateVerdict.textContent = `CAUGHT · ${cfg.faultTime}`;
+        compGateVerdict.className = 'text-xl font-extrabold text-rose-400';
+      } else {
+        compGateVerdict.textContent = `PASS · ${cfg.healthyTime}`;
+        compGateVerdict.className = 'text-xl font-extrabold text-emerald-400';
+      }
+    }
+    if (compGateSub) {
+      compGateSub.textContent = isFault
+        ? 'Mock fault trapped at component boundary'
+        : 'Zero live network or DB calls';
+    }
+    if (compTraceLog) {
+      compTraceLog.innerHTML = '';
+      const lines = isFault ? cfg.faultLogs : cfg.healthyLogs;
+      lines.forEach(item => {
+        const line = document.createElement('div');
+        line.className = `test-pass-item ${item.cls}`;
+        line.textContent = item.text;
+        compTraceLog.appendChild(line);
+      });
+    }
+    animatePipelineSequence(isFault ? 2 : null);
+    showToast(
+      isFault ? 'Component Gate caught mocked 503 boundary defect!' : 'In-memory Component Gate passed with 0ms network overhead!',
+      isFault ? 'fa-solid fa-shield-halved text-rose-400' : 'fa-solid fa-cubes text-emerald-400'
+    );
+  }
+
+  if (btnRunComponentGate) {
+    btnRunComponentGate.addEventListener('click', runComponentSimulation);
+  }
+  if (compStackSelect) {
+    compStackSelect.addEventListener('change', runComponentSimulation);
+  }
+  if (compFaultSelect) {
+    compFaultSelect.addEventListener('change', runComponentSimulation);
   }
 
   // =========================================================================
@@ -1147,13 +1350,14 @@ document.addEventListener('DOMContentLoaded', () => {
       { label: 'Inspect Postman REST API Assertions', group: 'Live Lab', icon: 'fa-solid fa-network-wired text-cyan-400', shortcut: 'Lab #2', run: () => { document.getElementById('interactive-lab')?.scrollIntoView({ behavior: 'smooth' }); document.getElementById('btnTabApi')?.click(); } },
       { label: 'Open JMeter Load & Stress Benchmark', group: 'Live Lab', icon: 'fa-solid fa-gauge-high text-purple-400', shortcut: 'Lab #3', run: () => { document.getElementById('interactive-lab')?.scrollIntoView({ behavior: 'smooth' }); document.getElementById('btnTabJmeter')?.click(); } },
       { label: 'Inspect Jira Defect Lifecycle (RAIL-104)', group: 'Live Lab', icon: 'fa-solid fa-bug text-rose-400', shortcut: 'Lab #4', run: () => { document.getElementById('interactive-lab')?.scrollIntoView({ behavior: 'smooth' }); document.getElementById('btnTabJira')?.click(); } },
+      { label: 'Run Automated Component & CI Gate', group: 'Live Lab', icon: 'fa-solid fa-cubes text-[#00FFF0]', shortcut: 'Lab #5', run: () => { document.getElementById('interactive-lab')?.scrollIntoView({ behavior: 'smooth' }); document.getElementById('btnTabComponent')?.click(); runComponentSimulation(); } },
       { label: 'Jump to Technical Expertise & Toolchain', group: 'Navigate', icon: 'fa-solid fa-microchip text-cyan-400', shortcut: '#expertise', run: () => document.getElementById('expertise')?.scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Jump to Featured Frameworks & Projects', group: 'Navigate', icon: 'fa-solid fa-cubes text-indigo-400', shortcut: '#projects', run: () => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Jump to Verified Deliverables & Workbooks', group: 'Navigate', icon: 'fa-brands fa-google-drive text-emerald-400', shortcut: '#deliverables', run: () => document.getElementById('deliverables')?.scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Jump to Certifications (27 Badges)', group: 'Navigate', icon: 'fa-solid fa-award text-purple-400', shortcut: '#credentials', run: () => document.getElementById('credentials')?.scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Jump to Experience & Education', group: 'Navigate', icon: 'fa-solid fa-briefcase text-amber-400', shortcut: '#experience', run: () => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Jump to SQA Articles & Publications', group: 'Navigate', icon: 'fa-brands fa-linkedin text-blue-400', shortcut: '#articles', run: () => document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' }) },
-      { label: 'Jump to Official Verified Accounts', group: 'Navigate', icon: 'fa-solid fa-shield-check text-cyan-400', shortcut: '#official-accounts', run: () => document.getElementById('official-accounts')?.scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Jump to Official Verified Accounts', group: 'Navigate', icon: 'fa-solid fa-shield-halved text-cyan-400', shortcut: '#official-accounts', run: () => document.getElementById('official-accounts')?.scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Copy Email (tanzimsqa@gmail.com)', group: 'Action', icon: 'fa-regular fa-copy text-emerald-400', shortcut: 'Copy', run: () => document.querySelector('.copy-email-btn')?.click() },
       { label: 'Open GitHub Profile (@TanzimSQA)', group: 'External', icon: 'fa-brands fa-github text-white', shortcut: 'New Tab', run: () => window.open('https://github.com/TanzimSQA', '_blank', 'noopener,noreferrer') },
       { label: 'Open LinkedIn Profile (/in/tanzimsqa)', group: 'External', icon: 'fa-brands fa-linkedin text-blue-400', shortcut: 'New Tab', run: () => window.open('https://www.linkedin.com/in/tanzimsqa/', '_blank', 'noopener,noreferrer') },
@@ -1282,5 +1486,84 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   });
+
+  // =========================================================================
+  // 17. Credential Quick-View Inspector Modal
+  // =========================================================================
+  const certPreviewModal = document.getElementById('certPreviewModal');
+  const closeCertModalBtn = document.getElementById('closeCertModalBtn');
+  if (certPreviewModal && certCards.length > 0) {
+    const certModalIssuer = document.getElementById('certModalIssuer');
+    const certModalTitle = document.getElementById('certModalTitle');
+    const certModalMeta = document.getElementById('certModalMeta');
+    const certModalDesc = document.getElementById('certModalDesc');
+    const certModalTags = document.getElementById('certModalTags');
+    const certModalActions = document.getElementById('certModalActions');
+
+    function closeCertModal() {
+      certPreviewModal.classList.remove('open');
+      certPreviewModal.setAttribute('aria-hidden', 'true');
+    }
+
+    function openCertModal(card) {
+      const issuerEl = card.querySelector('.uppercase');
+      const titleEl = card.querySelector('h3');
+      const metaEl = card.querySelector('p.text-\\[11px\\]');
+      const descEl = card.querySelector('p.text-xs');
+      const tagEls = Array.from(card.querySelectorAll('span.px-2'));
+      const linkEls = Array.from(card.querySelectorAll('a[href]'));
+
+      if (certModalIssuer) certModalIssuer.textContent = issuerEl ? issuerEl.textContent.trim() : 'Verified Credential';
+      if (certModalTitle) certModalTitle.textContent = titleEl ? titleEl.textContent.trim() : '';
+      if (certModalMeta) certModalMeta.textContent = metaEl ? metaEl.textContent.replace(/\s+/g, ' ').trim() : '';
+      if (certModalDesc) certModalDesc.textContent = descEl ? descEl.textContent.trim() : '';
+
+      if (certModalTags) {
+        certModalTags.innerHTML = '';
+        tagEls.forEach(tag => {
+          const pill = document.createElement('span');
+          pill.className = 'px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/25';
+          pill.textContent = tag.textContent.trim();
+          certModalTags.appendChild(pill);
+        });
+      }
+
+      if (certModalActions) {
+        certModalActions.innerHTML = '';
+        linkEls.forEach((lnk, idx) => {
+          const a = document.createElement('a');
+          a.href = lnk.href;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = idx === 0
+            ? 'btn-shimmer inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-[#03232E] bg-gradient-to-r from-[#00FFF0] to-[#05D69E]'
+            : 'parrot-btn-outline inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold';
+          a.innerHTML = lnk.innerHTML;
+          certModalActions.appendChild(a);
+        });
+      }
+
+      certPreviewModal.classList.add('open');
+      certPreviewModal.setAttribute('aria-hidden', 'false');
+    }
+
+    certCards.forEach(card => {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        openCertModal(card);
+      });
+    });
+
+    if (closeCertModalBtn) closeCertModalBtn.addEventListener('click', closeCertModal);
+    certPreviewModal.addEventListener('click', (e) => {
+      if (e.target === certPreviewModal) closeCertModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && certPreviewModal.classList.contains('open')) {
+        closeCertModal();
+      }
+    });
+  }
 
 });

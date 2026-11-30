@@ -161,3 +161,24 @@ def test_wave2_interactive_controls_present() -> None:
     ):
         assert soup.find(id=elem_id) is not None, f"Missing Wave 2 UI element: #{elem_id}"
     assert len(soup.select(".faq-toggle")) == 4
+
+
+def test_wave3_advanced_ui_upgrades_present() -> None:
+    soup = BeautifulSoup((ROOT_DIR / "index.html").read_text(encoding="utf-8"), "html.parser")
+    for elem_id in (
+        "pipelineFlowBar",
+        "btnTabComponent",
+        "panelComponent",
+        "compStackSelect",
+        "compFaultSelect",
+        "btnRunComponentGate",
+        "certPreviewModal",
+        "skillsEmptyState",
+        "certEmptyState",
+        "articlesEmptyState",
+    ):
+        assert soup.find(id=elem_id) is not None, f"Missing Wave 3 UI element: #{elem_id}"
+    html = (ROOT_DIR / "index.html").read_text(encoding="utf-8")
+    assert "Space+Grotesk" in html or "Space Grotesk" in html
+    assert "playwright-api-testing-framework" in html
+    assert "7533001018826113024" in html
