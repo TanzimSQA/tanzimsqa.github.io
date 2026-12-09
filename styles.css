@@ -478,12 +478,19 @@ header + main > section:first-of-type,
   filter: blur(50px);
 }
 
-/* ParrotSec Cyber Gradient Glowing Text */
+/* ParrotSec Cyber Gradient Glowing Text with Subtle Shimmer */
+@keyframes gradientShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
 .text-parrot-gradient {
-  background: linear-gradient(99.16deg, #00FFF0 20%, #05D69E 85%);
+  background: linear-gradient(110deg, #00FFF0 0%, #05D69E 38%, #38bdf8 70%, #00FFF0 100%);
+  background-size: 220% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 20px rgba(0, 255, 240, 0.4));
+  filter: drop-shadow(0 0 20px rgba(0, 255, 240, 0.42));
+  animation: gradientShimmer 8s ease-in-out infinite;
 }
 
 .text-glow-parrot {
@@ -621,24 +628,45 @@ header + main > section:first-of-type,
   pointer-events: none;
 }
 
-/* ParrotSec Rectangular Action Button (Download/Action button style on parrotsec.org) */
+/* ParrotSec Signature Rectangular Action Button with Specular Sheen */
 .parrot-btn-rect {
-  background: #00FFF0 !important;
+  background: linear-gradient(135deg, #00FFF0 0%, #06d6c9 100%) !important;
   color: #03232E !important;
   font-weight: 700 !important;
-  border-radius: 8px !important;
+  border-radius: 10px !important;
   padding: 10px 22px !important;
   display: inline-flex;
   align-items: center;
   gap: 8px !important;
-  box-shadow: 0 0 25px rgba(0, 255, 240, 0.35) !important;
-  transition: all 0.25s ease !important;
+  box-shadow: 0 0 25px rgba(0, 255, 240, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
   border: none !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.parrot-btn-rect::after,
+.parrot-btn-primary::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: rotate(25deg);
+  transition: left 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.parrot-btn-rect:hover::after,
+.parrot-btn-primary:hover::after {
+  left: 135%;
 }
 
 .parrot-btn-rect:hover {
-  background: #05D69E !important;
-  box-shadow: 0 0 35px rgba(5, 214, 158, 0.55) !important;
+  background: linear-gradient(135deg, #05D69E 0%, #00FFF0 100%) !important;
+  box-shadow: 0 0 36px rgba(5, 214, 158, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
   transform: translateY(-2px) !important;
 }
 
@@ -1247,7 +1275,63 @@ img, svg, video, canvas, audio, iframe, embed, object {
 }
 
 /* Reduced Motion Accessibility Safeguard */
+/* Hero Atmospheric Aurora Mesh */
+.hero-aurora-mesh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 55% at 22% 28%, rgba(0, 255, 240, 0.11) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 78% 22%, rgba(56, 189, 248, 0.1) 0%, transparent 62%),
+    radial-gradient(ellipse 50% 45% at 55% 82%, rgba(16, 185, 129, 0.08) 0%, transparent 65%);
+  z-index: 0;
+}
+
+/* Active Nav Pill Glow */
+.parrot-nav-link.active,
+.desktop-nav-link.active {
+  background: linear-gradient(135deg, rgba(0, 255, 240, 0.18) 0%, rgba(5, 214, 158, 0.08) 100%);
+  border: 1px solid rgba(0, 255, 240, 0.45);
+  color: #00FFF0 !important;
+  box-shadow: 0 0 14px rgba(0, 255, 240, 0.2);
+}
+
+/* Glassmorphic Top-Edge Specular Rim on Cards */
+.spotlight-card,
+.parrot-cyber-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 40px -15px rgba(0, 0, 0, 0.7);
+}
+
+/* Core Stack Telemetry Chips */
+.stack-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 9999px;
+  background: rgba(10, 17, 32, 0.85);
+  border: 1px solid rgba(51, 65, 85, 0.8);
+  color: #cbd5e1;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.stack-chip:hover {
+  border-color: rgba(0, 255, 240, 0.55);
+  color: #00FFF0;
+  background: rgba(0, 255, 240, 0.08);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 255, 240, 0.15);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .text-parrot-gradient,
+  .parrot-btn-rect::after,
+  .parrot-btn-primary::after {
+    animation: none !important;
+    transition: none !important;
+  }
   .animate-orb-1,
   .animate-orb-2,
   .spin-slow,
@@ -1557,7 +1641,63 @@ img, svg, video, canvas, audio, iframe, embed, object {
   transform: translateY(0) scale(1);
 }
 
+/* Hero Atmospheric Aurora Mesh */
+.hero-aurora-mesh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 55% at 22% 28%, rgba(0, 255, 240, 0.11) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 78% 22%, rgba(56, 189, 248, 0.1) 0%, transparent 62%),
+    radial-gradient(ellipse 50% 45% at 55% 82%, rgba(16, 185, 129, 0.08) 0%, transparent 65%);
+  z-index: 0;
+}
+
+/* Active Nav Pill Glow */
+.parrot-nav-link.active,
+.desktop-nav-link.active {
+  background: linear-gradient(135deg, rgba(0, 255, 240, 0.18) 0%, rgba(5, 214, 158, 0.08) 100%);
+  border: 1px solid rgba(0, 255, 240, 0.45);
+  color: #00FFF0 !important;
+  box-shadow: 0 0 14px rgba(0, 255, 240, 0.2);
+}
+
+/* Glassmorphic Top-Edge Specular Rim on Cards */
+.spotlight-card,
+.parrot-cyber-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 40px -15px rgba(0, 0, 0, 0.7);
+}
+
+/* Core Stack Telemetry Chips */
+.stack-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 9999px;
+  background: rgba(10, 17, 32, 0.85);
+  border: 1px solid rgba(51, 65, 85, 0.8);
+  color: #cbd5e1;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.stack-chip:hover {
+  border-color: rgba(0, 255, 240, 0.55);
+  color: #00FFF0;
+  background: rgba(0, 255, 240, 0.08);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 255, 240, 0.15);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .text-parrot-gradient,
+  .parrot-btn-rect::after,
+  .parrot-btn-primary::after {
+    animation: none !important;
+    transition: none !important;
+  }
   .faq-panel,
   .faq-chevron,
   .rail-dot,
