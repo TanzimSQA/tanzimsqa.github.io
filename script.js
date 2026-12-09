@@ -1296,7 +1296,23 @@ document.addEventListener('DOMContentLoaded', () => {
       function drawTelemetryMesh() {
         if (!document.hidden) {
           ctx.clearRect(0, 0, width, height);
-          const linkDist = width < 640 ? 110 : 145;
+          const linkDist = width < 640 ? 115 : 155;
+          const accent = document.documentElement.getAttribute('data-accent') || 'cyan';
+          const palette = accent === 'emerald'
+            ? { a: '52, 211, 153', b: '20, 184, 166', c: '34, 211, 238' }
+            : accent === 'indigo'
+              ? { a: '129, 140, 248', b: '192, 132, 252', c: '244, 114, 182' }
+              : { a: '34, 211, 238', b: '52, 211, 153', c: '129, 140, 248' };
+
+          // Subtle ambient pointer illumination on canvas
+          if (pointer.x > 0 && pointer.y > 0) {
+            const halo = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 220);
+            halo.addColorStop(0, `rgba(${palette.a}, 0.08)`);
+            halo.addColorStop(0.55, `rgba(${palette.c}, 0.03)`);
+            halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = halo;
+            ctx.fillRect(Math.max(0, pointer.x - 220), Math.max(0, pointer.y - 220), 440, 440);
+          }
 
           for (let i = 0; i < nodes.length; i++) {
             const a = nodes[i];
@@ -1308,26 +1324,29 @@ document.addEventListener('DOMContentLoaded', () => {
             const dxp = pointer.x - a.x;
             const dyp = pointer.y - a.y;
             const distP = Math.hypot(dxp, dyp);
-            if (distP < 180 && distP > 1) {
-              a.x += (dxp / distP) * 0.25;
-              a.y += (dyp / distP) * 0.25;
+            if (distP < 190 && distP > 1) {
+              a.x += (dxp / distP) * 0.28;
+              a.y += (dyp / distP) * 0.28;
             }
 
+            const nodeRgb = i % 3 === 0 ? palette.b : (i % 5 === 0 ? palette.c : palette.a);
+            const nearCursor = distP < 170 ? 0.88 : 0.62;
             ctx.beginPath();
-            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-            ctx.fillStyle = a.emerald ? 'rgba(5, 214, 158, 0.55)' : 'rgba(0, 255, 240, 0.5)';
+            ctx.arc(a.x, a.y, distP < 150 ? a.r * 1.35 : a.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${nodeRgb}, ${nearCursor})`;
             ctx.fill();
 
             for (let j = i + 1; j < nodes.length; j++) {
               const b = nodes[j];
               const d = Math.hypot(a.x - b.x, a.y - b.y);
               if (d < linkDist) {
-                const alpha = (1 - d / linkDist) * 0.16;
+                const boost = (distP < 180) ? 1.5 : 1;
+                const alpha = Math.min(0.32, (1 - d / linkDist) * 0.2 * boost);
                 ctx.beginPath();
                 ctx.moveTo(a.x, a.y);
                 ctx.lineTo(b.x, b.y);
-                ctx.strokeStyle = `rgba(0, 255, 240, ${alpha.toFixed(3)})`;
-                ctx.lineWidth = 0.8;
+                ctx.strokeStyle = `rgba(${nodeRgb}, ${alpha.toFixed(3)})`;
+                ctx.lineWidth = distP < 160 ? 1.05 : 0.85;
                 ctx.stroke();
               }
             }

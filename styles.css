@@ -59,6 +59,9 @@ header + main > section:first-of-type,
   
   body {
     background-color: #030712;
+    background-image:
+      radial-gradient(ellipse 140% 85% at 50% -18%, #0e1e42 0%, #070d20 42%, #030712 85%);
+    background-attachment: fixed;
     color: #f1f5f9;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     overflow-x: clip;
@@ -157,11 +160,11 @@ header + main > section:first-of-type,
 /* Modern Spotlight Card Effect (Dual-Layer Specular Surface & Border Illumination) */
 .spotlight-card {
   position: relative;
-  background: linear-gradient(165deg, rgba(15, 23, 42, 0.76) 0%, rgba(7, 11, 22, 0.92) 100%);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  background: linear-gradient(155deg, rgba(17, 26, 48, 0.72) 0%, rgba(9, 14, 28, 0.88) 55%, rgba(5, 8, 18, 0.94) 100%);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(148, 163, 184, 0.17);
+  box-shadow: 0 18px 42px -15px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
 }
 
@@ -1596,18 +1599,100 @@ img, svg, video, canvas, audio, iframe, embed, object {
   transform: translateY(0) scale(1);
 }
 
-/* Hero Atmospheric Aurora Mesh (Interactive Cursor Glow + Depth) */
+/* Hero Atmospheric Aurora Mesh (Multi-Stop Iridescent Depth + Cursor Glow) */
 .hero-aurora-mesh {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(520px circle at var(--aurora-x, 30%) var(--aurora-y, 30%), rgba(34, 211, 238, 0.13) 0%, transparent 62%),
-    radial-gradient(ellipse 65% 55% at 22% 28%, rgba(6, 182, 212, 0.12) 0%, transparent 65%),
-    radial-gradient(ellipse 55% 50% at 78% 22%, rgba(99, 102, 241, 0.11) 0%, transparent 62%),
-    radial-gradient(ellipse 50% 45% at 55% 82%, rgba(16, 185, 129, 0.09) 0%, transparent 65%);
+    radial-gradient(560px circle at var(--aurora-x, 30%) var(--aurora-y, 30%), rgba(34, 211, 238, 0.18) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 58% at 18% 24%, rgba(6, 182, 212, 0.17) 0%, transparent 64%),
+    radial-gradient(ellipse 58% 52% at 82% 20%, rgba(99, 102, 241, 0.18) 0%, transparent 62%),
+    radial-gradient(ellipse 54% 48% at 52% 84%, rgba(16, 185, 129, 0.13) 0%, transparent 64%);
   z-index: 0;
   transition: background 0.25s ease-out;
+}
+
+/* Global Volumetric Nebula Orbs & Curved Horizon Arc */
+.nebula-horizon-arc {
+  position: absolute;
+  top: -28vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(140vw, 1800px);
+  height: 55vh;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 75% 60% at 50% 60%, var(--orb-horizon, rgba(34, 211, 238, 0.14)) 0%, rgba(99, 102, 241, 0.07) 45%, transparent 72%);
+  filter: blur(45px);
+  pointer-events: none;
+}
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(115px);
+  transition: background 0.6s ease;
+}
+.ambient-orb-primary {
+  top: -6%;
+  left: 16%;
+  width: clamp(22rem, 36vw, 42rem);
+  height: clamp(22rem, 36vw, 42rem);
+  background: var(--orb-1, rgba(6, 182, 212, 0.16));
+}
+.ambient-orb-secondary {
+  top: 24%;
+  right: -4%;
+  width: clamp(20rem, 34vw, 40rem);
+  height: clamp(20rem, 34vw, 40rem);
+  background: var(--orb-2, rgba(99, 102, 241, 0.16));
+}
+.ambient-orb-tertiary {
+  bottom: 4%;
+  left: 28%;
+  width: clamp(18rem, 32vw, 38rem);
+  height: clamp(18rem, 32vw, 38rem);
+  background: var(--orb-3, rgba(16, 185, 129, 0.14));
+}
+
+/* Section-Specific Atmospheric Stage Washes */
+#interactive-lab {
+  background: radial-gradient(ellipse 78% 62% at 50% 42%, rgba(6, 182, 212, 0.08) 0%, rgba(16, 185, 129, 0.04) 45%, rgba(2, 6, 23, 0.65) 85%) !important;
+}
+#expertise {
+  background: radial-gradient(ellipse 68% 58% at 85% 24%, rgba(99, 102, 241, 0.085) 0%, rgba(6, 182, 212, 0.03) 48%, rgba(3, 7, 18, 0.55) 85%) !important;
+}
+#projects {
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 32%, rgba(6, 182, 212, 0.085) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 50% at 85% 72%, rgba(139, 92, 246, 0.085) 0%, transparent 64%),
+    rgba(2, 6, 23, 0.45) !important;
+}
+#credentials {
+  background: radial-gradient(ellipse 72% 55% at 50% 18%, rgba(168, 85, 247, 0.08) 0%, rgba(56, 189, 248, 0.03) 50%, rgba(2, 6, 23, 0.6) 88%) !important;
+}
+#experience {
+  background: radial-gradient(ellipse 68% 55% at 20% 35%, rgba(16, 185, 129, 0.07) 0%, rgba(6, 182, 212, 0.035) 50%, rgba(3, 7, 18, 0.72) 88%) !important;
+}
+
+/* Theme-Aware Nebula & Body Colour Harmonies */
+html[data-accent="emerald"] body {
+  background-image: radial-gradient(ellipse 140% 85% at 50% -18%, #072c24 0%, #041515 44%, #02080a 86%);
+}
+html[data-accent="emerald"] {
+  --orb-horizon: rgba(52, 211, 153, 0.16);
+  --orb-1: rgba(16, 185, 129, 0.18);
+  --orb-2: rgba(20, 184, 166, 0.15);
+  --orb-3: rgba(34, 211, 238, 0.13);
+}
+html[data-accent="indigo"] body {
+  background-image: radial-gradient(ellipse 140% 85% at 50% -18%, #1e1647 0%, #0b0b22 44%, #03040d 86%);
+}
+html[data-accent="indigo"] {
+  --orb-horizon: rgba(168, 85, 247, 0.18);
+  --orb-1: rgba(99, 102, 241, 0.19);
+  --orb-2: rgba(168, 85, 247, 0.17);
+  --orb-3: rgba(236, 72, 153, 0.12);
 }
 
 /* Active Nav Pill Glow */
