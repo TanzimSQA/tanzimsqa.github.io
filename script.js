@@ -120,6 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (scrollProgressBar) {
       scrollProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
+    document.documentElement.style.setProperty('--scroll-y-pct', ratio.toFixed(4));
 
     if (scrollRingCircle) {
       scrollRingCircle.style.strokeDashoffset = (ringCircumference * (1 - ratio)).toFixed(2);
@@ -1235,7 +1236,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const startTime = performance.now();
 
         function tick(now) {
-          const progress = Math.min(1, (now - startTime) / duration);
+          const progress = Math.max(0, Math.min(1, (now - startTime) / duration));
           const eased = 1 - Math.pow(1 - progress, 3);
           const current = (target * eased).toFixed(decimals);
           el.textContent = `${prefix}${current}${suffix}`;
@@ -1264,6 +1265,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const pointer = { x: -9999, y: -9999 };
       const nodes = [];
 
+      const stars = [];
+      let timeTick = 0;
+
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         width = window.innerWidth;
@@ -1272,16 +1276,28 @@ document.addEventListener('DOMContentLoaded', () => {
         canvas.height = Math.floor(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const targetCount = width < 640 ? 18 : 38;
+        const targetCount = width < 640 ? 18 : 36;
         nodes.length = 0;
         for (let i = 0; i < targetCount; i++) {
           nodes.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.35,
-            vy: (Math.random() - 0.5) * 0.35,
+            vx: (Math.random() - 0.5) * 0.34,
+            vy: (Math.random() - 0.5) * 0.34,
             r: 1.2 + Math.random() * 1.4,
             emerald: i % 3 === 0
+          });
+        }
+
+        const starCount = width < 640 ? 28 : 55;
+        stars.length = 0;
+        for (let i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 0.55 + Math.random() * 1.1,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.015 + Math.random() * 0.025
           });
         }
       }
@@ -1295,25 +1311,67 @@ document.addEventListener('DOMContentLoaded', () => {
 
       function drawTelemetryMesh() {
         if (!document.hidden) {
+          timeTick += 0.012;
           ctx.clearRect(0, 0, width, height);
           const linkDist = width < 640 ? 115 : 155;
           const accent = document.documentElement.getAttribute('data-accent') || 'cyan';
           const palette = accent === 'emerald'
             ? { a: '52, 211, 153', b: '20, 184, 166', c: '34, 211, 238' }
             : accent === 'indigo'
-              ? { a: '129, 140, 248', b: '192, 132, 252', c: '244, 114, 182' }
-              : { a: '34, 211, 238', b: '52, 211, 153', c: '129, 140, 248' };
+              ? { a: '167, 139, 250', b: '129, 140, 248', c: '244, 114, 182' }
+              : accent === 'amber'
+                ? { a: '251, 191, 36', b: '251, 113, 133', c: '56, 189, 248' }
+                : { a: '34, 211, 238', b: '52, 211, 153', c: '129, 140, 248' };
 
-          // Subtle ambient pointer illumination on canvas
-          if (pointer.x > 0 && pointer.y > 0) {
-            const halo = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 220);
-            halo.addColorStop(0, `rgba(${palette.a}, 0.08)`);
-            halo.addColorStop(0.55, `rgba(${palette.c}, 0.03)`);
-            halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
-            ctx.fillStyle = halo;
-            ctx.fillRect(Math.max(0, pointer.x - 220), Math.max(0, pointer.y - 220), 440, 440);
+          // Layer 1: Twinkling Deep-Space Micro-Stars
+          for (let s = 0; s < stars.length; s++) {
+            const st = stars[s];
+            st.phase += st.speed;
+            const twinkle = 0.22 + (Math.sin(st.phase) + 1) * 0.28;
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(226, 232, 240, ${twinkle.toFixed(2)})`;
+            ctx.fill();
           }
 
+          // Layer 2: Flowing Silk Aurora Ribbons
+          const ribbons = [
+            { yFrac: 0.24, amp: 34, freq: 0.0026, speed: 0.7, rgb: palette.a, alpha: 0.075 },
+            { yFrac: 0.38, amp: 42, freq: 0.0021, speed: -0.55, rgb: palette.c, alpha: 0.06 },
+            { yFrac: 0.56, amp: 28, freq: 0.0031, speed: 0.45, rgb: palette.b, alpha: 0.05 }
+          ];
+          for (let r = 0; r < ribbons.length; r++) {
+            const rb = ribbons[r];
+            const baseY = height * rb.yFrac;
+            const grad = ctx.createLinearGradient(0, baseY - 60, width, baseY + 60);
+            grad.addColorStop(0, `rgba(${rb.rgb}, 0)`);
+            grad.addColorStop(0.28, `rgba(${rb.rgb}, ${rb.alpha})`);
+            grad.addColorStop(0.72, `rgba(${palette.b}, ${(rb.alpha * 0.85).toFixed(3)})`);
+            grad.addColorStop(1, `rgba(${rb.rgb}, 0)`);
+            ctx.beginPath();
+            ctx.moveTo(0, baseY);
+            for (let x = 0; x <= width; x += 28) {
+              const cursorPull = pointer.x > 0 ? Math.exp(-Math.pow((x - pointer.x) / 260, 2)) * ((pointer.y - baseY) * 0.08) : 0;
+              const y = baseY + Math.sin(x * rb.freq + timeTick * rb.speed + r) * rb.amp + Math.cos(x * rb.freq * 0.6 - timeTick * 0.4) * 14 + cursorPull;
+              ctx.lineTo(x, y);
+            }
+            ctx.lineWidth = 44;
+            ctx.strokeStyle = grad;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          }
+
+          // Subtle ambient pointer illumination halo
+          if (pointer.x > 0 && pointer.y > 0) {
+            const halo = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 240);
+            halo.addColorStop(0, `rgba(${palette.a}, 0.09)`);
+            halo.addColorStop(0.55, `rgba(${palette.c}, 0.035)`);
+            halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = halo;
+            ctx.fillRect(Math.max(0, pointer.x - 240), Math.max(0, pointer.y - 240), 480, 480);
+          }
+
+          // Layer 3: Interactive Telemetry Constellation Nodes
           for (let i = 0; i < nodes.length; i++) {
             const a = nodes[i];
             a.x += a.vx;
@@ -1330,23 +1388,31 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const nodeRgb = i % 3 === 0 ? palette.b : (i % 5 === 0 ? palette.c : palette.a);
-            const nearCursor = distP < 170 ? 0.88 : 0.62;
+            const nearCursor = distP < 170 ? 0.92 : 0.62;
             ctx.beginPath();
-            ctx.arc(a.x, a.y, distP < 150 ? a.r * 1.35 : a.r, 0, Math.PI * 2);
+            ctx.arc(a.x, a.y, distP < 150 ? a.r * 1.45 : a.r, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(${nodeRgb}, ${nearCursor})`;
             ctx.fill();
+
+            if (distP < 120) {
+              ctx.beginPath();
+              ctx.arc(a.x, a.y, a.r * 3.8, 0, Math.PI * 2);
+              ctx.strokeStyle = `rgba(${nodeRgb}, ${(1 - distP / 120) * 0.28})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
 
             for (let j = i + 1; j < nodes.length; j++) {
               const b = nodes[j];
               const d = Math.hypot(a.x - b.x, a.y - b.y);
               if (d < linkDist) {
-                const boost = (distP < 180) ? 1.5 : 1;
-                const alpha = Math.min(0.32, (1 - d / linkDist) * 0.2 * boost);
+                const boost = (distP < 180) ? 1.55 : 1;
+                const alpha = Math.min(0.34, (1 - d / linkDist) * 0.2 * boost);
                 ctx.beginPath();
                 ctx.moveTo(a.x, a.y);
                 ctx.lineTo(b.x, b.y);
                 ctx.strokeStyle = `rgba(${nodeRgb}, ${alpha.toFixed(3)})`;
-                ctx.lineWidth = distP < 160 ? 1.05 : 0.85;
+                ctx.lineWidth = distP < 160 ? 1.1 : 0.85;
                 ctx.stroke();
               }
             }
@@ -1595,7 +1661,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const accentBtns = document.querySelectorAll('[data-accent-theme]');
   const savedAccent = localStorage.getItem('tz_portfolio_accent');
   function applyAccentTheme(theme, notify = false) {
-    const valid = ['cyan', 'emerald', 'indigo'].includes(theme) ? theme : 'cyan';
+    const valid = ['cyan', 'emerald', 'indigo', 'amber'].includes(theme) ? theme : 'cyan';
+    const names = { cyan: 'Cyber Cyan', emerald: 'Emerald Matrix', indigo: 'Aurora Violet', amber: 'Solar Amber' };
     if (valid === 'cyan') {
       document.documentElement.removeAttribute('data-accent');
     } else {
@@ -1608,8 +1675,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     localStorage.setItem('tz_portfolio_accent', valid);
     if (notify && window.showToast) {
-      const label = valid.charAt(0).toUpperCase() + valid.slice(1);
-      window.showToast(`Theme accent switched to ${label}`, 'fa-solid fa-palette text-cyan-400');
+      window.showToast(`Theme switched to ${names[valid]}`, 'fa-solid fa-palette text-cyan-400');
     }
   }
   if (savedAccent) applyAccentTheme(savedAccent, false);
