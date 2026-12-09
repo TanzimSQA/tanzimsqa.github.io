@@ -24,20 +24,20 @@ header + main > section:first-of-type,
   width: 100%;
 }
 .profile-avatar-frame {
-  width: 9.75rem;
-  height: 9.75rem;
+  width: 9rem;
+  height: 9rem;
   max-width: 100%;
 }
 @media (min-width: 480px) {
   .profile-avatar-frame {
-    width: 10.75rem;
-    height: 10.75rem;
+    width: 9.75rem;
+    height: 9.75rem;
   }
 }
 @media (min-width: 640px) {
   .profile-avatar-frame {
-    width: 11.5rem;
-    height: 11.5rem;
+    width: 10.25rem;
+    height: 10.25rem;
   }
 }
 .profile-avatar-frame img {
@@ -671,22 +671,23 @@ header + main > section:first-of-type,
   transform: translateY(-2px) !important;
 }
 
-/* ParrotSec Cyber Feature Stack ("Why Parrot?" style) */
+/* Refined Architectural Feature Stack ("Why Tanzim's Methodology?") */
 .parrot-feature-pill {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0.85rem 1.25rem;
-  background: rgba(8, 14, 25, 0.8);
-  border: 1.5px solid rgba(0, 255, 240, 0.35);
-  border-radius: 10px;
-  transition: all 0.25s ease;
+  padding: 0.9rem 1.25rem;
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.72) 0%, rgba(7, 11, 22, 0.9) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .parrot-feature-pill:hover {
-  border-color: #00FFF0;
-  background: rgba(0, 255, 240, 0.08);
-  box-shadow: 0 0 20px rgba(0, 255, 240, 0.2);
+  border-color: rgba(34, 211, 238, 0.48);
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 10px 26px -10px rgba(6, 182, 212, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   transform: translateX(4px);
 }
 
@@ -1005,8 +1006,8 @@ img, svg, video, canvas, audio, iframe, embed, object {
   }
   
   .profile-avatar-frame {
-    width: 11rem;
-    height: 11rem;
+    width: 9.75rem;
+    height: 9.75rem;
   }
 }
 
@@ -1014,7 +1015,7 @@ img, svg, video, canvas, audio, iframe, embed, object {
 @media (min-width: 1024px) and (max-width: 1439px) {
   .spotlight-card {
     width: 100%;
-    padding: 1.25rem !important;
+    padding: 1.2rem !important;
   }
   
   #jmeterBarContainer {
@@ -1022,13 +1023,13 @@ img, svg, video, canvas, audio, iframe, embed, object {
   }
   
   .profile-avatar-frame {
-    width: 10.75rem;
-    height: 10.75rem;
+    width: 9.5rem;
+    height: 9.5rem;
   }
   
   .parrot-cyber-card,
   .parrot-cyber-card-leadership {
-    padding: 0.95rem 1.1rem !important;
+    padding: 0.85rem 1rem !important;
   }
   
   .lab-tab-btn {
@@ -1044,7 +1045,7 @@ img, svg, video, canvas, audio, iframe, embed, object {
   }
   
   .spotlight-card {
-    padding: 1.55rem !important;
+    padding: 1.5rem !important;
   }
   
   #jmeterBarContainer {
@@ -1052,8 +1053,8 @@ img, svg, video, canvas, audio, iframe, embed, object {
   }
   
   .profile-avatar-frame {
-    width: 11.75rem;
-    height: 11.75rem;
+    width: 10.5rem;
+    height: 10.5rem;
   }
 }
 
@@ -1646,17 +1647,100 @@ img, svg, video, canvas, audio, iframe, embed, object {
 :root {
   --accent-primary: #22d3ee;
   --accent-secondary: #34d399;
-  --accent-glow: rgba(34, 211, 238, 0.25);
+  --accent-glow: rgba(34, 211, 238, 0.28);
+  --accent-contrast: #03232E;
 }
 html[data-accent="emerald"] {
   --accent-primary: #34d399;
   --accent-secondary: #22d3ee;
-  --accent-glow: rgba(52, 211, 153, 0.28);
+  --accent-glow: rgba(52, 211, 153, 0.32);
+  --accent-contrast: #022c22;
 }
 html[data-accent="indigo"] {
   --accent-primary: #818cf8;
-  --accent-secondary: #22d3ee;
-  --accent-glow: rgba(129, 140, 248, 0.28);
+  --accent-secondary: #38bdf8;
+  --accent-glow: rgba(129, 140, 248, 0.34);
+  --accent-contrast: #0f172a;
+}
+
+/* Animated Conic Border Beam on Flagship Cards */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes beamRotate {
+  to { --beam-angle: 360deg; }
+}
+.cyber-border-beam {
+  position: relative;
+}
+.cyber-border-beam::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--beam-angle, 0deg),
+    transparent 0deg,
+    transparent 265deg,
+    var(--accent-primary) 315deg,
+    var(--accent-secondary) 345deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.72;
+  animation: beamRotate 7s linear infinite;
+  z-index: 3;
+}
+
+/* Full Theme Reactivity across CTAs, Active Tabs & Progress Rings */
+html[data-accent="emerald"] .parrot-btn-rect,
+html[data-accent="emerald"] .parrot-btn-primary,
+html[data-accent="indigo"] .parrot-btn-rect,
+html[data-accent="indigo"] .parrot-btn-primary {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%) !important;
+  color: var(--accent-contrast) !important;
+  box-shadow: 0 0 26px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+html[data-accent="emerald"] .lab-tab-btn.active,
+html[data-accent="emerald"] .comp-filter-btn.active,
+html[data-accent="emerald"] .cert-filter-btn.active,
+html[data-accent="indigo"] .lab-tab-btn.active,
+html[data-accent="indigo"] .comp-filter-btn.active,
+html[data-accent="indigo"] .cert-filter-btn.active {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%) !important;
+  color: var(--accent-contrast) !important;
+  box-shadow: 0 4px 18px var(--accent-glow) !important;
+}
+html[data-accent="emerald"] .desktop-nav-link.active,
+html[data-accent="indigo"] .desktop-nav-link.active {
+  border-color: var(--accent-primary) !important;
+  color: var(--accent-primary) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: 0 0 14px var(--accent-glow) !important;
+}
+html[data-accent="emerald"] #scrollRingCircle,
+html[data-accent="indigo"] #scrollRingCircle {
+  stroke: var(--accent-primary);
+}
+html[data-accent="emerald"] .back-to-top-ring,
+html[data-accent="indigo"] .back-to-top-ring {
+  color: var(--accent-primary);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7), 0 0 18px var(--accent-glow);
+}
+
+/* Interactive Lab Expanded Focus Mode */
+#labWorkbenchWindow {
+  transition: max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+#labWorkbenchWindow.is-expanded {
+  max-width: 100% !important;
+  box-shadow: 0 30px 90px -15px rgba(0, 0, 0, 0.92), 0 0 55px -10px var(--accent-glow);
 }
 html[data-accent="emerald"] .text-parrot-gradient,
 html[data-accent="indigo"] .text-parrot-gradient {
@@ -1730,6 +1814,7 @@ html[data-accent="indigo"] .scroll-progress-bar {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cyber-border-beam::after,
   .telemetry-ring-arc {
     animation: none !important;
   }

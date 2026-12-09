@@ -4676,13 +4676,13 @@
 <!-- Left Column: Architectural Engineer Telemetry Pass -->
 <div class="lg:col-span-5 relative flex justify-center order-1 lg:order-1">
 <div class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-cyan-500/15 via-emerald-500/10 to-indigo-600/15 opacity-80 blur-3xl pointer-events-none"></div>
-<div class="spotlight-card cyber-reticle relative w-full max-w-sm sm:max-w-[26rem] rounded-3xl p-4 sm:p-5 border border-slate-700/50 shadow-2xl shadow-black/80 backdrop-blur-2xl">
+<div class="spotlight-card cyber-border-beam cyber-reticle relative w-full max-w-sm sm:max-w-[26rem] rounded-3xl p-4 sm:p-5 border border-slate-700/50 shadow-2xl shadow-black/80 backdrop-blur-2xl">
 <span aria-hidden="true" class="cyber-reticle-corner cyber-reticle-tl"></span>
 <span aria-hidden="true" class="cyber-reticle-corner cyber-reticle-tr"></span>
 <span aria-hidden="true" class="cyber-reticle-corner cyber-reticle-bl"></span>
 <span aria-hidden="true" class="cyber-reticle-corner cyber-reticle-br"></span>
 <!-- Top Pass Header -->
-<div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800/80 text-[11px] font-mono">
+<div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-800/80 text-[11px] font-mono">
 <span class="inline-flex items-center gap-1.5 text-cyan-300 font-semibold">
 <i class="fa-solid fa-id-badge text-cyan-400"></i>
 <span>@TanzimSQA</span>
@@ -4693,7 +4693,7 @@
 </span>
 </div>
 <!-- Profile Photo Frame with Subtle Conic Halo -->
-<div class="profile-avatar-frame relative w-36 h-36 sm:w-44 sm:h-44 mx-auto rounded-full p-[2.5px] shadow-2xl shadow-cyan-950/70 mb-4 group">
+<div class="profile-avatar-frame relative w-32 h-32 sm:w-40 sm:h-40 mx-auto rounded-full p-[2.5px] shadow-2xl shadow-cyan-950/70 mb-3.5 group">
 <div aria-hidden="true" class="conic-glow-ring"></div>
 <div aria-hidden="true" class="conic-glow-ring-inner"></div>
 <div class="w-full h-full rounded-full overflow-hidden relative bg-slate-950 z-[2]">
@@ -5034,22 +5034,22 @@ Engineering Resilient Test Pipelines, Zero-Flake Automation &amp; High-Confidenc
 </div>
 </section>
 
-    <section class="py-16 scroll-mt-20 relative border-t border-slate-800/80 bg-[#020617]/75" id="interactive-lab">
+    <section class="py-12 scroll-mt-20 relative border-t border-slate-800/80 bg-[#020617]/75" id="interactive-lab">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <!-- Section Header -->
-<div class="text-center max-w-3xl mx-auto mb-10">
-<div class="parrot-pill-badge inline-flex items-center gap-2 px-4 py-1.5 text-xs font-mono font-medium text-[#00FFF0] mb-3 shadow-md">
+<div class="text-center max-w-3xl mx-auto mb-6">
+<div class="parrot-pill-badge inline-flex items-center gap-2 px-4 py-1 text-xs font-mono font-medium text-[#00FFF0] mb-2.5 shadow-md">
 <i class="fa-solid fa-flask-vial text-[11px] text-[#00FFF0]"></i>
 <span>Live Interactive Engineering Workbench</span>
 </div>
 <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
           Experience Tanzim's QA Work <span class="text-parrot-gradient">Live in Action</span>
 </h2>
-<p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
+<p class="mt-2 text-sm leading-relaxed text-slate-300">
           Run automated Playwright browser tests, assert live REST API responses, profile JMeter concurrency, inspect Jira bug tickets, or test in-memory component isolation.
         </p>
 <!-- Lab Selector Navigation Tabs (5 Options) -->
-<div class="mt-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 p-1.5 rounded-2xl border border-[#00B8DB33] bg-[#080c14]/95 gap-1.5 shadow-xl w-full max-w-4xl mx-auto">
+<div class="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 p-1.5 rounded-2xl border border-[#00B8DB33] bg-[#080c14]/95 gap-1.5 shadow-xl w-full max-w-4xl mx-auto">
 <button class="lab-tab-btn active flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl transition-all bg-gradient-to-r from-[#00FFF0] to-[#02ABB5] text-[#03232E] shadow-md shadow-cyan-500/25" id="btnTabPlaywright" type="button">
 <i class="fa-solid fa-play text-[11px]"></i>
 <span>Playwright Runner</span>
@@ -5073,18 +5073,28 @@ Engineering Resilient Test Pipelines, Zero-Flake Automation &amp; High-Confidenc
 </div>
 </div>
 <!-- Simulator Cyber Window -->
-<div class="spotlight-card max-w-5xl mx-auto rounded-3xl border border-[#00B8DB33] bg-[#070b14]/95 shadow-2xl shadow-cyan-950/40 overflow-hidden backdrop-blur-2xl">
+<div class="spotlight-card cyber-border-beam max-w-5xl mx-auto rounded-3xl border border-[#00B8DB33] bg-[#070b14]/95 shadow-2xl shadow-cyan-950/40 overflow-hidden backdrop-blur-2xl" id="labWorkbenchWindow">
 <!-- System Status Bar -->
 <div class="px-3 sm:px-5 py-2 bg-[#04060d] border-b border-[#00B8DB26] flex items-center justify-between text-[11px] font-mono text-slate-400 select-none">
 <div class="flex items-center gap-2 sm:gap-3 min-w-0">
 <span class="text-[#00FFF0] font-bold flex items-center gap-1.5 shrink-0"><i class="fa-solid fa-shield-halved text-[11px] text-[#00FFF0]"></i> ParrotOS v7.4</span>
 <span class="text-slate-700 hidden sm:inline">•</span>
 <span class="text-slate-300 hidden sm:inline truncate"><i class="fa-solid fa-terminal text-[10px] text-[#05D69E]"></i> zsh :: sdet-lab</span>
+<span class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-[9.5px]">
+<svg aria-hidden="true" class="w-8 h-3" viewBox="0 0 36 12">
+<polyline fill="none" points="1,9 6,7 11,8 16,3 21,6 26,2 31,5 35,4" stroke="#34d399" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></polyline>
+</svg>
+<span>24ms p95</span>
+</span>
 </div>
 <div class="flex items-center gap-2 sm:gap-3 text-[10px] shrink-0">
 <span class="text-slate-400 hidden md:inline"><i class="fa-solid fa-microchip text-[#00FFF0]"></i> CPU 3.4%</span>
 <span class="text-slate-400 hidden md:inline"><i class="fa-solid fa-memory text-[#05D69E]"></i> RAM 2.1/16GB</span>
 <span class="text-slate-300 bg-slate-900/90 px-2 sm:px-2.5 py-0.5 rounded border border-[#00B8DB33]"><i class="fa-solid fa-clock text-[#00FFF0] text-[9px]"></i> <span id="labUtcClock">14:43 UTC</span></span>
+<button aria-label="Toggle wide workbench focus mode" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-900 border border-slate-700/80 text-slate-300 hover:text-cyan-300 hover:border-cyan-500/50 transition-all text-[10px]" id="btnLabFocus" title="Expand Workbench Width" type="button">
+<i class="fa-solid fa-expand text-[9px]"></i>
+<span>Expand</span>
+</button>
 </div>
 </div>
 <!-- Terminal Title Bar -->
@@ -5418,6 +5428,10 @@ Verified with Postman v12 &amp; Newman Test Suite
             Constructing enterprise Page Object Model (POM) architectures with reusable UI wrappers, automatic failure screenshots, and headless cross-browser matrices.
 
           </p>
+<div class="mb-4 space-y-1">
+<div class="flex justify-between text-[10px] font-mono text-slate-400"><span>E2E Automation Mastery</span><span class="text-cyan-300 font-semibold">98%</span></div>
+<div class="w-full h-1.5 rounded-full bg-slate-950/90 border border-slate-800/80 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400" style="width:98%"></div></div>
+</div>
 <div class="flex flex-wrap gap-1.5">
 <span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-cyan-300">Playwright</span>
 <span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-cyan-300">Python 3</span>
@@ -5442,6 +5456,10 @@ Verified with Postman v12 &amp; Newman Test Suite
             Formulating IEEE 829 test plans, Requirement Traceability Matrices (RTM), card-style test cases, and rigorous edge-case boundary testing.
 
           </p>
+<div class="mb-4 space-y-1">
+<div class="flex justify-between text-[10px] font-mono text-slate-400"><span>STLC &amp; Test Coverage</span><span class="text-indigo-300 font-semibold">99%</span></div>
+<div class="w-full h-1.5 rounded-full bg-slate-950/90 border border-slate-800/80 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-indigo-400 to-cyan-400" style="width:99%"></div></div>
+</div>
 <div class="flex flex-wrap gap-1.5">
 <span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-indigo-300">Boundary Value Analysis</span>
 <span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-indigo-300">Equivalence Partitioning</span>
@@ -5466,6 +5484,10 @@ Verified with Postman v12 &amp; Newman Test Suite
             Automating REST API endpoint validations, dynamic payload assertions, Newman CLI runs, and Apache JMeter concurrency/stress profiling.
 
           </p>
+<div class="mb-4 space-y-1">
+<div class="flex justify-between text-[10px] font-mono text-slate-400"><span>API &amp; Load Profiling</span><span class="text-purple-300 font-semibold">96%</span></div>
+<div class="w-full h-1.5 rounded-full bg-slate-950/90 border border-slate-800/80 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-purple-400 to-cyan-400" style="width:96%"></div></div>
+</div>
 <div class="flex flex-wrap gap-1.5">
 <span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-purple-300">Postman</span>
 <span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-purple-300">Newman CLI</span>
@@ -5490,6 +5512,10 @@ Verified with Postman v12 &amp; Newman Test Suite
             Configuring GitHub Actions cron triggers for daily automated regression suites, artifact uploading, and automated GitHub Pages test deployments.
 
           </p>
+<div class="mb-4 space-y-1">
+<div class="flex justify-between text-[10px] font-mono text-slate-400"><span>CI/CD Gate Reliability</span><span class="text-sky-300 font-semibold">95%</span></div>
+<div class="w-full h-1.5 rounded-full bg-slate-950/90 border border-slate-800/80 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-sky-400 to-indigo-400" style="width:95%"></div></div>
+</div>
 <div class="flex flex-wrap gap-1.5">
 <span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-blue-300">GitHub Actions</span>
 <span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-blue-300">Git / GitHub</span>
@@ -5514,6 +5540,10 @@ Verified with Postman v12 &amp; Newman Test Suite
             Certified Ethical Hacker (CEH) grounding with OWASP Top 10 web vulnerabilities awareness, advanced routing (MTCRE), network security hardening (MTCSE), and packet inspection.
 
           </p>
+<div class="mb-4 space-y-1">
+<div class="flex justify-between text-[10px] font-mono text-slate-400"><span>AppSec &amp; Network Hardening</span><span class="text-emerald-300 font-semibold">94%</span></div>
+<div class="w-full h-1.5 rounded-full bg-slate-950/90 border border-slate-800/80 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400" style="width:94%"></div></div>
+</div>
 <div class="flex flex-wrap gap-1.5">
 <span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-emerald-300">Certified Ethical Hacker</span>
 <span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-emerald-300">OWASP Top 10</span>
@@ -5538,6 +5568,10 @@ Verified with Postman v12 &amp; Newman Test Suite
             Harnessing econometrics and mathematical logic to model user workflows, checkout tax algorithms, and edge-case permutations with statistical precision.
 
           </p>
+<div class="mb-4 space-y-1">
+<div class="flex justify-between text-[10px] font-mono text-slate-400"><span>Quantitative Edge Modeling</span><span class="text-amber-300 font-semibold">95%</span></div>
+<div class="w-full h-1.5 rounded-full bg-slate-950/90 border border-slate-800/80 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400" style="width:95%"></div></div>
+</div>
 <div class="flex flex-wrap gap-1.5">
 <span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-amber-300">Econometrics</span>
 <span class="skill-chip px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-amber-300">Statistical Analysis</span>
@@ -5646,19 +5680,33 @@ Verified with Postman v12 &amp; Newman Test Suite
 <p class="text-sm text-slate-300 leading-relaxed mb-4">
               Production-grade End-to-End test automation framework constructed with <b>Python</b>, <b>Playwright</b>, and <b>Pytest</b>, implementing the <b>Page Object Model (POM)</b> architecture.
             </p>
-<!-- Inline Architecture Telemetry Box -->
-<div class="arch-preview-box mb-5 space-y-2">
-<div class="flex items-center justify-between text-[10.5px] text-slate-400">
-<span><i class="fa-solid fa-diagram-project text-cyan-400 mr-1"></i> POM Architecture Flow</span>
-<span class="text-emerald-400 font-semibold">56/56 PASS · 14.8s</span>
+<!-- Inline Architecture Telemetry Box with POM / CI Switcher -->
+<div class="arch-preview-box mb-5 space-y-2" data-proj-inspector="saucedemo">
+<div class="flex items-center justify-between text-[10.5px] text-slate-400 border-b border-slate-800/80 pb-1.5">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-rose-500/80"></span>
+<span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
+<span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
+<span class="ml-1 text-[10px] text-slate-300">pom_suite.yml</span>
 </div>
-<div class="flex flex-wrap items-center gap-1.5 text-[10.5px]">
+<div class="flex items-center gap-1 bg-slate-900/90 p-0.5 rounded-lg border border-slate-800">
+<button class="proj-tab-btn active px-2 py-0.5 rounded-md text-[10px] font-semibold" data-proj-target="matrix" type="button">POM Flow</button>
+<button class="proj-tab-btn px-2 py-0.5 rounded-md text-[10px] font-semibold" data-proj-target="code" type="button">CI Gate</button>
+<button aria-label="Copy CI workflow snippet" class="proj-copy-btn px-1.5 py-0.5 rounded-md text-[10px] text-slate-400 hover:text-cyan-300" data-copy-snippet="pytest -v --browser chromium --html=report.html" title="Copy Pytest CI command" type="button"><i class="fa-regular fa-copy"></i></button>
+</div>
+</div>
+<div class="proj-view-matrix flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[10.5px]">
+<div class="flex flex-wrap items-center gap-1.5">
 <span class="px-2 py-0.5 rounded bg-cyan-950/70 border border-cyan-500/30 text-cyan-300">conftest.py</span>
 <span class="text-slate-600">→</span>
 <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-200">pages/*.py</span>
 <span class="text-slate-600">→</span>
-<span class="px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/30 text-emerald-300">GH Pages Report</span>
+<span class="px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/30 text-emerald-300">GH Pages</span>
 </div>
+<span class="text-emerald-400 font-semibold">56/56 PASS · 14.8s</span>
+</div>
+<pre class="proj-view-code hidden text-[10.5px] leading-relaxed text-cyan-200/95 bg-slate-950/90 border border-slate-800/80 rounded-lg p-2 overflow-x-auto"><code><span class="text-purple-400">schedule:</span> [{<span class="text-amber-300">cron:</span> <span class="text-emerald-300">'0 4 * * *'</span>}]
+<span class="text-purple-400">run:</span> pytest -v --browser chromium --html=report.html</code></pre>
 </div>
 <ul class="space-y-2 text-xs text-slate-300 mb-5 font-sans">
 <li class="flex items-start gap-2.5">
@@ -5766,7 +5814,7 @@ Verified with Postman v12 &amp; Newman Test Suite
 </div>
 </div>
 <!-- Project 3: Playwright API Testing Framework (Full-Width Bento Flagship) -->
-<div class="lg:col-span-12 spotlight-card rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-8 relative overflow-hidden group card-hover-lift">
+<div class="lg:col-span-12 spotlight-card cyber-border-beam rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-8 relative overflow-hidden group card-hover-lift">
 <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 via-[#00FFF0] to-indigo-500"></div>
 <div aria-hidden="true" class="absolute -left-24 -bottom-24 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none group-hover:bg-emerald-500/20 transition-colors"></div>
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">

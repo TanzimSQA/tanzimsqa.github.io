@@ -136,12 +136,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Scrollspy for active nav link
+    // Scrollspy for active nav link (using viewport getBoundingClientRect so nested sections never skew offsetTop)
     let currentId = '';
+    let bestTop = -Infinity;
+    const triggerY = 175;
     sections.forEach(sec => {
-      const top = sec.offsetTop - 130;
-      const height = sec.offsetHeight;
-      if (scrollPos >= top && scrollPos < top + height) {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= triggerY && rect.bottom > 90 && rect.top > bestTop) {
+        bestTop = rect.top;
         currentId = sec.getAttribute('id');
       }
     });
@@ -167,6 +169,8 @@ document.addEventListener('DOMContentLoaded', () => {
       scrollTicking = true;
     }
   }, { passive: true });
+  window.addEventListener('load', updateScrollTelemetry);
+  window.addEventListener('hashchange', updateScrollTelemetry);
   updateScrollTelemetry();
 
   if (backToTopBtn) {
@@ -1629,12 +1633,46 @@ document.addEventListener('DOMContentLoaded', () => {
         const code = copyBtn.getAttribute('data-copy-snippet') || '';
         try {
           await navigator.clipboard.writeText(code);
-          if (window.showToast) window.showToast('Pytest API spec copied to clipboard', 'fa-solid fa-check text-emerald-400');
+          if (window.showToast) window.showToast('Snippet copied to clipboard', 'fa-solid fa-check text-emerald-400');
         } catch {
           if (window.showToast) window.showToast('Copy ready in inspector', 'fa-solid fa-code text-cyan-400');
         }
       });
     }
   });
+
+  // Interactive Lab Focus / Expand Toggle
+  const btnLabFocus = document.getElementById('btnLabFocus');
+  const labWorkbenchWindow = document.getElementById('labWorkbenchWindow');
+  if (btnLabFocus && labWorkbenchWindow) {
+    btnLabFocus.addEventListener('click', () => {
+      const expanded = labWorkbenchWindow.classList.toggle('is-expanded');
+      const icon = btnLabFocus.querySelector('i');
+      const label = btnLabFocus.querySelector('span');
+      if (icon) {
+        icon.classList.toggle('fa-expand', !expanded);
+        icon.classList.toggle('fa-compress', expanded);
+      }
+      if (label) label.textContent = expanded ? 'Compact' : 'Expand';
+    });
+  }
+
+  // Subtle Magnetic Pull on Primary CTAs (Fine Pointer Desktops Only)
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.parrot-btn-rect, .parrot-btn-primary').forEach((btn) => {
+      btn.classList.add('magnetic-cta');
+      btn.addEventListener('pointermove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
+        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 4;
+        btn.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
+        btn.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.setProperty('--mag-x', '0px');
+        btn.style.setProperty('--mag-y', '0px');
+      });
+    });
+  }
 
 });

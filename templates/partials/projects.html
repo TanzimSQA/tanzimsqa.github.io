@@ -36,19 +36,33 @@
 <p class="text-sm text-slate-300 leading-relaxed mb-4">
               Production-grade End-to-End test automation framework constructed with <b>Python</b>, <b>Playwright</b>, and <b>Pytest</b>, implementing the <b>Page Object Model (POM)</b> architecture.
             </p>
-<!-- Inline Architecture Telemetry Box -->
-<div class="arch-preview-box mb-5 space-y-2">
-<div class="flex items-center justify-between text-[10.5px] text-slate-400">
-<span><i class="fa-solid fa-diagram-project text-cyan-400 mr-1"></i> POM Architecture Flow</span>
-<span class="text-emerald-400 font-semibold">56/56 PASS · 14.8s</span>
+<!-- Inline Architecture Telemetry Box with POM / CI Switcher -->
+<div class="arch-preview-box mb-5 space-y-2" data-proj-inspector="saucedemo">
+<div class="flex items-center justify-between text-[10.5px] text-slate-400 border-b border-slate-800/80 pb-1.5">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-rose-500/80"></span>
+<span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
+<span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
+<span class="ml-1 text-[10px] text-slate-300">pom_suite.yml</span>
 </div>
-<div class="flex flex-wrap items-center gap-1.5 text-[10.5px]">
+<div class="flex items-center gap-1 bg-slate-900/90 p-0.5 rounded-lg border border-slate-800">
+<button class="proj-tab-btn active px-2 py-0.5 rounded-md text-[10px] font-semibold" data-proj-target="matrix" type="button">POM Flow</button>
+<button class="proj-tab-btn px-2 py-0.5 rounded-md text-[10px] font-semibold" data-proj-target="code" type="button">CI Gate</button>
+<button aria-label="Copy CI workflow snippet" class="proj-copy-btn px-1.5 py-0.5 rounded-md text-[10px] text-slate-400 hover:text-cyan-300" data-copy-snippet="pytest -v --browser chromium --html=report.html" title="Copy Pytest CI command" type="button"><i class="fa-regular fa-copy"></i></button>
+</div>
+</div>
+<div class="proj-view-matrix flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[10.5px]">
+<div class="flex flex-wrap items-center gap-1.5">
 <span class="px-2 py-0.5 rounded bg-cyan-950/70 border border-cyan-500/30 text-cyan-300">conftest.py</span>
 <span class="text-slate-600">→</span>
 <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-200">pages/*.py</span>
 <span class="text-slate-600">→</span>
-<span class="px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/30 text-emerald-300">GH Pages Report</span>
+<span class="px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/30 text-emerald-300">GH Pages</span>
 </div>
+<span class="text-emerald-400 font-semibold">56/56 PASS · 14.8s</span>
+</div>
+<pre class="proj-view-code hidden text-[10.5px] leading-relaxed text-cyan-200/95 bg-slate-950/90 border border-slate-800/80 rounded-lg p-2 overflow-x-auto"><code><span class="text-purple-400">schedule:</span> [{<span class="text-amber-300">cron:</span> <span class="text-emerald-300">'0 4 * * *'</span>}]
+<span class="text-purple-400">run:</span> pytest -v --browser chromium --html=report.html</code></pre>
 </div>
 <ul class="space-y-2 text-xs text-slate-300 mb-5 font-sans">
 <li class="flex items-start gap-2.5">
@@ -156,7 +170,7 @@
 </div>
 </div>
 <!-- Project 3: Playwright API Testing Framework (Full-Width Bento Flagship) -->
-<div class="lg:col-span-12 spotlight-card rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-8 relative overflow-hidden group card-hover-lift">
+<div class="lg:col-span-12 spotlight-card cyber-border-beam rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-8 relative overflow-hidden group card-hover-lift">
 <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 via-[#00FFF0] to-indigo-500"></div>
 <div aria-hidden="true" class="absolute -left-24 -bottom-24 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none group-hover:bg-emerald-500/20 transition-colors"></div>
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
