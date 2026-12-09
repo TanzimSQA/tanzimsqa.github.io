@@ -1566,4 +1566,75 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // =========================================================================
+  // 18. Live Accent Theme Switcher, Hero Aurora Tracking & Project Inspector
+  // =========================================================================
+  const accentBtns = document.querySelectorAll('[data-accent-theme]');
+  const savedAccent = localStorage.getItem('tz_portfolio_accent');
+  function applyAccentTheme(theme, notify = false) {
+    const valid = ['cyan', 'emerald', 'indigo'].includes(theme) ? theme : 'cyan';
+    if (valid === 'cyan') {
+      document.documentElement.removeAttribute('data-accent');
+    } else {
+      document.documentElement.setAttribute('data-accent', valid);
+    }
+    accentBtns.forEach((btn) => {
+      const active = btn.getAttribute('data-accent-theme') === valid;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    localStorage.setItem('tz_portfolio_accent', valid);
+    if (notify && window.showToast) {
+      const label = valid.charAt(0).toUpperCase() + valid.slice(1);
+      window.showToast(`Theme accent switched to ${label}`, 'fa-solid fa-palette text-cyan-400');
+    }
+  }
+  if (savedAccent) applyAccentTheme(savedAccent, false);
+  accentBtns.forEach((btn) => {
+    btn.addEventListener('click', () => applyAccentTheme(btn.getAttribute('data-accent-theme'), true));
+  });
+
+  // Hero Aurora Mouse-Tracking Glow
+  const heroAurora = document.getElementById('heroAuroraMesh');
+  const heroSection = heroAurora ? heroAurora.closest('section') : null;
+  if (heroAurora && heroSection && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    heroSection.addEventListener('pointermove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      heroAurora.style.setProperty('--aurora-x', `${x.toFixed(1)}%`);
+      heroAurora.style.setProperty('--aurora-y', `${y.toFixed(1)}%`);
+    }, { passive: true });
+  }
+
+  // Project Architecture Inspector Tabs & 1-Click Copy Snippet
+  document.querySelectorAll('[data-proj-inspector]').forEach((box) => {
+    const tabs = box.querySelectorAll('.proj-tab-btn');
+    const matrixView = box.querySelector('.proj-view-matrix');
+    const codeView = box.querySelector('.proj-view-code');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-proj-target');
+        tabs.forEach((t) => t.classList.toggle('active', t === tab));
+        if (matrixView && codeView) {
+          matrixView.classList.toggle('hidden', target !== 'matrix');
+          codeView.classList.toggle('hidden', target !== 'code');
+        }
+      });
+    });
+    const copyBtn = box.querySelector('.proj-copy-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const code = copyBtn.getAttribute('data-copy-snippet') || '';
+        try {
+          await navigator.clipboard.writeText(code);
+          if (window.showToast) window.showToast('Pytest API spec copied to clipboard', 'fa-solid fa-check text-emerald-400');
+        } catch {
+          if (window.showToast) window.showToast('Copy ready in inspector', 'fa-solid fa-code text-cyan-400');
+        }
+      });
+    }
+  });
+
 });

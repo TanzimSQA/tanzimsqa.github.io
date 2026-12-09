@@ -49,6 +49,11 @@
 </nav>
 <!-- Right Quick Actions -->
 <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+<div aria-label="Switch portfolio accent theme" class="theme-accent-dock hidden md:inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-slate-950/80 border border-slate-800/90 shrink-0" id="themeAccentSwitcher" role="group">
+<button aria-label="Cyan Telemetry Accent" aria-pressed="true" class="accent-dot active" data-accent-theme="cyan" title="Cyber Cyan Theme" type="button"></button>
+<button aria-label="Emerald Matrix Accent" aria-pressed="false" class="accent-dot" data-accent-theme="emerald" title="Emerald Matrix Theme" type="button"></button>
+<button aria-label="Indigo Horizon Accent" aria-pressed="false" class="accent-dot" data-accent-theme="indigo" title="Indigo Horizon Theme" type="button"></button>
+</div>
 <button aria-label="Open quick command palette (Ctrl+K)" class="cmd-k-trigger hidden sm:inline-flex shrink-0" id="openCmdPaletteBtn" title="Quick Navigation &amp; Lab Actions (Ctrl+K)" type="button">
 <i class="fa-solid fa-magnifying-glass text-[#00FFF0] text-[10px]"></i>
 <kbd class="cmd-kbd">⌘K</kbd>
@@ -57,10 +62,9 @@
 <i class="fa-regular fa-copy text-[#00FFF0]"></i>
 <span>tanzimsqa@gmail.com</span>
 </button>
-<a class="parrot-btn-outline hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-all shadow-sm whitespace-nowrap shrink-0" href="https://drive.google.com/drive/folders/1pKx41mZC4OEFDDZoRBgoRPsGCJDE2p5D" rel="noopener noreferrer" target="_blank">
+<a class="parrot-btn-outline hidden 2xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-all shadow-sm whitespace-nowrap shrink-0" href="https://drive.google.com/drive/folders/1pKx41mZC4OEFDDZoRBgoRPsGCJDE2p5D" rel="noopener noreferrer" target="_blank">
 <i class="fa-brands fa-google-drive text-[#00FFF0]"></i>
-<span class="hidden 2xl:inline">Resume &amp; Drive</span>
-<span class="2xl:hidden">Resume</span>
+<span>Resume &amp; Drive</span>
 </a>
 <a class="parrot-btn-primary inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-xs font-bold transition-all whitespace-nowrap shrink-0" href="#contact">
 <i class="fa-solid fa-paper-plane text-[11px]"></i>
