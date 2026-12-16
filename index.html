@@ -1294,6 +1294,18 @@
     },
     {
       "@type": "SoftwareSourceCode",
+      "@id": "https://tanzimsqa.github.io/#student-details-api",
+      "name": "Student Details REST API Test Automation",
+      "description": "End-to-end REST API test automation suite built with Postman and Newman CLI featuring dynamic studentId chaining, schema assertions, negative boundary tests, automated DELETE teardown, and GitHub Actions CI/CD.",
+      "programmingLanguage": "JavaScript",
+      "codeRepository": "https://github.com/TanzimSQA/student-details-api-testing",
+      "runtimePlatform": "Postman, Newman CLI, Node.js, GitHub Actions",
+      "author": {
+        "@id": "https://tanzimsqa.github.io/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
       "@id": "https://tanzimsqa.github.io/#railway-testing",
       "name": "Bangladesh Railway Web Application Manual Testing Suite",
       "description": "Comprehensive manual testing documentation, test scenarios, RTM (Requirements Traceability Matrix), and defect reports for ticketing workflows.",
@@ -5905,6 +5917,79 @@ Verified with Postman v12 &amp; Newman Test Suite
     res = api_ctx.<span class="text-emerald-300">post</span>(<span class="text-amber-300">"/auth"</span>, data=creds)
     <span class="text-purple-400">assert</span> res.status == <span class="text-emerald-300">200</span>
     <span class="text-purple-400">assert</span> <span class="text-amber-300">"token"</span> <span class="text-purple-400">in</span> res.json()</code></pre>
+</div>
+</div>
+</div>
+</div>
+<!-- Project 4: Student Details REST API Test Automation (Postman & Newman CLI) -->
+<div class="lg:col-span-12 spotlight-card rounded-3xl border border-amber-500/30 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-8 relative overflow-hidden group card-hover-lift">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 via-orange-500 to-cyan-400"></div>
+<div aria-hidden="true" class="absolute -right-24 -bottom-24 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl pointer-events-none group-hover:bg-amber-500/20 transition-colors"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+<div class="lg:col-span-7 space-y-4">
+<div class="flex flex-wrap items-center gap-2.5">
+<span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                  POSTMAN &amp; NEWMAN SUITE
+                </span>
+<span class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 font-semibold">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  71/71 Assertions · Dynamic ID Chaining
+                </span>
+</div>
+<h3 class="text-2xl sm:text-3xl font-bold text-white group-hover:text-amber-300 transition-colors">
+                Student Details REST API Test Automation
+              </h3>
+<p class="text-sm text-slate-300 leading-relaxed">
+                End-to-end REST API test automation suite built with <b>Postman</b> and <b>Newman CLI</b>—generating dynamic student records per run, chaining <code>studentId</code> across CRUD, technical skills, address, and aggregated profile endpoints, validating negative edge cases, and running automated <code>DELETE</code> teardown in GitHub Actions CI/CD.
+              </p>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-amber-300">Postman v2.1</span>
+<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Newman CLI</span>
+<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Dynamic Chaining</span>
+<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">HTML Extra Report</span>
+<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">GitHub Actions</span>
+</div>
+<div class="flex flex-wrap gap-3 pt-1">
+<a class="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-[#03232E] bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-105 shadow-lg shadow-amber-500/20 transition-all" href="https://github.com/TanzimSQA/student-details-api-testing" rel="noopener noreferrer" target="_blank">
+<i class="fa-brands fa-github"></i>
+<span>GitHub Repository</span>
+</a>
+<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-amber-500/40 transition-all" href="https://github.com/TanzimSQA/student-details-api-testing/actions" rel="noopener noreferrer" target="_blank">
+<i class="fa-solid fa-play text-emerald-400"></i>
+<span>Newman CI Runs</span>
+</a>
+</div>
+</div>
+<!-- Inline Newman Execution Matrix -->
+<div class="lg:col-span-5">
+<div class="arch-preview-box space-y-2.5 text-[11px]" data-proj-inspector="student-api">
+<div class="flex items-center justify-between border-b border-slate-800 pb-2 text-slate-400">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-rose-500/80"></span>
+<span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
+<span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
+<span class="ml-1 text-[10px] text-slate-300">newman_run.sh</span>
+</div>
+<span class="text-emerald-400 font-semibold text-[10px]">13/13 PASS · 71/71 Assertions</span>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80">
+<span><span class="text-emerald-400 font-bold mr-2">POST</span>/api/studentsDetails</span>
+<span class="text-cyan-300">201 Created · Saves ID</span>
+</div>
+<div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80">
+<span><span class="text-amber-400 font-bold mr-2">PUT</span>/api/studentsDetails/:id</span>
+<span class="text-emerald-300">200 OK · Persisted</span>
+</div>
+<div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80">
+<span><span class="text-cyan-400 font-bold mr-2">GET</span>/FinalStudentDetails/:id</span>
+<span class="text-emerald-300">Joined Profile Valid</span>
+</div>
+<div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80">
+<span><span class="text-rose-400 font-bold mr-2">DEL</span>/api/studentsDetails/:id</span>
+<span class="text-emerald-300">200 OK · Cleanup</span>
+</div>
+</div>
 </div>
 </div>
 </div>
