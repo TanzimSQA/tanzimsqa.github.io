@@ -28,7 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. Dynamic Headline Typewriter / Rotator
   // =========================================================================
   const typewriterEl = document.getElementById('typewriterText');
-  if (typewriterEl) {
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typewriterEl && !prefersReducedMotion) {
     const roles = [
       "Full Stack SQA Engineer",
       "Playwright & Python SDET",
@@ -99,6 +100,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        const icon = mobileMenuBtn.querySelector('i');
+        if (icon) {
+          icon.classList.add('fa-bars');
+          icon.classList.remove('fa-xmark');
+        }
+        mobileMenuBtn.focus();
+      }
+    });
   }
 
   // =========================================================================
@@ -112,8 +126,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const ringCircumference = 125.66;
   let scrollTicking = false;
 
+  const siteHeader = document.getElementById('siteHeader');
   function updateScrollTelemetry() {
     const scrollPos = window.scrollY;
+    if (siteHeader) {
+      siteHeader.classList.toggle('is-scrolled', scrollPos > 24);
+    }
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const ratio = Math.min(1, Math.max(0, scrollPos / maxScroll));
 
@@ -121,6 +139,10 @@ document.addEventListener('DOMContentLoaded', () => {
       scrollProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
     document.documentElement.style.setProperty('--scroll-y-pct', ratio.toFixed(4));
+    if (!prefersReducedMotion) {
+      const parallaxY = Math.min(84, scrollPos * 0.14);
+      document.documentElement.style.setProperty('--hero-parallax-y', `${parallaxY.toFixed(1)}px`);
+    }
 
     if (scrollRingCircle) {
       scrollRingCircle.style.strokeDashoffset = (ringCircumference * (1 - ratio)).toFixed(2);
@@ -270,9 +292,11 @@ document.addEventListener('DOMContentLoaded', () => {
       compFilterBtns.forEach(b => {
         b.classList.remove('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-blue-600', 'text-white', 'shadow-md', 'shadow-cyan-500/20');
         b.classList.add('bg-slate-900', 'text-slate-300', 'border-slate-800');
+        b.setAttribute('aria-pressed', 'false');
       });
       btn.classList.add('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-blue-600', 'text-white', 'shadow-md', 'shadow-cyan-500/20');
       btn.classList.remove('bg-slate-900', 'text-slate-300', 'border-slate-800');
+      btn.setAttribute('aria-pressed', 'true');
 
       activeCompFilter = btn.getAttribute('data-filter') || 'all';
       applySkillFilters();
@@ -350,9 +374,11 @@ document.addEventListener('DOMContentLoaded', () => {
       certFilterBtns.forEach(b => {
         b.classList.remove('active', 'bg-gradient-to-r', 'from-purple-500', 'to-indigo-600', 'text-white', 'shadow-md', 'shadow-purple-500/20');
         b.classList.add('bg-slate-900', 'text-slate-300', 'border-slate-800');
+        b.setAttribute('aria-pressed', 'false');
       });
       btn.classList.add('active', 'bg-gradient-to-r', 'from-purple-500', 'to-indigo-600', 'text-white', 'shadow-md', 'shadow-purple-500/20');
       btn.classList.remove('bg-slate-900', 'text-slate-300', 'border-slate-800');
+      btn.setAttribute('aria-pressed', 'true');
 
       activeCertFilter = btn.getAttribute('data-cert-filter') || 'all';
       applyCertFilters();
@@ -453,9 +479,11 @@ document.addEventListener('DOMContentLoaded', () => {
         taxFilterBtns.forEach(b => {
           b.classList.remove('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-blue-600', 'text-white', 'shadow-md', 'shadow-cyan-500/20');
           b.classList.add('bg-slate-900', 'text-slate-300', 'border-slate-800');
+          b.setAttribute('aria-pressed', 'false');
         });
         btn.classList.add('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-blue-600', 'text-white', 'shadow-md', 'shadow-cyan-500/20');
         btn.classList.remove('bg-slate-900', 'text-slate-300', 'border-slate-800');
+        btn.setAttribute('aria-pressed', 'true');
 
         activeTaxFilter = btn.getAttribute('data-tax-filter') || 'all';
         applyArticleFilters();
@@ -501,30 +529,62 @@ document.addEventListener('DOMContentLoaded', () => {
   const terminalTitle = document.getElementById('terminalTitle');
   const activeTabClasses = ['active', 'bg-gradient-to-r', 'from-[#00FFF0]', 'to-[#02ABB5]', 'text-[#03232E]', 'shadow-md', 'shadow-cyan-500/25'];
 
-  labTabs.forEach(tab => {
+  labTabs.forEach((tab, idx) => {
     const btn = document.getElementById(tab.btnId);
     const panel = document.getElementById(tab.panelId);
 
+    if (panel) {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.btnId);
+    }
+
     if (btn && panel) {
-      btn.addEventListener('click', () => {
+      const activateTab = (moveFocus = false) => {
         labTabs.forEach(t => {
           const b = document.getElementById(t.btnId);
           const p = document.getElementById(t.panelId);
           if (b) {
             b.classList.remove(...activeTabClasses);
             b.classList.add('text-slate-400');
+            b.setAttribute('aria-selected', 'false');
+            b.setAttribute('tabindex', '-1');
           }
-          if (p) p.classList.add('hidden');
+          if (p) {
+            p.classList.add('hidden');
+            p.classList.remove('lab-panel-enter');
+          }
         });
 
         btn.classList.add(...activeTabClasses);
         btn.classList.remove('text-slate-400');
+        btn.setAttribute('aria-selected', 'true');
+        btn.setAttribute('tabindex', '0');
         panel.classList.remove('hidden');
+        panel.classList.add('lab-panel-enter');
+        if (moveFocus) btn.focus();
 
         if (terminalTitle) terminalTitle.textContent = tab.title;
 
         if (tab.btnId === 'btnTabJmeter') {
           renderJmeterChart();
+        }
+      };
+
+      btn.addEventListener('click', () => activateTab(false));
+
+      btn.addEventListener('keydown', (e) => {
+        let nextIdx = null;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % labTabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + labTabs.length) % labTabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = labTabs.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          const targetBtn = document.getElementById(labTabs[nextIdx].btnId);
+          if (targetBtn) {
+            targetBtn.click();
+            targetBtn.focus();
+          }
         }
       });
     }
@@ -1102,7 +1162,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   // 10. Interactive Spotlight Card Cursor Tracking + Subtle 3D Tilt
   // =========================================================================
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const spotlightCards = document.querySelectorAll('.spotlight-card');
   spotlightCards.forEach(card => {
@@ -1757,6 +1816,96 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.style.setProperty('--mag-x', '0px');
         btn.style.setProperty('--mag-y', '0px');
       });
+    });
+  }
+
+  // =========================================================================
+  // 19. Wave 6: Specular Rim Tracking, Click Ripple & Section Blur-In Reveal
+  // =========================================================================
+  if (finePointer) {
+    document.querySelectorAll('.parrot-cyber-card').forEach((card) => {
+      if (card.classList.contains('spotlight-card')) return;
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${(e.clientX - rect.left).toFixed(1)}px`);
+        card.style.setProperty('--mouse-y', `${(e.clientY - rect.top).toFixed(1)}px`);
+      }, { passive: true });
+    });
+  }
+
+  if (!prefersReducedMotion) {
+    document.querySelectorAll('.parrot-btn-rect, .parrot-btn-primary, .lab-tab-btn').forEach((el) => {
+      el.classList.add('ripple-host');
+      el.addEventListener('pointerdown', (e) => {
+        const rect = el.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height) * 0.6;
+        const ripple = document.createElement('span');
+        ripple.className = 'ui-click-ripple';
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+        ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+        el.appendChild(ripple);
+        ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const headingEls = document.querySelectorAll('#main-content section > div h2');
+      const headingObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('motion-heading-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+      headingEls.forEach((h2) => {
+        const rect = h2.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.95) {
+          h2.classList.add('motion-heading-init');
+          headingObserver.observe(h2);
+        }
+      });
+    }
+  }
+
+  // =========================================================================
+  // 20. Wave 7: Smooth Cursor-Following Ambient Glow Field (Desktop Only)
+  // =========================================================================
+  if (finePointer && !prefersReducedMotion) {
+    const glow = document.createElement('div');
+    glow.className = 'cursor-ambient-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(glow);
+
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.35;
+    let currentX = targetX;
+    let currentY = targetY;
+    let rafId = null;
+
+    function animateGlow() {
+      currentX += (targetX - currentX) * 0.12;
+      currentY += (targetY - currentY) * 0.12;
+      glow.style.transform = `translate3d(${(currentX - 260).toFixed(1)}px, ${(currentY - 260).toFixed(1)}px, 0)`;
+      if (Math.abs(targetX - currentX) > 0.4 || Math.abs(targetY - currentY) > 0.4) {
+        rafId = requestAnimationFrame(animateGlow);
+      } else {
+        rafId = null;
+      }
+    }
+
+    document.addEventListener('pointermove', (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!glow.classList.contains('is-active')) glow.classList.add('is-active');
+      if (!rafId) rafId = requestAnimationFrame(animateGlow);
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      glow.classList.remove('is-active');
     });
   }
 

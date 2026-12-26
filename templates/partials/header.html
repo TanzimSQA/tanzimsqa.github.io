@@ -15,7 +15,7 @@
 <div class="ambient-orb ambient-orb-tertiary animate-orb-1"></div>
 </div>
 <!-- Sticky Glassmorphism Header -->
-<header class="sticky top-0 z-50 transition-all duration-300 bg-[#050914]/80 backdrop-blur-2xl backdrop-saturate-150 border-b border-cyan-500/25 shadow-[inset_0_-1px_0_rgba(0,255,240,0.12),0_12px_40px_-12px_rgba(0,0,0,0.85)]">
+<header class="sticky top-0 z-50 transition-all duration-300 bg-[#050914]/80 backdrop-blur-2xl backdrop-saturate-150 border-b border-cyan-500/25 shadow-[inset_0_-1px_0_rgba(0,255,240,0.12),0_12px_40px_-12px_rgba(0,0,0,0.85)]" id="siteHeader">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="flex items-center justify-between gap-2 xl:gap-4 h-16">
 <!-- Brand Logo -->
@@ -36,7 +36,7 @@
 </div>
 </a>
 <!-- Desktop Navigation Capsule Dock -->
-<nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 px-2 py-1 rounded-full bg-slate-950/75 border border-cyan-500/20 shadow-inner shadow-black/60 text-[11px] font-semibold uppercase tracking-wider text-slate-300 shrink-0">
+<nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-0.5 xl:gap-1 px-2 py-1 rounded-full bg-slate-950/75 border border-cyan-500/20 shadow-inner shadow-black/60 text-[11px] font-semibold uppercase tracking-wider text-slate-300 shrink-0">
 <a class="desktop-nav-link parrot-nav-link" href="#expertise">Expertise</a>
 <a class="desktop-nav-link parrot-nav-link flex items-center gap-1.5" href="#interactive-lab">
 <span class="w-1.5 h-1.5 rounded-full bg-[#00FFF0] animate-ping"></span>
@@ -61,7 +61,7 @@
 <i class="fa-solid fa-magnifying-glass text-[#00FFF0] text-[10px]"></i>
 <kbd class="cmd-kbd">⌘K</kbd>
 </button>
-<button class="copy-email-btn parrot-pill-badge hidden 2xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-slate-300 hover:text-[#00FFF0] transition-all shadow-sm shrink-0" title="Copy email address">
+<button class="copy-email-btn parrot-pill-badge hidden 2xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-slate-300 hover:text-[#00FFF0] transition-all shadow-sm shrink-0" title="Copy email address" type="button">
 <i class="fa-regular fa-copy text-[#00FFF0]"></i>
 <span>tanzimsqa@gmail.com</span>
 </button>
@@ -74,7 +74,7 @@
 <span>Hire Me</span>
 </a>
 <!-- Mobile Hamburger Menu Button -->
-<button aria-expanded="false" aria-label="Toggle navigation menu" class="lg:hidden p-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-slate-700 focus:outline-none" id="mobileMenuBtn">
+<button aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle navigation menu" class="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-slate-700" id="mobileMenuBtn" type="button">
 <i class="fa-solid fa-bars text-base"></i>
 </button>
 </div>
@@ -99,7 +99,7 @@
 
       </a>
 <a class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-900 hover:text-cyan-400" href="#credentials">
-<i class="fa-solid fa-award w-5 text-purple-400"></i> Certifications (23 Badges)
+<i class="fa-solid fa-award w-5 text-purple-400"></i> Certifications (28 Badges)
 
       </a>
 <a class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-900 hover:text-cyan-400" href="#experience">
@@ -115,7 +115,7 @@
 
       </a>
 <div class="pt-3 border-t border-slate-800 flex gap-2">
-<button class="copy-email-btn flex-1 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-cyan-300">
+<button class="copy-email-btn flex-1 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-cyan-300" type="button">
 <i class="fa-regular fa-copy"></i> Copy Email
 
         </button>

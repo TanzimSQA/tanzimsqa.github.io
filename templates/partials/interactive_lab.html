@@ -13,24 +13,24 @@
           Run automated Playwright browser tests, assert live REST API responses, profile JMeter concurrency, inspect Jira bug tickets, or test in-memory component isolation.
         </p>
 <!-- Lab Selector Navigation Tabs (5 Options) -->
-<div class="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 p-1.5 rounded-2xl border border-[#00B8DB33] bg-[#080c14]/95 gap-1.5 shadow-xl w-full max-w-4xl mx-auto">
-<button class="lab-tab-btn active flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl transition-all bg-gradient-to-r from-[#00FFF0] to-[#02ABB5] text-[#03232E] shadow-md shadow-cyan-500/25" id="btnTabPlaywright" type="button">
+<div aria-label="Interactive QA Workbench Tabs" class="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 p-1.5 rounded-2xl border border-[#00B8DB33] bg-[#080c14]/95 gap-1.5 shadow-xl w-full max-w-4xl mx-auto" role="tablist">
+<button aria-controls="panelPlaywright" aria-selected="true" class="lab-tab-btn active flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl transition-all bg-gradient-to-r from-[#00FFF0] to-[#02ABB5] text-[#03232E] shadow-md shadow-cyan-500/25" id="btnTabPlaywright" role="tab" tabindex="0" type="button">
 <i class="fa-solid fa-play text-[11px]"></i>
 <span>Playwright Runner</span>
 </button>
-<button class="lab-tab-btn flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-[#00FFF0]" id="btnTabApi" type="button">
+<button aria-controls="panelApi" aria-selected="false" class="lab-tab-btn flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-[#00FFF0]" id="btnTabApi" role="tab" tabindex="-1" type="button">
 <i class="fa-solid fa-network-wired text-[11px]"></i>
 <span>Postman API</span>
 </button>
-<button class="lab-tab-btn flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-[#00FFF0]" id="btnTabJmeter" type="button">
+<button aria-controls="panelJmeter" aria-selected="false" class="lab-tab-btn flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-[#00FFF0]" id="btnTabJmeter" role="tab" tabindex="-1" type="button">
 <i class="fa-solid fa-gauge-high text-[11px]"></i>
 <span>JMeter Load</span>
 </button>
-<button class="lab-tab-btn flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-[#00FFF0]" id="btnTabJira" type="button">
+<button aria-controls="panelJira" aria-selected="false" class="lab-tab-btn flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-[#00FFF0]" id="btnTabJira" role="tab" tabindex="-1" type="button">
 <i class="fa-solid fa-bug text-[11px]"></i>
 <span>Jira Defect</span>
 </button>
-<button class="lab-tab-btn col-span-2 sm:col-span-1 flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-[#00FFF0]" id="btnTabComponent" type="button">
+<button aria-controls="panelComponent" aria-selected="false" class="lab-tab-btn col-span-2 sm:col-span-1 flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold rounded-xl transition-all text-slate-400 hover:text-[#00FFF0]" id="btnTabComponent" role="tab" tabindex="-1" type="button">
 <i class="fa-solid fa-cubes text-[11px]"></i>
 <span>Component Gate</span>
 </button>
@@ -92,7 +92,7 @@
 <!-- ================================================================= -->
 <!-- TAB 1: Playwright Test Suite Simulator -->
 <!-- ================================================================= -->
-<div class="p-4 sm:p-6 font-mono text-xs text-slate-300 space-y-4" id="panelPlaywright">
+<div aria-labelledby="btnTabPlaywright" class="p-4 sm:p-6 font-mono text-xs text-slate-300 space-y-4" id="panelPlaywright" role="tabpanel">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
 <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 w-full sm:w-auto min-w-0">
 <label class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold shrink-0" for="testSuiteSelect">Select Suite:</label>
