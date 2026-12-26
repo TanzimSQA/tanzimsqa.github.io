@@ -2435,3 +2435,163 @@ textarea:focus-visible {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   Wave 8: Full-Site Mastery Bars, Staggered Cascade, Timeline Pulse & Spells
+   ========================================================================== */
+
+/* Elevated Frosted Glass Depth across All Section Cards */
+.skill-card,
+#articles article,
+#experience .timeline-node {
+  background-image: linear-gradient(165deg, rgba(15, 23, 42, 0.84) 0%, rgba(5, 9, 20, 0.92) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 18px 40px -20px rgba(0, 0, 0, 0.82);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease,
+              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.skill-card:hover,
+#articles article:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 255, 240, 0.45) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 24px 52px -18px rgba(0, 0, 0, 0.9),
+    0 0 32px -12px rgba(0, 255, 240, 0.26);
+}
+
+/* Animated Specular Edge on Featured Latest Article Spotlight */
+#articles > div > article.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(0, 255, 240, 0.48) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 24px 60px -18px rgba(0, 0, 0, 0.9),
+    0 0 42px -16px rgba(0, 255, 240, 0.35);
+}
+#articles > div > article.spotlight-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00FFF0, #34d399, transparent);
+  animation: spotlightTopGlide 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+@keyframes spotlightTopGlide {
+  0% { left: -60%; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: 110%; opacity: 0; }
+}
+
+/* Animated Skill Mastery Bars with Luminous Leading Tip */
+.mastery-bar-fill {
+  position: relative;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.mastery-bar-fill.is-filled {
+  transform: scaleX(1);
+}
+.mastery-bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translate(35%, -50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 10px 2px var(--accent-primary, #00FFF0);
+  opacity: 0.9;
+}
+
+/* Pulsing Radar Halo on Experience Timeline Nodes */
+@media (min-width: 768px) {
+  .timeline-node::after {
+    content: '';
+    position: absolute;
+    left: -1.96rem;
+    top: 2rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    border: 1.5px solid var(--accent-primary, #00FFF0);
+    opacity: 0;
+    animation: timelineRadar 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+@keyframes timelineRadar {
+  0% { transform: scale(1); opacity: 0.75; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Disciplined Staggered Scroll Cascade for Section Cards */
+.cascade-card-init {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cascade-card-init.cascade-card-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Micro-Sparkle Burst Spell on Copy Actions */
+.copy-sparkle-dot {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 120;
+  background: var(--accent-primary, #00FFF0);
+  box-shadow: 0 0 8px var(--accent-primary, #00FFF0);
+  animation: sparkleBurstOut 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes sparkleBurstOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 0px), var(--dy, -24px), 0) scale(0.15);
+  }
+}
+
+/* Pill Badge Luminous Inner Rim */
+.parrot-pill-badge {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 24px -10px rgba(0, 255, 240, 0.25);
+}
+
+/* Complete Reduced-Motion Safeguard for Wave 8 */
+@media (prefers-reduced-motion: reduce) {
+  #articles > div > article.spotlight-card::before,
+  .timeline-node::after {
+    animation: none !important;
+    display: none !important;
+  }
+  .mastery-bar-fill {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+  .cascade-card-init {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .copy-sparkle-dot {
+    display: none !important;
+  }
+}

@@ -1909,4 +1909,73 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // =========================================================================
+  // 21. Wave 8: Mastery Bars, Staggered Card Cascade & Copy Sparkle Spell
+  // =========================================================================
+  const masteryBars = document.querySelectorAll('.skill-card .h-full.rounded-full');
+  masteryBars.forEach((bar) => bar.classList.add('mastery-bar-fill'));
+
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    const barObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-filled');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+    masteryBars.forEach((bar) => barObserver.observe(bar));
+
+    // Staggered entrance cascade for section cards below the fold
+    const cascadeTargets = document.querySelectorAll('#expertise .skill-card, #projects .spotlight-card, #experience .timeline-node');
+    const cascadeObserver = new IntersectionObserver((entries, obs) => {
+      let delayIdx = 0;
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          el.style.transitionDelay = `${Math.min(delayIdx * 55, 220)}ms`;
+          el.classList.add('cascade-card-visible');
+          delayIdx++;
+          obs.unobserve(el);
+          setTimeout(() => { el.style.transitionDelay = ''; }, 800);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+    cascadeTargets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top > window.innerHeight * 0.96) {
+        el.classList.add('cascade-card-init');
+        cascadeObserver.observe(el);
+      }
+    });
+  } else {
+    masteryBars.forEach((bar) => bar.classList.add('is-filled'));
+  }
+
+  // Design Spell: Micro-sparkle particle burst on copy actions
+  if (!prefersReducedMotion) {
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.copy-email-btn, .proj-copy-btn, #btnCopyLabLog');
+      if (!trigger) return;
+      const rect = trigger.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const colors = ['#00FFF0', '#34d399', '#38bdf8', '#a78bfa'];
+      for (let i = 0; i < 8; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'copy-sparkle-dot';
+        const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.3;
+        const dist = 22 + Math.random() * 24;
+        dot.style.left = `${cx}px`;
+        dot.style.top = `${cy}px`;
+        dot.style.background = colors[i % colors.length];
+        dot.style.setProperty('--dx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+        dot.style.setProperty('--dy', `${(Math.sin(angle) * dist).toFixed(1)}px`);
+        document.body.appendChild(dot);
+        dot.addEventListener('animationend', () => dot.remove(), { once: true });
+      }
+    });
+  }
+
 });
