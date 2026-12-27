@@ -2742,3 +2742,118 @@ select:focus-visible {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   Wave 10: Atmospheric Depth, Dual-Tone Hairlines & Lab/Project Craft
+   (GPU-friendly, zero heavy blur additions, full reduced-motion safe)
+   ========================================================================== */
+
+/* 1. Subtle luminous halo behind hero typography */
+#main-content > section:first-of-type {
+  position: relative;
+}
+#main-content > section:first-of-type h1 {
+  letter-spacing: -0.032em;
+  line-height: 1.06;
+  text-shadow: 0 2px 30px rgba(0, 255, 240, 0.14);
+}
+#main-content > section:first-of-type .hero-name-gradient {
+  filter: drop-shadow(0 8px 30px rgba(0, 255, 240, 0.24));
+}
+
+/* Dual-tone crisp hairline rim + subtle top specular edge on primary surfaces */
+.spotlight-card,
+.parrot-cyber-card,
+.metric-bento-card {
+  border-top-color: rgba(186, 230, 253, 0.24);
+  border-bottom-color: rgba(30, 41, 59, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 -1px 0 rgba(0, 255, 240, 0.05),
+    0 20px 48px -22px rgba(0, 0, 0, 0.88);
+}
+.metric-bento-card {
+  background-image:
+    linear-gradient(165deg, rgba(15, 23, 42, 0.88) 0%, rgba(5, 10, 22, 0.94) 100%),
+    radial-gradient(180px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(0, 255, 240, 0.1), transparent 70%);
+}
+
+/* 2. Elevated typography rhythm, section dividers & luminous chips */
+#main-content section h2 {
+  letter-spacing: -0.028em;
+  line-height: 1.12;
+}
+#main-content > section + section::before,
+#contact::before {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.16) 18%,
+    var(--accent-primary, #00FFF0) 50%,
+    rgba(129, 140, 248, 0.22) 82%,
+    transparent 100%
+  );
+  opacity: 0.78;
+}
+.parrot-pill-badge {
+  border-color: rgba(56, 189, 248, 0.32) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(0, 255, 240, 0.06),
+    0 8px 24px -12px rgba(0, 255, 240, 0.28);
+}
+.stack-chip {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.84) 0%, rgba(8, 13, 26, 0.92) 100%);
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* 3. Live Test Lab window, project cards & timeline node refinement */
+#labWorkbenchWindow {
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-top-color: rgba(0, 255, 240, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 28px 70px -24px rgba(0, 0, 0, 0.92),
+    0 0 40px -22px var(--accent-glow, rgba(0, 255, 240, 0.35));
+}
+.parrot-terminal-bar {
+  border-bottom-color: rgba(56, 189, 248, 0.28);
+  box-shadow: inset 0 -1px 0 rgba(0, 255, 240, 0.08);
+}
+.project-bento-card {
+  border-color: rgba(148, 163, 184, 0.2);
+  border-top-color: rgba(186, 230, 253, 0.26);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.24s ease,
+              box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-bento-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 255, 240, 0.46);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 24px 54px -20px rgba(0, 0, 0, 0.9),
+    0 0 32px -14px var(--accent-glow, rgba(0, 255, 240, 0.32));
+}
+.arch-preview-box {
+  border-color: rgba(56, 189, 248, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 -1px 0 rgba(0, 255, 240, 0.05);
+}
+.timeline-node {
+  border-top-color: rgba(186, 230, 253, 0.24);
+}
+@media (min-width: 768px) {
+  .timeline-node::before {
+    border-color: var(--accent-primary, #00FFF0);
+    box-shadow: 0 0 0 3px rgba(0, 255, 240, 0.12), 0 0 14px rgba(0, 255, 240, 0.72);
+  }
+}
+
+/* Reduced Motion Guard for Wave 10 */
+@media (prefers-reduced-motion: reduce) {
+  .project-bento-card:hover {
+    transform: none !important;
+  }
+}

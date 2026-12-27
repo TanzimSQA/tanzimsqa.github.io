@@ -1,343 +1,41 @@
-<section class="py-16 scroll-mt-16 relative border-t border-slate-800/80 bg-[#020617]/40" id="projects">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<!-- Section Header -->
-<div class="text-center max-w-3xl mx-auto mb-12">
-<div class="parrot-pill-badge mb-3">
-<span class="w-1.5 h-1.5 rounded-full bg-[#00FFF0] animate-pulse"></span>
-<i class="fa-solid fa-cubes text-[11px] text-[#00FFF0]"></i>
-<span class="text-slate-300">Production-Grade Projects</span>
-</div>
-<h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-          Featured <span class="text-parrot-gradient">Frameworks</span> &amp; Test Suites
-        </h2>
-<p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
-          Engineered end-to-end UI automation architectures, REST API verification frameworks, manual STLC audits, and CI/CD quality gates.
-        </p>
-<!-- Interactive Project Category Filter Bar -->
-<div class="mt-6 flex flex-wrap items-center justify-center gap-2" id="projectFilterBar" role="tablist" aria-label="Filter projects by category">
-<button aria-selected="true" class="proj-filter-pill active" data-proj-filter="all" role="tab" type="button">
-<i class="fa-solid fa-layer-group text-[10px]"></i><span>All Suites</span><span class="proj-pill-count">4</span>
-</button>
-<button aria-selected="false" class="proj-filter-pill" data-proj-filter="ui" role="tab" type="button">
-<i class="fa-solid fa-masks-theater text-[10px]"></i><span>UI Automation</span>
-</button>
-<button aria-selected="false" class="proj-filter-pill" data-proj-filter="api" role="tab" type="button">
-<i class="fa-solid fa-plug text-[10px]"></i><span>API Testing</span>
-</button>
-<button aria-selected="false" class="proj-filter-pill" data-proj-filter="manual" role="tab" type="button">
-<i class="fa-solid fa-clipboard-check text-[10px]"></i><span>Manual QA</span>
-</button>
-</div>
-</div>
-<!-- Asymmetric Bento Grid -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7" id="projectsGrid">
-<!-- Project 1: SauceDemo Enterprise Playwright Automation -->
-<div class="project-bento-card lg:col-span-6 spotlight-card rounded-3xl border border-slate-700/50 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between transition-all group relative overflow-hidden card-hover-lift" data-project-cat="ui">
-<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#00FFF0] via-cyan-400 to-blue-600"></div>
-<div aria-hidden="true" class="absolute -right-20 -top-20 w-56 h-56 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none group-hover:bg-cyan-500/20 transition-colors"></div>
-<div>
-<div class="flex items-center justify-between gap-2 mb-4">
-<span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-cyan-500/10 text-[#00FFF0] border border-cyan-500/30">
-                AUTOMATION SUITE
-              </span>
-<span class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 font-semibold">
-<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                Daily Scheduled CI/CD
-              </span>
-</div>
-<h3 class="text-2xl font-bold text-white mb-2 group-hover:text-[#00FFF0] transition-colors">
-              SauceDemo Enterprise Automation Framework
-            </h3>
-<p class="text-sm text-slate-300 leading-relaxed mb-4">
-              Production-grade End-to-End test automation framework constructed with <b>Python</b>, <b>Playwright</b>, and <b>Pytest</b>, implementing the <b>Page Object Model (POM)</b> architecture.
-            </p>
-<!-- Inline Architecture Telemetry Box with POM / CI Switcher -->
-<div class="arch-preview-box mb-5 space-y-2" data-proj-inspector="saucedemo">
-<div class="flex items-center justify-between text-[10.5px] text-slate-400 border-b border-slate-800/80 pb-1.5">
-<div class="flex items-center gap-1.5">
-<span class="w-2 h-2 rounded-full bg-rose-500/80"></span>
-<span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
-<span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
-<span class="ml-1 text-[10px] text-slate-300">pom_suite.yml</span>
-</div>
-<div class="flex items-center gap-1 bg-slate-900/90 p-0.5 rounded-lg border border-slate-800">
-<button class="proj-tab-btn active px-2 py-0.5 rounded-md text-[10px] font-semibold" data-proj-target="matrix" type="button">POM Flow</button>
-<button class="proj-tab-btn px-2 py-0.5 rounded-md text-[10px] font-semibold" data-proj-target="code" type="button">CI Gate</button>
-<button aria-label="Copy CI workflow snippet" class="proj-copy-btn px-1.5 py-0.5 rounded-md text-[10px] text-slate-400 hover:text-cyan-300" data-copy-snippet="pytest -v --browser chromium --html=report.html" title="Copy Pytest CI command" type="button"><i class="fa-regular fa-copy"></i></button>
-</div>
-</div>
-<div class="proj-view-matrix flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[10.5px]">
-<div class="flex flex-wrap items-center gap-1.5">
-<span class="px-2 py-0.5 rounded bg-cyan-950/70 border border-cyan-500/30 text-cyan-300">conftest.py</span>
-<span class="text-slate-600">→</span>
-<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-200">pages/*.py</span>
-<span class="text-slate-600">→</span>
-<span class="px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/30 text-emerald-300">GH Pages</span>
-</div>
-<span class="text-emerald-400 font-semibold">56/56 PASS · 14.8s</span>
-</div>
-<pre class="proj-view-code hidden text-[10.5px] leading-relaxed text-cyan-200/95 bg-slate-950/90 border border-slate-800/80 rounded-lg p-2 overflow-x-auto"><code><span class="text-purple-400">schedule:</span> [{<span class="text-amber-300">cron:</span> <span class="text-emerald-300">'0 4 * * *'</span>}]
-<span class="text-purple-400">run:</span> pytest -v --browser chromium --html=report.html</code></pre>
-</div>
-<ul class="space-y-2 text-xs text-slate-300 mb-5 font-sans">
-<li class="flex items-start gap-2.5">
-<i class="fa-solid fa-circle-check text-cyan-400 mt-0.5 text-sm"></i>
-<span><b>56 Exhaustive Test Cases</b>: Authentication, 4-Way Sorting permutations, product details sync, and 3-step checkout with dynamic 8% tax math verification.</span>
-</li>
-<li class="flex items-start gap-2.5">
-<i class="fa-solid fa-circle-check text-cyan-400 mt-0.5 text-sm"></i>
-<span><b>User Personas &amp; Edge Cases</b>: Targeted checks for <code>standard_user</code>, <code>locked_out_user</code>, <code>problem_user</code>, and latency simulation.</span>
-</li>
-<li class="flex items-start gap-2.5">
-<i class="fa-solid fa-circle-check text-cyan-400 mt-0.5 text-sm"></i>
-<span><b>GitHub Actions Pipeline</b>: Scheduled daily runs at 10:00 AM BST (04:00 UTC) with automatic failure screenshots and live HTML reports.</span>
-</li>
-</ul>
-</div>
-<div>
-<div class="flex flex-wrap gap-1.5 mb-5">
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Python 3</span>
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Playwright</span>
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Pytest</span>
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">POM</span>
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">GitHub Actions</span>
-</div>
-<div class="flex flex-wrap gap-3">
-<a class="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-[#03232E] bg-gradient-to-r from-[#00FFF0] to-[#02ABB5] hover:brightness-105 shadow-lg shadow-cyan-500/25 transition-all" href="https://tanzimsqa.github.io/saucedemo-playwright-automation/" rel="noopener noreferrer" target="_blank">
-<i class="fa-solid fa-arrow-up-right-from-square"></i>
-<span>Live HTML Test Report</span>
-</a>
-<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/40 transition-all" href="https://github.com/TanzimSQA/saucedemo-playwright-automation" rel="noopener noreferrer" target="_blank">
-<i class="fa-brands fa-github"></i>
-<span>GitHub Repository</span>
-</a>
-</div>
-</div>
-</div>
-<!-- Project 2: Bangladesh Railway Manual QA Audit -->
-<div class="project-bento-card lg:col-span-6 spotlight-card rounded-3xl border border-slate-700/50 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between transition-all group relative overflow-hidden card-hover-lift" data-project-cat="manual">
-<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400"></div>
-<div aria-hidden="true" class="absolute -right-20 -top-20 w-56 h-56 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none group-hover:bg-indigo-500/20 transition-colors"></div>
-<div>
-<div class="flex items-center justify-between gap-2 mb-4">
-<span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-indigo-500/10 text-indigo-300 border border-indigo-500/30">
-                MANUAL QA AUDIT
-              </span>
-<span class="inline-flex items-center gap-1.5 text-xs font-mono text-indigo-300 font-semibold">
-<i class="fa-solid fa-train"></i>
-                Live National Portal
-              </span>
-</div>
-<h3 class="text-2xl font-bold text-white mb-2 group-hover:text-indigo-300 transition-colors">
-              Bangladesh Railway E-Ticketing Manual QA Audit
-            </h3>
-<p class="text-sm text-slate-300 leading-relaxed mb-4">
-              Comprehensive quality assurance audit and functional verification of the national <b>Bangladesh Railway e-Ticketing Portal</b> (<a class="text-indigo-400 hover:underline" href="https://eticket.railway.gov.bd" rel="noopener noreferrer" target="_blank">eticket.railway.gov.bd</a>).
-            </p>
-<!-- Inline Execution Distribution Bar -->
-<div class="arch-preview-box mb-5 space-y-2">
-<div class="flex items-center justify-between text-[10.5px] text-slate-400">
-<span><i class="fa-solid fa-clipboard-check text-indigo-400 mr-1"></i> IEEE 829 Execution Matrix</span>
-<span class="text-emerald-400 font-semibold">99.56% PASS (224/225)</span>
-</div>
-<div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden flex border border-slate-800">
-<div class="bg-gradient-to-r from-emerald-400 to-cyan-400 h-full" style="width: 99.56%"></div>
-<div class="bg-rose-500 h-full" style="width: 0.44%"></div>
-</div>
-<div class="flex justify-between text-[10px] text-slate-400">
-<span>RTM &amp; BVA/EP Mapped</span>
-<span>1 High-Severity Defect Isolated</span>
-</div>
-</div>
-<ul class="space-y-2 text-xs text-slate-300 mb-5 font-sans">
-<li class="flex items-start gap-2.5">
-<i class="fa-solid fa-circle-check text-indigo-400 mt-0.5 text-sm"></i>
-<span><b>225 Documented Manual Test Cases</b>: Full coverage across train search, berth selection, registration, and National ID (NID) validation.</span>
-</li>
-<li class="flex items-start gap-2.5">
-<i class="fa-solid fa-circle-check text-indigo-400 mt-0.5 text-sm"></i>
-<span><b>IEEE 829 Standard Documentation</b>: Formal test plans, entry/exit criteria, testing scope, and system mind maps.</span>
-</li>
-<li class="flex items-start gap-2.5">
-<i class="fa-solid fa-circle-check text-indigo-400 mt-0.5 text-sm"></i>
-<span><b>Defect Reporting &amp; Triage</b>: High-severity concurrency and registration edge cases documented with exact repro steps and RTM mapping.</span>
-</li>
-</ul>
-</div>
-<div>
-<div class="flex flex-wrap gap-1.5 mb-5">
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Manual QA</span>
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">IEEE 829</span>
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Jira</span>
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">BVA &amp; EP</span>
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">RTM</span>
-</div>
-<div class="flex flex-wrap gap-3">
-<a class="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 shadow-lg shadow-indigo-500/25 transition-all" href="https://github.com/TanzimSQA/Manual-Testing-For-BANGLADESH-Railway-Web-Application" rel="noopener noreferrer" target="_blank">
-<i class="fa-brands fa-github"></i>
-<span>View Railway Audit Repo</span>
-</a>
-<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-indigo-500/40 transition-all" href="https://eticket.railway.gov.bd" rel="noopener noreferrer" target="_blank">
-<i class="fa-solid fa-globe text-cyan-400"></i>
-<span>Target System</span>
-</a>
-</div>
-</div>
-</div>
-<!-- Project 3: Playwright API Testing Framework (Full-Width Bento Flagship) -->
-<div class="project-bento-card lg:col-span-12 spotlight-card cyber-border-beam rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-8 relative overflow-hidden group card-hover-lift" data-project-cat="api">
-<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 via-[#00FFF0] to-indigo-500"></div>
-<div aria-hidden="true" class="absolute -left-24 -bottom-24 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none group-hover:bg-emerald-500/20 transition-colors"></div>
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-<div class="lg:col-span-7 space-y-4">
-<div class="flex flex-wrap items-center gap-2.5">
-<span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
-                  API AUTOMATION FRAMEWORK
-                </span>
-<span class="inline-flex items-center gap-1.5 text-xs font-mono text-[#00FFF0] font-semibold">
-<span class="w-2 h-2 rounded-full bg-[#00FFF0] animate-pulse"></span>
-                  REST Contracts · Schema · Auth Flows
-                </span>
-</div>
-<h3 class="text-2xl sm:text-3xl font-bold text-white group-hover:text-emerald-300 transition-colors">
-                Playwright Python REST API Testing Framework
-              </h3>
-<p class="text-sm text-slate-300 leading-relaxed">
-                Dedicated headless REST API automation suite powered by Playwright's <code>APIRequestContext</code> and Pytest—validating CRUD lifecycles, token-authenticated endpoints, JSON schema contracts, negative 4xx error boundaries, and latency SLAs in CI/CD without browser overhead.
-              </p>
-<div class="flex flex-wrap gap-1.5">
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-emerald-300">APIRequestContext</span>
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Pytest Fixtures</span>
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">JSON Schema</span>
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Negative Boundary QA</span>
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">GitHub Pages Report</span>
-</div>
-<div class="flex flex-wrap gap-3 pt-1">
-<a class="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-[#03232E] bg-gradient-to-r from-[#05D69E] to-[#00FFF0] hover:brightness-105 shadow-lg shadow-emerald-500/20 transition-all" href="https://tanzimsqa.github.io/playwright-api-testing-framework/" rel="noopener noreferrer" target="_blank">
-<i class="fa-solid fa-arrow-up-right-from-square"></i>
-<span>Live API Test Report</span>
-</a>
-<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 transition-all" href="https://github.com/TanzimSQA/playwright-api-testing-framework" rel="noopener noreferrer" target="_blank">
-<i class="fa-brands fa-github"></i>
-<span>GitHub Repository</span>
-</a>
-</div>
-</div>
-<!-- Inline API Contract Telemetry Matrix with Live Code Inspector -->
-<div class="lg:col-span-5">
-<div class="arch-preview-box space-y-2.5 text-[11px]" data-proj-inspector="api">
-<div class="flex items-center justify-between border-b border-slate-800 pb-2 text-slate-400">
-<div class="flex items-center gap-1.5">
-<span class="w-2 h-2 rounded-full bg-rose-500/80"></span>
-<span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
-<span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
-<span class="ml-1 text-[10px] text-slate-300">api_spec.py</span>
-</div>
-<div class="flex items-center gap-1 bg-slate-900/90 p-0.5 rounded-lg border border-slate-800">
-<button class="proj-tab-btn active px-2 py-0.5 rounded-md text-[10px] font-semibold" data-proj-target="matrix" type="button">Contracts</button>
-<button class="proj-tab-btn px-2 py-0.5 rounded-md text-[10px] font-semibold" data-proj-target="code" type="button">Pytest Spec</button>
-<button aria-label="Copy Playwright API snippet" class="proj-copy-btn px-1.5 py-0.5 rounded-md text-[10px] text-slate-400 hover:text-cyan-300" data-copy-snippet="def test_booking_contract(api_ctx):&#10;    res = api_ctx.post('/auth', data={'user': 'admin'})&#10;    assert res.status == 200 and 'token' in res.json()" title="Copy Pytest API snippet" type="button"><i class="fa-regular fa-copy"></i></button>
-</div>
-</div>
-<div class="proj-view-matrix space-y-2">
-<div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80">
-<span><span class="text-emerald-400 font-bold mr-2">POST</span>/auth/token</span>
-<span class="text-cyan-300">200 OK · 41ms</span>
-</div>
-<div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80">
-<span><span class="text-cyan-400 font-bold mr-2">GET</span>/booking/:id</span>
-<span class="text-emerald-300">Schema Valid · 29ms</span>
-</div>
-<div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80">
-<span><span class="text-amber-400 font-bold mr-2">PUT</span>/booking (No Token)</span>
-<span class="text-emerald-300">403 Blocked · 18ms</span>
-</div>
-<div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80">
-<span><span class="text-rose-400 font-bold mr-2">DEL</span>/booking/idempotent</span>
-<span class="text-emerald-300">201 / 404 Safe · 24ms</span>
-</div>
-</div>
-<pre class="proj-view-code hidden text-[10.5px] leading-relaxed text-cyan-200/95 bg-slate-950/90 border border-slate-800/80 rounded-lg p-2.5 overflow-x-auto"><code><span class="text-purple-400">def</span> <span class="text-cyan-300">test_booking_contract</span>(api_ctx):
+<section class="py-16 scroll-mt-16 relative border-t border-slate-800/80 bg-[#020617]/40" id="projects"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center max-w-3xl mx-auto mb-12"><div class="parrot-pill-badge mb-3"><span class="w-1.5 h-1.5 rounded-full bg-[#00FFF0] animate-pulse"></span><i class="fa-solid fa-cubes text-[11px] text-[#00FFF0]"></i><span class="text-slate-300">Production-Grade Projects</span></div><h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+Featured <span class="text-parrot-gradient">Frameworks</span> &amp; Test Suites
+</h2><p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
+Engineered end-to-end UI automation architectures, REST API verification frameworks, manual STLC audits, and CI/CD quality gates.
+</p><div class="mt-6 flex flex-wrap items-center justify-center gap-2" id="projectFilterBar" role="tablist" aria-label="Filter projects by category"><button aria-selected="true" class="proj-filter-pill active" data-proj-filter="all" role="tab" type="button"><i class="fa-solid fa-layer-group text-[10px]"></i><span>All Suites</span><span class="proj-pill-count">4</span></button><button aria-selected="false" class="proj-filter-pill" data-proj-filter="ui" role="tab" type="button"><i class="fa-solid fa-masks-theater text-[10px]"></i><span>UI Automation</span></button><button aria-selected="false" class="proj-filter-pill" data-proj-filter="api" role="tab" type="button"><i class="fa-solid fa-plug text-[10px]"></i><span>API Testing</span></button><button aria-selected="false" class="proj-filter-pill" data-proj-filter="manual" role="tab" type="button"><i class="fa-solid fa-clipboard-check text-[10px]"></i><span>Manual QA</span></button></div></div><div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7" id="projectsGrid"><div class="project-bento-card lg:col-span-6 spotlight-card rounded-3xl border border-slate-700/50 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between transition-all group relative overflow-hidden card-hover-lift" data-project-cat="ui"><div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#00FFF0] via-cyan-400 to-blue-600"></div><div aria-hidden="true" class="absolute -right-20 -top-20 w-56 h-56 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none group-hover:bg-cyan-500/20 transition-colors"></div><div><div class="flex items-center justify-between gap-2 mb-4"><span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-cyan-500/10 text-[#00FFF0] border border-cyan-500/30">
+AUTOMATION SUITE
+</span><span class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 font-semibold"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+Daily Scheduled CI/CD
+</span></div><h3 class="text-2xl font-bold text-white mb-2 group-hover:text-[#00FFF0] transition-colors">
+SauceDemo Enterprise Automation Framework
+</h3><p class="text-sm text-slate-300 leading-relaxed mb-4">
+Production-grade End-to-End test automation framework constructed with <b>Python</b>, <b>Playwright</b>, and <b>Pytest</b>, implementing the <b>Page Object Model (POM)</b> architecture.
+</p><div class="arch-preview-box mb-5 space-y-2" data-proj-inspector="saucedemo"><div class="flex items-center justify-between text-[10.5px] text-slate-400 border-b border-slate-800/80 pb-1.5"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500/80"></span><span class="w-2 h-2 rounded-full bg-amber-400/80"></span><span class="w-2 h-2 rounded-full bg-emerald-400/80"></span><span class="ml-1 text-[10px] text-slate-300">pom_suite.yml</span></div><div class="flex items-center gap-1 bg-slate-900/90 p-0.5 rounded-lg border border-slate-800"><button class="proj-tab-btn active px-2 py-0.5 rounded-md text-[10px] font-semibold" data-proj-target="matrix" type="button">POM Flow</button><button class="proj-tab-btn px-2 py-0.5 rounded-md text-[10px] font-semibold" data-proj-target="code" type="button">CI Gate</button><button aria-label="Copy CI workflow snippet" class="proj-copy-btn px-1.5 py-0.5 rounded-md text-[10px] text-slate-400 hover:text-cyan-300" data-copy-snippet="pytest -v --browser chromium --html=report.html" title="Copy Pytest CI command" type="button"><i class="fa-regular fa-copy"></i></button></div></div><div class="proj-view-matrix flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[10.5px]"><div class="flex flex-wrap items-center gap-1.5"><span class="px-2 py-0.5 rounded bg-cyan-950/70 border border-cyan-500/30 text-cyan-300">conftest.py</span><span class="text-slate-600">→</span><span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-200">pages/*.py</span><span class="text-slate-600">→</span><span class="px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/30 text-emerald-300">GH Pages</span></div><span class="text-emerald-400 font-semibold">56/56 PASS · 14.8s</span></div><pre class="proj-view-code hidden text-[10.5px] leading-relaxed text-cyan-200/95 bg-slate-950/90 border border-slate-800/80 rounded-lg p-2 overflow-x-auto"><code><span class="text-purple-400">schedule:</span> [{<span class="text-amber-300">cron:</span> <span class="text-emerald-300">'0 4 * * *'</span>}]
+<span class="text-purple-400">run:</span> pytest -v --browser chromium --html=report.html</code></pre></div><ul class="space-y-2 text-xs text-slate-300 mb-5 font-sans"><li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-cyan-400 mt-0.5 text-sm"></i><span><b>56 Exhaustive Test Cases</b>: Authentication, 4-Way Sorting permutations, product details sync, and 3-step checkout with dynamic 8% tax math verification.</span></li><li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-cyan-400 mt-0.5 text-sm"></i><span><b>User Personas &amp; Edge Cases</b>: Targeted checks for<code>standard_user</code>,<code>locked_out_user</code>,<code>problem_user</code>, and latency simulation.</span></li><li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-cyan-400 mt-0.5 text-sm"></i><span><b>GitHub Actions Pipeline</b>: Scheduled daily runs at 10:00 AM BST (04:00 UTC) with automatic failure screenshots and live HTML reports.</span></li></ul></div><div><div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Python 3</span><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Playwright</span><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Pytest</span><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">POM</span><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">GitHub Actions</span></div><div class="flex flex-wrap gap-3"><a class="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-[#03232E] bg-gradient-to-r from-[#00FFF0] to-[#02ABB5] hover:brightness-105 shadow-lg shadow-cyan-500/25 transition-all" href="https://tanzimsqa.github.io/saucedemo-playwright-automation/" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Live HTML Test Report</span></a><a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/40 transition-all" href="https://github.com/TanzimSQA/saucedemo-playwright-automation" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i><span>GitHub Repository</span></a></div></div></div><div class="project-bento-card lg:col-span-6 spotlight-card rounded-3xl border border-slate-700/50 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between transition-all group relative overflow-hidden card-hover-lift" data-project-cat="manual"><div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400"></div><div aria-hidden="true" class="absolute -right-20 -top-20 w-56 h-56 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none group-hover:bg-indigo-500/20 transition-colors"></div><div><div class="flex items-center justify-between gap-2 mb-4"><span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-indigo-500/10 text-indigo-300 border border-indigo-500/30">
+MANUAL QA AUDIT
+</span><span class="inline-flex items-center gap-1.5 text-xs font-mono text-indigo-300 font-semibold"><i class="fa-solid fa-train"></i>
+Live National Portal
+</span></div><h3 class="text-2xl font-bold text-white mb-2 group-hover:text-indigo-300 transition-colors">
+Bangladesh Railway E-Ticketing Manual QA Audit
+</h3><p class="text-sm text-slate-300 leading-relaxed mb-4">
+Comprehensive quality assurance audit and functional verification of the national <b>Bangladesh Railway e-Ticketing Portal</b> (<a class="text-indigo-400 hover:underline" href="https://eticket.railway.gov.bd" rel="noopener noreferrer" target="_blank">eticket.railway.gov.bd</a>).
+</p><div class="arch-preview-box mb-5 space-y-2"><div class="flex items-center justify-between text-[10.5px] text-slate-400"><span><i class="fa-solid fa-clipboard-check text-indigo-400 mr-1"></i> IEEE 829 Execution Matrix</span><span class="text-emerald-400 font-semibold">99.56% PASS (224/225)</span></div><div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden flex border border-slate-800"><div class="bg-gradient-to-r from-emerald-400 to-cyan-400 h-full" style="width: 99.56%"></div><div class="bg-rose-500 h-full" style="width: 0.44%"></div></div><div class="flex justify-between text-[10px] text-slate-400"><span>RTM &amp; BVA/EP Mapped</span><span>1 High-Severity Defect Isolated</span></div></div><ul class="space-y-2 text-xs text-slate-300 mb-5 font-sans"><li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-indigo-400 mt-0.5 text-sm"></i><span><b>225 Documented Manual Test Cases</b>: Full coverage across train search, berth selection, registration, and National ID (NID) validation.</span></li><li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-indigo-400 mt-0.5 text-sm"></i><span><b>IEEE 829 Standard Documentation</b>: Formal test plans, entry/exit criteria, testing scope, and system mind maps.</span></li><li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-indigo-400 mt-0.5 text-sm"></i><span><b>Defect Reporting &amp; Triage</b>: High-severity concurrency and registration edge cases documented with exact repro steps and RTM mapping.</span></li></ul></div><div><div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Manual QA</span><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">IEEE 829</span><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Jira</span><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">BVA &amp; EP</span><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">RTM</span></div><div class="flex flex-wrap gap-3"><a class="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 shadow-lg shadow-indigo-500/25 transition-all" href="https://github.com/TanzimSQA/Manual-Testing-For-BANGLADESH-Railway-Web-Application" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i><span>View Railway Audit Repo</span></a><a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-indigo-500/40 transition-all" href="https://eticket.railway.gov.bd" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-globe text-cyan-400"></i><span>Target System</span></a></div></div></div><div class="project-bento-card lg:col-span-12 spotlight-card cyber-border-beam rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-8 relative overflow-hidden group card-hover-lift" data-project-cat="api"><div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 via-[#00FFF0] to-indigo-500"></div><div aria-hidden="true" class="absolute -left-24 -bottom-24 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none group-hover:bg-emerald-500/20 transition-colors"></div><div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"><div class="lg:col-span-7 space-y-4"><div class="flex flex-wrap items-center gap-2.5"><span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+API AUTOMATION FRAMEWORK
+</span><span class="inline-flex items-center gap-1.5 text-xs font-mono text-[#00FFF0] font-semibold"><span class="w-2 h-2 rounded-full bg-[#00FFF0] animate-pulse"></span>
+REST Contracts · Schema · Auth Flows
+</span></div><h3 class="text-2xl sm:text-3xl font-bold text-white group-hover:text-emerald-300 transition-colors">
+Playwright Python REST API Testing Framework
+</h3><p class="text-sm text-slate-300 leading-relaxed">
+Dedicated headless REST API automation suite powered by Playwright's<code>APIRequestContext</code>and Pytest—validating CRUD lifecycles, token-authenticated endpoints, JSON schema contracts, negative 4xx error boundaries, and latency SLAs in CI/CD without browser overhead.
+</p><div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-emerald-300">APIRequestContext</span><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Pytest Fixtures</span><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">JSON Schema</span><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Negative Boundary QA</span><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">GitHub Pages Report</span></div><div class="flex flex-wrap gap-3 pt-1"><a class="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-[#03232E] bg-gradient-to-r from-[#05D69E] to-[#00FFF0] hover:brightness-105 shadow-lg shadow-emerald-500/20 transition-all" href="https://tanzimsqa.github.io/playwright-api-testing-framework/" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Live API Test Report</span></a><a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 transition-all" href="https://github.com/TanzimSQA/playwright-api-testing-framework" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i><span>GitHub Repository</span></a></div></div><div class="lg:col-span-5"><div class="arch-preview-box space-y-2.5 text-[11px]" data-proj-inspector="api"><div class="flex items-center justify-between border-b border-slate-800 pb-2 text-slate-400"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500/80"></span><span class="w-2 h-2 rounded-full bg-amber-400/80"></span><span class="w-2 h-2 rounded-full bg-emerald-400/80"></span><span class="ml-1 text-[10px] text-slate-300">api_spec.py</span></div><div class="flex items-center gap-1 bg-slate-900/90 p-0.5 rounded-lg border border-slate-800"><button class="proj-tab-btn active px-2 py-0.5 rounded-md text-[10px] font-semibold" data-proj-target="matrix" type="button">Contracts</button><button class="proj-tab-btn px-2 py-0.5 rounded-md text-[10px] font-semibold" data-proj-target="code" type="button">Pytest Spec</button><button aria-label="Copy Playwright API snippet" class="proj-copy-btn px-1.5 py-0.5 rounded-md text-[10px] text-slate-400 hover:text-cyan-300" data-copy-snippet="def test_booking_contract(api_ctx):&#10;    res = api_ctx.post('/auth', data={'user': 'admin'})&#10;    assert res.status == 200 and 'token' in res.json()" title="Copy Pytest API snippet" type="button"><i class="fa-regular fa-copy"></i></button></div></div><div class="proj-view-matrix space-y-2"><div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80"><span><span class="text-emerald-400 font-bold mr-2">POST</span>/auth/token</span><span class="text-cyan-300">200 OK · 41ms</span></div><div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80"><span><span class="text-cyan-400 font-bold mr-2">GET</span>/booking/:id</span><span class="text-emerald-300">Schema Valid · 29ms</span></div><div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80"><span><span class="text-amber-400 font-bold mr-2">PUT</span>/booking (No Token)</span><span class="text-emerald-300">403 Blocked · 18ms</span></div><div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80"><span><span class="text-rose-400 font-bold mr-2">DEL</span>/booking/idempotent</span><span class="text-emerald-300">201 / 404 Safe · 24ms</span></div></div><pre class="proj-view-code hidden text-[10.5px] leading-relaxed text-cyan-200/95 bg-slate-950/90 border border-slate-800/80 rounded-lg p-2.5 overflow-x-auto"><code><span class="text-purple-400">def</span> <span class="text-cyan-300">test_booking_contract</span>(api_ctx):
     res = api_ctx.<span class="text-emerald-300">post</span>(<span class="text-amber-300">"/auth"</span>, data=creds)
     <span class="text-purple-400">assert</span> res.status == <span class="text-emerald-300">200</span>
-    <span class="text-purple-400">assert</span> <span class="text-amber-300">"token"</span> <span class="text-purple-400">in</span> res.json()</code></pre>
-</div>
-</div>
-</div>
-</div>
-<!-- Project 4: Student Details REST API Test Automation (Postman & Newman CLI) -->
-<div class="project-bento-card lg:col-span-12 spotlight-card rounded-3xl border border-amber-500/30 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-8 relative overflow-hidden group card-hover-lift" data-project-cat="api">
-<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 via-orange-500 to-cyan-400"></div>
-<div aria-hidden="true" class="absolute -right-24 -bottom-24 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl pointer-events-none group-hover:bg-amber-500/20 transition-colors"></div>
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-<div class="lg:col-span-7 space-y-4">
-<div class="flex flex-wrap items-center gap-2.5">
-<span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/10 text-amber-300 border border-amber-500/30">
-                  POSTMAN &amp; NEWMAN SUITE
-                </span>
-<span class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 font-semibold">
-<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  71/71 Assertions · Dynamic ID Chaining
-                </span>
-</div>
-<h3 class="text-2xl sm:text-3xl font-bold text-white group-hover:text-amber-300 transition-colors">
-                Student Details REST API Test Automation
-              </h3>
-<p class="text-sm text-slate-300 leading-relaxed">
-                End-to-end REST API test automation suite built with <b>Postman</b> and <b>Newman CLI</b>—generating dynamic student records per run, chaining <code>studentId</code> across CRUD, technical skills, address, and aggregated profile endpoints, validating negative edge cases, and running automated <code>DELETE</code> teardown in GitHub Actions CI/CD.
-              </p>
-<div class="flex flex-wrap gap-1.5">
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-amber-300">Postman v2.1</span>
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Newman CLI</span>
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Dynamic Chaining</span>
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">HTML Extra Report</span>
-<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">GitHub Actions</span>
-</div>
-<div class="flex flex-wrap gap-3 pt-1">
-<a class="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-[#03232E] bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-105 shadow-lg shadow-amber-500/20 transition-all" href="https://github.com/TanzimSQA/student-details-api-testing" rel="noopener noreferrer" target="_blank">
-<i class="fa-brands fa-github"></i>
-<span>GitHub Repository</span>
-</a>
-<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-amber-500/40 transition-all" href="https://github.com/TanzimSQA/student-details-api-testing/actions" rel="noopener noreferrer" target="_blank">
-<i class="fa-solid fa-play text-emerald-400"></i>
-<span>Newman CI Runs</span>
-</a>
-</div>
-</div>
-<!-- Inline Newman Execution Matrix -->
-<div class="lg:col-span-5">
-<div class="arch-preview-box space-y-2.5 text-[11px]" data-proj-inspector="student-api">
-<div class="flex items-center justify-between border-b border-slate-800 pb-2 text-slate-400">
-<div class="flex items-center gap-1.5">
-<span class="w-2 h-2 rounded-full bg-rose-500/80"></span>
-<span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
-<span class="w-2 h-2 rounded-full bg-emerald-400/80"></span>
-<span class="ml-1 text-[10px] text-slate-300">newman_run.sh</span>
-</div>
-<span class="text-emerald-400 font-semibold text-[10px]">13/13 PASS · 71/71 Assertions</span>
-</div>
-<div class="space-y-2">
-<div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80">
-<span><span class="text-emerald-400 font-bold mr-2">POST</span>/api/studentsDetails</span>
-<span class="text-cyan-300">201 Created · Saves ID</span>
-</div>
-<div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80">
-<span><span class="text-amber-400 font-bold mr-2">PUT</span>/api/studentsDetails/:id</span>
-<span class="text-emerald-300">200 OK · Persisted</span>
-</div>
-<div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80">
-<span><span class="text-cyan-400 font-bold mr-2">GET</span>/FinalStudentDetails/:id</span>
-<span class="text-emerald-300">Joined Profile Valid</span>
-</div>
-<div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80">
-<span><span class="text-rose-400 font-bold mr-2">DEL</span>/api/studentsDetails/:id</span>
-<span class="text-emerald-300">200 OK · Cleanup</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
+    <span class="text-purple-400">assert</span> <span class="text-amber-300">"token"</span> <span class="text-purple-400">in</span> res.json()</code></pre></div></div></div></div><div class="project-bento-card lg:col-span-12 spotlight-card rounded-3xl border border-amber-500/30 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-8 relative overflow-hidden group card-hover-lift" data-project-cat="api"><div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 via-orange-500 to-cyan-400"></div><div aria-hidden="true" class="absolute -right-24 -bottom-24 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl pointer-events-none group-hover:bg-amber-500/20 transition-colors"></div><div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"><div class="lg:col-span-7 space-y-4"><div class="flex flex-wrap items-center gap-2.5"><span class="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/10 text-amber-300 border border-amber-500/30">
+POSTMAN &amp; NEWMAN SUITE
+</span><span class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 font-semibold"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+71/71 Assertions · Dynamic ID Chaining
+</span></div><h3 class="text-2xl sm:text-3xl font-bold text-white group-hover:text-amber-300 transition-colors">
+Student Details REST API Test Automation
+</h3><p class="text-sm text-slate-300 leading-relaxed">
+End-to-end REST API test automation suite built with <b>Postman</b> and <b>Newman CLI</b>—generating dynamic student records per run, chaining<code>studentId</code>across CRUD, technical skills, address, and aggregated profile endpoints, validating negative edge cases, and running automated<code>DELETE</code>teardown in GitHub Actions CI/CD.
+</p><div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-amber-300">Postman v2.1</span><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Newman CLI</span><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">Dynamic Chaining</span><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">HTML Extra Report</span><span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-950 border border-slate-800 text-slate-300">GitHub Actions</span></div><div class="flex flex-wrap gap-3 pt-1"><a class="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-[#03232E] bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-105 shadow-lg shadow-amber-500/20 transition-all" href="https://github.com/TanzimSQA/student-details-api-testing" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i><span>GitHub Repository</span></a><a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-amber-500/40 transition-all" href="https://github.com/TanzimSQA/student-details-api-testing/actions" rel="noopener noreferrer" target="_blank"><i class="fa-solid fa-play text-emerald-400"></i><span>Newman CI Runs</span></a></div></div><div class="lg:col-span-5"><div class="arch-preview-box space-y-2.5 text-[11px]" data-proj-inspector="student-api"><div class="flex items-center justify-between border-b border-slate-800 pb-2 text-slate-400"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500/80"></span><span class="w-2 h-2 rounded-full bg-amber-400/80"></span><span class="w-2 h-2 rounded-full bg-emerald-400/80"></span><span class="ml-1 text-[10px] text-slate-300">newman_run.sh</span></div><span class="text-emerald-400 font-semibold text-[10px]">13/13 PASS · 71/71 Assertions</span></div><div class="space-y-2"><div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80"><span><span class="text-emerald-400 font-bold mr-2">POST</span>/api/studentsDetails</span><span class="text-cyan-300">201 Created · Saves ID</span></div><div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80"><span><span class="text-amber-400 font-bold mr-2">PUT</span>/api/studentsDetails/:id</span><span class="text-emerald-300">200 OK · Persisted</span></div><div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80"><span><span class="text-cyan-400 font-bold mr-2">GET</span>/FinalStudentDetails/:id</span><span class="text-emerald-300">Joined Profile Valid</span></div><div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80"><span><span class="text-rose-400 font-bold mr-2">DEL</span>/api/studentsDetails/:id</span><span class="text-emerald-300">200 OK · Cleanup</span></div></div></div></div></div></div></div></div></section>
