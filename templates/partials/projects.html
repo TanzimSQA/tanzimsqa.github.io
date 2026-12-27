@@ -13,11 +13,26 @@
 <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
           Engineered end-to-end UI automation architectures, REST API verification frameworks, manual STLC audits, and CI/CD quality gates.
         </p>
+<!-- Interactive Project Category Filter Bar -->
+<div class="mt-6 flex flex-wrap items-center justify-center gap-2" id="projectFilterBar" role="tablist" aria-label="Filter projects by category">
+<button aria-selected="true" class="proj-filter-pill active" data-proj-filter="all" role="tab" type="button">
+<i class="fa-solid fa-layer-group text-[10px]"></i><span>All Suites</span><span class="proj-pill-count">4</span>
+</button>
+<button aria-selected="false" class="proj-filter-pill" data-proj-filter="ui" role="tab" type="button">
+<i class="fa-solid fa-masks-theater text-[10px]"></i><span>UI Automation</span>
+</button>
+<button aria-selected="false" class="proj-filter-pill" data-proj-filter="api" role="tab" type="button">
+<i class="fa-solid fa-plug text-[10px]"></i><span>API Testing</span>
+</button>
+<button aria-selected="false" class="proj-filter-pill" data-proj-filter="manual" role="tab" type="button">
+<i class="fa-solid fa-clipboard-check text-[10px]"></i><span>Manual QA</span>
+</button>
+</div>
 </div>
 <!-- Asymmetric Bento Grid -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7" id="projectsGrid">
 <!-- Project 1: SauceDemo Enterprise Playwright Automation -->
-<div class="lg:col-span-6 spotlight-card rounded-3xl border border-slate-700/50 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between transition-all group relative overflow-hidden card-hover-lift">
+<div class="project-bento-card lg:col-span-6 spotlight-card rounded-3xl border border-slate-700/50 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between transition-all group relative overflow-hidden card-hover-lift" data-project-cat="ui">
 <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#00FFF0] via-cyan-400 to-blue-600"></div>
 <div aria-hidden="true" class="absolute -right-20 -top-20 w-56 h-56 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none group-hover:bg-cyan-500/20 transition-colors"></div>
 <div>
@@ -100,7 +115,7 @@
 </div>
 </div>
 <!-- Project 2: Bangladesh Railway Manual QA Audit -->
-<div class="lg:col-span-6 spotlight-card rounded-3xl border border-slate-700/50 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between transition-all group relative overflow-hidden card-hover-lift">
+<div class="project-bento-card lg:col-span-6 spotlight-card rounded-3xl border border-slate-700/50 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between transition-all group relative overflow-hidden card-hover-lift" data-project-cat="manual">
 <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400"></div>
 <div aria-hidden="true" class="absolute -right-20 -top-20 w-56 h-56 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none group-hover:bg-indigo-500/20 transition-colors"></div>
 <div>
@@ -170,7 +185,7 @@
 </div>
 </div>
 <!-- Project 3: Playwright API Testing Framework (Full-Width Bento Flagship) -->
-<div class="lg:col-span-12 spotlight-card cyber-border-beam rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-8 relative overflow-hidden group card-hover-lift">
+<div class="project-bento-card lg:col-span-12 spotlight-card cyber-border-beam rounded-3xl border border-emerald-500/30 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-8 relative overflow-hidden group card-hover-lift" data-project-cat="api">
 <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 via-[#00FFF0] to-indigo-500"></div>
 <div aria-hidden="true" class="absolute -left-24 -bottom-24 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none group-hover:bg-emerald-500/20 transition-colors"></div>
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -251,7 +266,7 @@
 </div>
 </div>
 <!-- Project 4: Student Details REST API Test Automation (Postman & Newman CLI) -->
-<div class="lg:col-span-12 spotlight-card rounded-3xl border border-amber-500/30 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-8 relative overflow-hidden group card-hover-lift">
+<div class="project-bento-card lg:col-span-12 spotlight-card rounded-3xl border border-amber-500/30 bg-slate-900/80 backdrop-blur-xl p-6 sm:p-8 relative overflow-hidden group card-hover-lift" data-project-cat="api">
 <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 via-orange-500 to-cyan-400"></div>
 <div aria-hidden="true" class="absolute -right-24 -bottom-24 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl pointer-events-none group-hover:bg-amber-500/20 transition-colors"></div>
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">

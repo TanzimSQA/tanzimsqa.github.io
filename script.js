@@ -1328,7 +1328,7 @@ document.addEventListener('DOMContentLoaded', () => {
       let timeTick = 0;
 
       function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         width = window.innerWidth;
         height = window.innerHeight;
         canvas.width = Math.floor(width * dpr);
@@ -1368,11 +1368,17 @@ document.addEventListener('DOMContentLoaded', () => {
         pointer.y = e.clientY;
       }, { passive: true });
 
+      let canvasRafId = null;
+
       function drawTelemetryMesh() {
-        if (!document.hidden) {
-          timeTick += 0.012;
-          ctx.clearRect(0, 0, width, height);
-          const linkDist = width < 640 ? 115 : 155;
+        if (document.hidden) {
+          canvasRafId = null;
+          return;
+        }
+        timeTick += 0.012;
+        ctx.clearRect(0, 0, width, height);
+        const linkDist = width < 640 ? 115 : 155;
+        const linkDistSq = linkDist * linkDist;
           const accent = document.documentElement.getAttribute('data-accent') || 'cyan';
           const palette = accent === 'emerald'
             ? { a: '52, 211, 153', b: '20, 184, 166', c: '34, 211, 238' }
@@ -1463,8 +1469,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             for (let j = i + 1; j < nodes.length; j++) {
               const b = nodes[j];
-              const d = Math.hypot(a.x - b.x, a.y - b.y);
-              if (d < linkDist) {
+              const dx = a.x - b.x;
+              const dy = a.y - b.y;
+              const dSq = dx * dx + dy * dy;
+              if (dSq < linkDistSq) {
+                const d = Math.sqrt(dSq);
                 const boost = (distP < 180) ? 1.55 : 1;
                 const alpha = Math.min(0.34, (1 - d / linkDist) * 0.2 * boost);
                 ctx.beginPath();
@@ -1476,10 +1485,16 @@ document.addEventListener('DOMContentLoaded', () => {
               }
             }
           }
-        }
-        requestAnimationFrame(drawTelemetryMesh);
+        canvasRafId = requestAnimationFrame(drawTelemetryMesh);
       }
-      requestAnimationFrame(drawTelemetryMesh);
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && canvasRafId === null) {
+          canvasRafId = requestAnimationFrame(drawTelemetryMesh);
+        }
+      });
+
+      canvasRafId = requestAnimationFrame(drawTelemetryMesh);
     }
   }
 
@@ -1975,6 +1990,84 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.appendChild(dot);
         dot.addEventListener('animationend', () => dot.remove(), { once: true });
       }
+    });
+  }
+
+  // =========================================================================
+  // 22. Wave 9: Gliding Desktop Nav Pill & Project Category Filters
+  // =========================================================================
+  const navDock = document.getElementById('desktopNavDock');
+  const navPill = document.getElementById('navActivePill');
+  if (navDock && navPill) {
+    const navLinks = Array.from(navDock.querySelectorAll('.desktop-nav-link'));
+    let lockedLink = null;
+
+    function movePillTo(el) {
+      if (!el) {
+        navPill.classList.remove('is-visible');
+        return;
+      }
+      const dockRect = navDock.getBoundingClientRect();
+      const linkRect = el.getBoundingClientRect();
+      if (dockRect.width === 0 || linkRect.width === 0) return;
+      const offsetX = linkRect.left - dockRect.left;
+      navPill.style.width = `${linkRect.width}px`;
+      navPill.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+      navPill.classList.add('is-visible');
+    }
+
+    function syncActiveNavPill() {
+      const active = navLinks.find((l) => l.classList.contains('active') || l.classList.contains('text-[#00FFF0]') || l.getAttribute('aria-current') === 'true');
+      lockedLink = active || null;
+      movePillTo(lockedLink);
+    }
+
+    navLinks.forEach((link) => {
+      link.addEventListener('mouseenter', () => movePillTo(link), { passive: true });
+      link.addEventListener('focus', () => movePillTo(link), { passive: true });
+    });
+    navDock.addEventListener('mouseleave', () => movePillTo(lockedLink), { passive: true });
+    window.addEventListener('resize', () => movePillTo(lockedLink), { passive: true });
+
+    const navObserver = new MutationObserver(syncActiveNavPill);
+    navLinks.forEach((link) => {
+      navObserver.observe(link, { attributes: true, attributeFilter: ['class', 'aria-current'] });
+    });
+    syncActiveNavPill();
+  }
+
+  // Interactive Project Category Filter Bar
+  const projectFilterBar = document.getElementById('projectFilterBar');
+  const projectCards = Array.from(document.querySelectorAll('.project-bento-card'));
+  if (projectFilterBar && projectCards.length > 0) {
+    const filterButtons = Array.from(projectFilterBar.querySelectorAll('.proj-filter-pill'));
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const category = btn.getAttribute('data-proj-filter') || 'all';
+        filterButtons.forEach((b) => {
+          const isMatch = b === btn;
+          b.classList.toggle('active', isMatch);
+          b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        let visibleCount = 0;
+        projectCards.forEach((card) => {
+          const cardCat = card.getAttribute('data-project-cat') || '';
+          const shouldShow = category === 'all' || cardCat === category;
+          card.classList.remove('is-filter-enter');
+          if (shouldShow) {
+            card.classList.remove('is-filtered-out');
+            // Force reflow to replay crisp entrance animation
+            void card.offsetWidth;
+            card.classList.add('is-filter-enter');
+            visibleCount++;
+          } else {
+            card.classList.add('is-filtered-out');
+          }
+        });
+        if (window.showToast && category !== 'all') {
+          window.showToast(`Showing ${visibleCount} ${btn.textContent.trim()} suite${visibleCount === 1 ? '' : 's'}`, 'fa-solid fa-filter text-cyan-400');
+        }
+      });
     });
   }
 

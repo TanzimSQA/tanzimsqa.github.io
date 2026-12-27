@@ -61,7 +61,6 @@ header + main > section:first-of-type,
     background-color: #030712;
     background-image:
       radial-gradient(ellipse 140% 85% at 50% -18%, #0e1e42 0%, #070d20 42%, #030712 85%);
-    background-attachment: fixed;
     color: #f1f5f9;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     overflow-x: clip;
@@ -2593,5 +2592,153 @@ textarea:focus-visible {
   }
   .copy-sparkle-dot {
     display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Wave 9: Speed Architecture & Precision Cyber-Telemetry UI/UX
+   ========================================================================== */
+
+/* Skip layout/paint for heavy offscreen sections until scrolled near */
+#deliverables,
+#credentials,
+#experience,
+#articles,
+#faq,
+#contact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* Isolate layout recalculation on interactive card grids */
+.spotlight-card,
+.skill-card,
+.project-bento-card {
+  contain: layout style;
+}
+
+/* Gliding Active Pill Indicator inside Desktop Nav Capsule Dock */
+#desktopNavDock {
+  position: relative;
+}
+#desktopNavDock .desktop-nav-link {
+  position: relative;
+  z-index: 2;
+  transition: color 0.22s ease;
+}
+#desktopNavDock .nav-active-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 0;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(0, 255, 240, 0.16), rgba(16, 185, 129, 0.12));
+  border: 1px solid rgba(0, 255, 240, 0.35);
+  box-shadow: 0 0 18px -6px rgba(0, 255, 240, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.22s ease;
+  will-change: transform, width;
+}
+#desktopNavDock .nav-active-pill.is-visible {
+  opacity: 1;
+}
+
+/* Interactive Project Category Filter Bar */
+.proj-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 9999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  cursor: pointer;
+  transition: transform 0.18s ease,
+              color 0.2s ease,
+              border-color 0.2s ease,
+              background-color 0.2s ease,
+              box-shadow 0.22s ease;
+}
+.proj-filter-pill:hover {
+  color: #f8fafc;
+  border-color: rgba(0, 255, 240, 0.45);
+  background: rgba(15, 23, 42, 0.92);
+  transform: translateY(-1px);
+}
+.proj-filter-pill:active {
+  transform: scale(0.96);
+}
+.proj-filter-pill.active {
+  color: #021218;
+  background: linear-gradient(135deg, var(--accent-primary, #00FFF0), #34d399);
+  border-color: transparent;
+  box-shadow: 0 8px 24px -10px rgba(0, 255, 240, 0.55);
+}
+.proj-pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.2rem;
+  height: 1.2rem;
+  padding: 0 0.32rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  background: rgba(2, 6, 23, 0.22);
+  color: inherit;
+}
+
+/* Smooth Project Card Filter Reveal */
+.project-bento-card.is-filtered-out {
+  display: none;
+}
+@keyframes projCardReveal {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.project-bento-card.is-filter-enter {
+  animation: projCardReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Crisp Theme-Aware Focus-Visible Keyboard Rings */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-primary, #00FFF0);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* Tactile Press Feedback on Primary Controls */
+.parrot-btn-rect:active,
+.parrot-btn-primary:active,
+.parrot-btn-outline:active,
+.lab-tab-btn:active {
+  transform: scale(0.975);
+}
+
+/* Refined Subtle Text Selection */
+::selection {
+  background: rgba(0, 255, 240, 0.28);
+  color: #f8fafc;
+}
+
+/* Reduced Motion Guard for Wave 9 */
+@media (prefers-reduced-motion: reduce) {
+  #desktopNavDock .nav-active-pill {
+    transition: none !important;
+  }
+  .project-bento-card.is-filter-enter {
+    animation: none !important;
   }
 }
